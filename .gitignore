@@ -1,0 +1,13 @@
+# 의존성
+node_modules/
+
+# Playwright 실행 결과 (정리 문서는 docs/에 둔다)
+test-results/
+playwright-report/
+reports/
+
+# 환경 변수
+.env
+
+# Claude 로컬 설정
+.claude/settings.local.json

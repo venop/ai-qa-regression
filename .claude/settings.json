@@ -1,0 +1,119 @@
+{
+  "language": "korean",
+  "permissions": {
+    "defaultMode": "auto",
+    "allow": [
+      "Read",
+      "Grep",
+      "Glob",
+      "Edit(/**)",
+      "Bash(npm install*)",
+      "PowerShell(npm install*)",
+      "Bash(npm ci*)",
+      "PowerShell(npm ci*)",
+      "Bash(npm init*)",
+      "PowerShell(npm init*)",
+      "Bash(npm run *)",
+      "PowerShell(npm run *)",
+      "Bash(npm test*)",
+      "PowerShell(npm test*)",
+      "Bash(npm start*)",
+      "PowerShell(npm start*)",
+      "Bash(npm --prefix *)",
+      "PowerShell(npm --prefix *)",
+      "Bash(npm ls*)",
+      "PowerShell(npm ls*)",
+      "Bash(npm --version)",
+      "PowerShell(npm --version)",
+      "Bash(npx playwright *)",
+      "PowerShell(npx playwright *)",
+      "Bash(git status*)",
+      "PowerShell(git status*)",
+      "Bash(git log*)",
+      "PowerShell(git log*)",
+      "Bash(git diff*)",
+      "PowerShell(git diff*)",
+      "Bash(git add *)",
+      "PowerShell(git add *)"
+    ],
+    "ask": [
+      "Bash(git commit *)",
+      "PowerShell(git commit *)",
+      "Bash(git push*)",
+      "PowerShell(git push*)",
+      "Bash(git reset *)",
+      "PowerShell(git reset *)",
+      "Bash(git rm *)",
+      "PowerShell(git rm *)",
+      "Bash(rm *)",
+      "PowerShell(rm *)",
+      "PowerShell(del *)",
+      "PowerShell(Remove-Item *)",
+      "Bash(curl *-o*)",
+      "PowerShell(Invoke-WebRequest *)",
+      "Edit(/.claude/**)",
+      "Edit(/CLAUDE.md)",
+      "Edit(/playwright.config.*)",
+      "Edit(/.gitignore)",
+      "Edit(/.gitattributes)"
+    ],
+    "deny": [
+      "Read(//c/Users/kjo19/mini-shop-secret/**)",
+      "Edit(//c/Users/kjo19/mini-shop-secret/**)",
+      "Bash(*mini-shop-secret*)",
+      "PowerShell(*mini-shop-secret*)",
+      "Read(//c/Users/kjo19/mini-shop/**)",
+      "Edit(//c/Users/kjo19/mini-shop/**)",
+      "Bash(cat *mini-shop*)",
+      "Bash(head *mini-shop*)",
+      "Bash(tail *mini-shop*)",
+      "Bash(less *mini-shop*)",
+      "Bash(more *mini-shop*)",
+      "Bash(grep *mini-shop*)",
+      "Bash(rg *mini-shop*)",
+      "Bash(find *mini-shop*)",
+      "Bash(sed *mini-shop*)",
+      "Bash(awk *mini-shop*)",
+      "Bash(cp *mini-shop*)",
+      "Bash(git -C *mini-shop*)",
+      "PowerShell(cat *mini-shop*)",
+      "PowerShell(type *mini-shop*)",
+      "PowerShell(gc *mini-shop*)",
+      "PowerShell(Get-Content *mini-shop*)",
+      "PowerShell(Select-String *mini-shop*)",
+      "PowerShell(Copy-Item *mini-shop*)",
+      "PowerShell(git -C *mini-shop*)",
+      "Bash(sed *-i*)",
+      "Bash(perl *-i*)",
+      "Bash(rm -rf *)",
+      "Bash(rm -fr *)",
+      "PowerShell(Remove-Item *-Recurse*)",
+      "Bash(git push --force*)",
+      "Bash(git push -f*)",
+      "PowerShell(git push --force*)",
+      "PowerShell(git push -f*)"
+    ]
+  },
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/korean-reminder.mjs\""
+          }
+        ]
+      }
+    ],
+    "PostToolBatch": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/korean-reminder.mjs\""
+          }
+        ]
+      }
+    ]
+  }
+}

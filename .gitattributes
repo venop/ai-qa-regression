@@ -1,0 +1,2 @@
+# 줄바꿈을 LF로 고정 (core.autocrlf=true 전역 설정보다 우선한다)
+* text=auto eol=lf
