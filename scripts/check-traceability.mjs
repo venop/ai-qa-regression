@@ -59,8 +59,12 @@ const B = {
 };
 const Q = { 'Q-01': '무료 배송 기준', 'Q-02': '적립은 구매 확정 때', 'Q-03': '만료 쿠폰 취소 시 복원',
   'Q-04': '재고 1 동시 주문', 'Q-05': '세션 만료·잠금 없음', 'Q-06': '다른 탭 장바구니 변경' };
+const QT = { 'QT-01': '대표 상품 = 지금 장바구니에서 가장 먼저 담긴 상품', 'QT-02': '포인트 입력 공백·앞자리 0 무시, 쉼표는 오류',
+  'QT-03': '실패한 주문서 토큰으로 재주문 가능', 'QT-04': '로그인 후 자동으로 담기지 않음',
+  'QT-05': '취소된 주문에 취소 버튼 없음', 'QT-06': '수량 변경 API 상한 초과 문구' };
 const OTHER = {
   '4장': 'v1.md 4장: 쿠폰·포인트 중 하나만 사용',
+  '6장-가격 변경': 'v1.md 6장: /test/price와 가격 변경 규칙(장바구니 즉시 반영, 지난 주문 유지, reset 복원)',
   '공통-1': 'v1.md 1장 공통: 원 단위 정수, 1P=1원', '공통-2': '공통: 소수점 버림(정률 할인, 적립)',
   '공통-3': '공통: 화면 금액 = API 금액', '공통-4': '공통: 금액 계산은 서버', '공통-5': '공통: 결제 금액 공식',
   '6장-테스트 API': 'v1.md 6장: 테스트 지원 API', '6장-초기 데이터': 'v1.md 6장: 초기 데이터',
@@ -70,7 +74,12 @@ const OTHER = {
   'NOTE-CHK': 'v1-notes.md 주문서', 'NOTE-ORD': 'v1-notes.md 주문·주문 내역·취소', 'NOTE-ME': 'v1-notes.md 내 정보',
   'NOTE-TST': 'v1-notes.md 테스트 지원 API',
 };
-const known = new Set([...Object.keys(SPEC), ...Object.keys(B), ...Object.keys(Q), ...Object.keys(OTHER)]);
+const known = new Set([...Object.keys(SPEC), ...Object.keys(B), ...Object.keys(Q), ...Object.keys(QT), ...Object.keys(OTHER)]);
+// 관련 기능 어휘 (뜻은 tc/README.md)
+const FEATURES = ['로그인', '상품 목록', '검색', '정렬', '상품 상세', '상품 가격', '재고', '장바구니', '상품 합계', '쿠폰', '포인트',
+  '쿠폰·포인트 동시 사용', '적립', '배송비', '결제 금액', '주문서', '주문', '주문 번호', '주문 상태', '주문 내역', '취소', '내 정보', '시간', '테스트 지원'];
+// clock이 나오지만 시각을 바꾸지 않는 TC (404 확인용)
+const CLOCK_EXEMPT = ['TC-TST-004'];
 
 const refMap = new Map([...known].map(k => [k, []]));
 const unknown = [];
@@ -80,7 +89,7 @@ for (const t of tcs) {
     else refMap.get(ref).push(t.ID);
   }
 }
-const missing = [...Object.keys(SPEC), ...Object.keys(B), ...Object.keys(Q)].filter(k => refMap.get(k).length === 0);
+const missing = [...Object.keys(SPEC), ...Object.keys(B), ...Object.keys(Q), ...Object.keys(QT)].filter(k => refMap.get(k).length === 0);
 
 // ── 검사: ID 형식·중복, 허용 값 ──
 const errors = [];
@@ -92,6 +101,12 @@ for (const t of tcs) {
   seen.add(t.ID);
   for (const [k, vs] of Object.entries(allowed)) if (!vs.includes(t[k])) errors.push(`${t.ID} ${k} 값: ${t[k]}`);
   for (const k of head) if (k !== '비고' && !t[k]) errors.push(`${t.ID} 빈 칸: ${k}`);
+  const feats = t['관련 기능'].split(';').map(s => s.trim());
+  for (const f of feats) if (!FEATURES.includes(f)) errors.push(`${t.ID} 관련 기능 어휘 밖: ${f}`);
+  const prep = t['사전조건'] + ' ' + t['절차'];
+  if (/clock/.test(prep) && !CLOCK_EXEMPT.includes(t.ID) && !feats.includes('시간')) errors.push(`${t.ID} clock을 쓰는데 관련 기능에 시간 없음`);
+  // clock 약식 표기(날짜+시각에 시간대 없음, 초 없음)
+  for (const m of prep.matchAll(/\d{2}-\d{2} \d{2}:\d{2}|T\d{2}:\d{2}(?=[+Z])/g)) errors.push(`${t.ID} 시각 약식 표기: ${m[0]}`);
 }
 
 // ── 집계 ──
@@ -108,7 +123,8 @@ const md = `# 추적표 (v1 기획 항목 ↔ TC)
 
 - 원본: \`tc/testcases.csv\` (TC ${tcs.length}개). 이 파일은 \`node scripts/check-traceability.mjs\`로 만든다. 손으로 고치지 않는다.
 - 근거 문서: \`docs/spec/v1.md\`, \`docs/release/v1-run.md\`, \`docs/release/v1-notes.md\` 세 개뿐이다. \`../mini-shop\` 코드는 보지 않았다.
-- 검사 결과: SPEC 누락 ${Object.keys(SPEC).filter(k => !refMap.get(k).length).length} / ${Object.keys(SPEC).length}, B 누락 ${Object.keys(B).filter(k => !refMap.get(k).length).length} / ${Object.keys(B).length}, Q 누락 ${Object.keys(Q).filter(k => !refMap.get(k).length).length} / ${Object.keys(Q).length}, 알 수 없는 근거 ID ${unknown.length}건, 형식 오류 ${errors.length}건
+- 검사 결과: SPEC 누락 ${Object.keys(SPEC).filter(k => !refMap.get(k).length).length} / ${Object.keys(SPEC).length}, B 누락 ${Object.keys(B).filter(k => !refMap.get(k).length).length} / ${Object.keys(B).length}, Q 누락 ${Object.keys(Q).filter(k => !refMap.get(k).length).length} / ${Object.keys(Q).length}, QT 누락 ${Object.keys(QT).filter(k => !refMap.get(k).length).length} / ${Object.keys(QT).length}, 알 수 없는 근거 ID ${unknown.length}건, 형식 오류 ${errors.length}건
+- 형식 검사에는 관련 기능 어휘, "clock을 쓰면 관련 기능에 시간", 시각 약식 표기 금지가 들어 있다. 우선순위·어휘 기준은 \`tc/README.md\`
 
 ## 1. SPEC 항목 (v1.md 2~5장)
 
@@ -127,6 +143,12 @@ ${tbl(B, B)}
 | 항목 | 내용 | TC 수 | TC |
 | --- | --- | --- | --- |
 ${tbl(Q, Q)}
+
+## 3-1. QA 확인 질문 결정 QT-01~QT-06 (v1.md 9장)
+
+| 항목 | 내용 | TC 수 | TC |
+| --- | --- | --- | --- |
+${tbl(QT, QT)}
 
 ## 4. 그 밖의 근거 (공통 규칙, 6장, 실행 안내, 구현 메모)
 
@@ -166,7 +188,7 @@ ${cnt(byMode, ['API', 'UI', '수동'])}
 
 ## 6. 관련 기능 (6단계 영향 분석용)
 
-"관련 기능" 열은 이 TC 결과에 영향을 주는 기능이다. 아래 어휘만 쓴다.
+"관련 기능" 열은 이 TC 결과에 영향을 주는 기능이다. 아래 어휘만 쓴다(스크립트가 검사). 각 어휘를 붙이는 기준은 \`tc/README.md\`.
 
 | 관련 기능 | TC 수 |
 | --- | --- |
@@ -181,14 +203,17 @@ ${Object.entries(feat).sort((a, b) => b[1] - a[1]).map(([k, v]) => `| ${k} | ${v
 | 다시 담기 합산 | 7+3 / 7+4 | TC-CART-006 |
 | 재고 0·1, 재고 = 수량 | 재고 0 / 1, 재고 = 수량 / 수량−1 | TC-PRD-018, TC-CART-018, TC-CNL-003 |
 | 10종류 | 9 / 10 / 11 | TC-CART-009, TC-CART-010, TC-CART-011 |
-| 정액 최소 20,000 | 19,000 / 20,000 / 21,000 | TC-CPN-001 |
-| 정률 최소 30,000 | 29,000 / 30,000 / 31,000 | TC-CPN-003 |
-| 정률 최대 할인 5,000 | 49,000 / 50,000 / 51,000 | TC-CPN-004 |
+| 정액 최소 20,000 | 19,999 / 20,000 / 20,001 (1,000원 단위: 19,000 / 20,000 / 21,000), 상품 합계 + 배송비 = 20,000 | TC-CPN-016, TC-CPN-001, TC-CPN-002 |
+| 정률 최소 30,000 | 29,999 / 30,000 / 30,001 (1,000원 단위: 29,000 / 30,000 / 31,000), 상품 합계 + 배송비 = 30,000 | TC-CPN-017, TC-CPN-003, TC-CPN-002 |
+| 정률 10% 버림 | 33,335 / 33,339 (소수 0.5 이상), 33,333 | TC-CPN-018 |
+| 정률 최대 할인 5,000 | 49,999 / 50,000 / 50,001 (1,000원 단위: 49,000 / 50,000 / 51,000) | TC-CPN-019, TC-CPN-004 |
 | 포인트 최소 1,000P | 999 / 1,000 / 1,001 | TC-PNT-001 |
 | 포인트 ≤ 보유 | 2,999 / 3,000 / 3,001 (보유 3,000) | TC-PNT-002, TC-PNT-020 |
-| 포인트 한도 50% | 9,999 / 10,000 / 10,001 (합계 20,000) | TC-PNT-003, TC-PNT-008 |
+| 포인트 한도 50% | 9,999 / 10,000 / 10,001 (합계 20,000), 합계 19,999 / 20,000 / 20,001 (버림 10,000.5) | TC-PNT-003, TC-PNT-021, TC-PNT-022 |
+| 한도와 최소 1,000P | 합계 1,999 / 2,000 / 2,001 | TC-PNT-023, TC-PNT-008 |
+| 적립 1% 버림 | 적립 기준 99 / 100, 10,099 (100.99) | TC-PNT-024, TC-PNT-017 |
 | 쿠폰·포인트 동시 판단(0 / 1) | 0·빈칸 / 1 | TC-PNT-014, TC-PNT-015 |
-| 무료 배송 30,000 | 29,000 / 30,000 / 31,000 | TC-SHP-001, TC-SHP-004 |
+| 무료 배송 30,000 | 29,999 / 30,000 / 30,001 (1,000원 단위: 29,000 / 30,000 / 31,000), 할인 뒤 기준선을 넘나드는 경우 | TC-SHP-006, TC-SHP-007, TC-SHP-008, TC-SHP-001, TC-SHP-004 |
 | 검색어 30자 | 29 / 30 / 31 | TC-PRD-008, TC-PRD-009, TC-PRD-010 |
 | 구매 확정 168시간 | 167:59:59 / 168:00:00 / 168:00:01 | TC-ORD-025, TC-CNL-004 |
 | 쿠폰 만료 23:59:59 | 23:59:58 / 23:59:59 / 00:00:00 (KST, UTC 표기 포함) | TC-CPN-008, TC-CPN-009 |
@@ -201,18 +226,16 @@ TC로 덮지 못한 규칙의 일부다. 데이터나 수단이 생기면(예: v
 
 | 규칙 | 이유 |
 | --- | --- |
-| 금액 1원 단위 경계(29,999·30,001원 등) | 상품 가격이 모두 1,000원 단위이고 가격을 바꾸는 테스트 API가 없다. 가장 가까운 1,000원 단위로 경계를 잡았다 |
-| 정률 할인 버림(SPEC-CPN-02, 공통-2) | 상품 합계가 1,000원 단위라 10%에 소수점이 생기지 않는다. 적립 포인트 버림은 TC-PNT-017로 확인한다 |
-| 포인트 한도 50% 버림(SPEC-PNT-02) | 상품 합계가 1,000원 단위라 50%가 항상 정수다 |
-| 이름순 대소문자 무시, 같은 이름 등록순(B-15) | 초기 상품에 소문자로 시작하는 이름과 같은 이름이 없다 |
-| 지난 주문 금액 유지 - 가격·정책 변경(SPEC-HIS-02) | v1에 가격·정책을 바꾸는 수단이 없다. TC-HIS-005는 재고·시각 변경으로만 확인한다. v2 정책 변경 때 다시 확인한다 |
+| 이름순 대소문자 무시, 같은 이름 등록순(B-15) | 초기 상품에 소문자로 시작하는 이름과 같은 이름이 없고, 상품 이름을 바꾸는 테스트 API가 없다 |
+| 지난 주문 금액 유지 - 정책 변경(SPEC-HIS-02) | 무료 배송 기준·쿠폰 조건 같은 정책을 바꾸는 수단이 없다. 가격 변경은 TC-HIS-005로 확인한다. 정책 변경은 v2에서 다시 확인한다 |
+| 주문서를 연 뒤 가격 변경 | v1.md 6장이 테스트 범위 밖으로 정했다. 가격은 담기·주문서 열기 전에만 바꾼다 |
 | 로그인 세션 만료 없음(SPEC-LGN-04) | 짧은 실행으로 "만료되지 않음"을 보일 수 없다. 잠금 없음만 TC-LGN-011로 확인한다 |
 | B-08의 쿠폰 → 포인트 순서 | 쿠폰과 포인트를 함께 쓸 수 없어(B-06) 두 실패가 겹치는 상황을 만들 수 없다 |
 | 화면에서 서버만 계산함(공통-4) | 코드를 보지 않으므로 직접 확인하지 않는다. 화면 = API 비교(TC-COM-002)로 대신한다 |
 
 ## 9. 기획 확인 필요 TC
 
-${needSpec.map(t => `- ${t.ID} ${t['제목']}: ${t['비고']}`).join('\n')}
+${needSpec.map(t => `- ${t.ID} ${t['제목']}: ${t['비고']}`).join('\n') || '- 없음 (QT-01~06은 v1.md 9장으로 확정돼 반영함)'}
 `;
 
 writeFileSync(OUT, md, 'utf8');
@@ -221,6 +244,7 @@ console.log(`TC ${tcs.length}개`);
 console.log(`SPEC 누락: ${missing.filter(k => k.startsWith('SPEC')).join(', ') || '0'}`);
 console.log(`B 누락: ${missing.filter(k => k.startsWith('B-')).join(', ') || '0'}`);
 console.log(`Q 누락: ${missing.filter(k => k.startsWith('Q-')).join(', ') || '0'}`);
+console.log(`QT 누락: ${missing.filter(k => k.startsWith('QT-')).join(', ') || '0'}`);
 console.log(`알 수 없는 근거: ${unknown.join(' | ') || '0'}`);
 console.log(`형식 오류: ${errors.join(' | ') || '0'}`);
 console.log('영역', JSON.stringify(byArea));
