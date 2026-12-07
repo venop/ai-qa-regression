@@ -1,0 +1,231 @@
+// tc/testcases.csv의 "근거" 열을 읽어 기획 항목별 TC 연결을 검사하고 tc/traceability.md를 만든다.
+// 사용: node scripts/check-traceability.mjs   (누락·알 수 없는 근거 ID가 있으면 exit 1)
+import { readFileSync, writeFileSync } from 'node:fs';
+
+const CSV = 'tc/testcases.csv', OUT = 'tc/traceability.md';
+
+function parseCsv(text) {
+  text = text.replace(/^﻿/, '');
+  const rows = []; let row = [], f = '', q = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (q) {
+      if (c === '"' && text[i + 1] === '"') { f += '"'; i++; }
+      else if (c === '"') q = false;
+      else f += c;
+    } else if (c === '"') q = true;
+    else if (c === ',') { row.push(f); f = ''; }
+    else if (c === '\n') { row.push(f.replace(/\r$/, '')); rows.push(row); row = []; f = ''; }
+    else f += c;
+  }
+  if (f !== '' || row.length) { row.push(f); rows.push(row); }
+  return rows;
+}
+
+const [head, ...data] = parseCsv(readFileSync(CSV, 'utf8'));
+const col = Object.fromEntries(head.map((h, i) => [h, i]));
+const tcs = data.map(r => Object.fromEntries(head.map((h, i) => [h, r[i]])));
+
+// ── 추적 대상 (v1.md, v1-run.md, v1-notes.md) ──
+const SPEC = {
+  'SPEC-LGN-01': '이메일·비밀번호 로그인, 비로그인 접근 제한', 'SPEC-LGN-02': '로그인 실패 문구(구분 안 함)',
+  'SPEC-LGN-03': '빈 값·공백 입력 시 미전송', 'SPEC-LGN-04': '로그아웃, 장바구니 유지, 만료·잠금 없음',
+  'SPEC-PRD-01': '상품 20개·카테고리 3개·기본 등록순', 'SPEC-PRD-02': '정렬 4종, 같은 가격은 등록순',
+  'SPEC-PRD-03': '검색(부분 일치·대소문자 무시·공백 제거·30자·결과 없음)', 'SPEC-PRD-04': '필터·검색·정렬 함께 적용',
+  'SPEC-PRD-05': '재고 0 품절·담기 불가', 'SPEC-PRD-06': '상세 표시 항목',
+  'SPEC-CART-01': '수량 1~10, 재고 이하', 'SPEC-CART-02': '다시 담기 합산·상한 초과 문구',
+  'SPEC-CART-03': '최대 10종류', 'SPEC-CART-04': '변경·삭제 시 재계산, 수량 0 불가',
+  'SPEC-CART-05': '상품 합계, 무료 배송 안내', 'SPEC-CART-06': '재고 부족 표시·주문서 진입 불가',
+  'SPEC-CPN-01': '최소 주문 금액(상품 합계 기준, 같으면 가능)', 'SPEC-CPN-02': '정률 10% 버림 후 최대 할인',
+  'SPEC-CPN-03': '쿠폰 1장, 못 쓰는 쿠폰 흐리게·이유', 'SPEC-CPN-04': '만료일 23:59:59까지',
+  'SPEC-CPN-05': '사용 쿠폰 사라짐, 취소 시 복원(만료 쿠폰은 기간 만료)',
+  'SPEC-PNT-01': '1,000P 이상 1P 단위, 보유 이하', 'SPEC-PNT-02': '상품 합계 50% 한도',
+  'SPEC-PNT-03': '전액 사용 = min(보유, 한도)', 'SPEC-PNT-04': '범위 밖 입력 시 주문 불가·이유',
+  'SPEC-PNT-05': '적립 = (합계−쿠폰−포인트)×1%, 구매 확정 때 적립',
+  'SPEC-SHP-01': '30,000원 이상 무료, 할인 전 상품 합계 기준', 'SPEC-SHP-02': '"N원 더 담으면 무료 배송" 안내',
+  'SPEC-ORD-01': '주문서 금액 항목 표시·재계산', 'SPEC-ORD-02': '주문 시 재확인, 동시 주문, 장바구니 변경',
+  'SPEC-ORD-03': '재고·쿠폰·포인트·장바구니 한 번에 처리', 'SPEC-ORD-04': '주문 번호 형식, 상태 3가지',
+  'SPEC-ORD-05': '연타해도 주문 1건', 'SPEC-ORD-06': '168시간 후 구매 확정·적립, /test/clock',
+  'SPEC-HIS-01': '주문 목록 최신순·표시 항목', 'SPEC-HIS-02': '주문 당시 금액 유지',
+  'SPEC-CNL-01': '결제 완료만 전체 취소, 확정 주문 취소 불가', 'SPEC-CNL-02': '재고·쿠폰·포인트 복원',
+  'SPEC-CNL-03': '재취소 불가, 연타 1회 처리', 'SPEC-CNL-04': '취소 전 복원 내용 확인',
+};
+const B = {
+  'B-01': 'KST 시간대', 'B-02': '주문 번호 일련번호(날짜별·공용·reset)', 'B-03': '최대 N개 = min(10, 재고)',
+  'B-04': '검색어 30자 초과·공백만', 'B-05': '포인트 오류 순서·소수·음수·문자·빈칸·0', 'B-06': '쿠폰·포인트 상호 비활성·서버 거절',
+  'B-07': '이유 둘 다면 기간 만료', 'B-08': '재확인 문구·순서', 'B-09': '장바구니 변경 기준',
+  'B-10': '주문서 토큰당 주문 1건', 'B-11': '로그인 후 이동', 'B-12': '대표 상품·외 N건',
+  'B-13': '초기 쿠폰 만료일, 시계 해제, reset과 시계', 'B-14': '재고 부족 해소, 10종 포함', 'B-15': '이름순 방향·기준',
+};
+const Q = { 'Q-01': '무료 배송 기준', 'Q-02': '적립은 구매 확정 때', 'Q-03': '만료 쿠폰 취소 시 복원',
+  'Q-04': '재고 1 동시 주문', 'Q-05': '세션 만료·잠금 없음', 'Q-06': '다른 탭 장바구니 변경' };
+const OTHER = {
+  '4장': 'v1.md 4장: 쿠폰·포인트 중 하나만 사용',
+  '공통-1': 'v1.md 1장 공통: 원 단위 정수, 1P=1원', '공통-2': '공통: 소수점 버림(정률 할인, 적립)',
+  '공통-3': '공통: 화면 금액 = API 금액', '공통-4': '공통: 금액 계산은 서버', '공통-5': '공통: 결제 금액 공식',
+  '6장-테스트 API': 'v1.md 6장: 테스트 지원 API', '6장-초기 데이터': 'v1.md 6장: 초기 데이터',
+  'P-06': 'v1.md 1장 화면 P-06 주문 완료', 'P-08': 'v1.md 1장 화면 P-08 내 정보',
+  'RUN-상품': 'v1-run.md 4장 초기 상품', 'RUN-서비스 API': 'v1-run.md 7장 서비스 API', 'RUN-TST': 'v1-run.md 6장 테스트 지원 API',
+  'NOTE-LGN': 'v1-notes.md 로그인', 'NOTE-PRD': 'v1-notes.md 상품 목록', 'NOTE-CART': 'v1-notes.md 장바구니',
+  'NOTE-CHK': 'v1-notes.md 주문서', 'NOTE-ORD': 'v1-notes.md 주문·주문 내역·취소', 'NOTE-ME': 'v1-notes.md 내 정보',
+  'NOTE-TST': 'v1-notes.md 테스트 지원 API',
+};
+const known = new Set([...Object.keys(SPEC), ...Object.keys(B), ...Object.keys(Q), ...Object.keys(OTHER)]);
+
+const refMap = new Map([...known].map(k => [k, []]));
+const unknown = [];
+for (const t of tcs) {
+  for (const ref of t['근거'].split(';').map(s => s.trim()).filter(Boolean)) {
+    if (!known.has(ref)) unknown.push(`${t.ID}: ${ref}`);
+    else refMap.get(ref).push(t.ID);
+  }
+}
+const missing = [...Object.keys(SPEC), ...Object.keys(B), ...Object.keys(Q)].filter(k => refMap.get(k).length === 0);
+
+// ── 검사: ID 형식·중복, 허용 값 ──
+const errors = [];
+const allowed = { '우선순위': ['P1', 'P2', 'P3'], '유형': ['기능', '경계값', '예외', '동시성', '시간'], '실행 방식': ['API', 'UI', '수동'] };
+const seen = new Set();
+for (const t of tcs) {
+  if (!/^TC-[A-Z]+-\d{3}$/.test(t.ID)) errors.push(`ID 형식: ${t.ID}`);
+  if (seen.has(t.ID)) errors.push(`ID 중복: ${t.ID}`);
+  seen.add(t.ID);
+  for (const [k, vs] of Object.entries(allowed)) if (!vs.includes(t[k])) errors.push(`${t.ID} ${k} 값: ${t[k]}`);
+  for (const k of head) if (k !== '비고' && !t[k]) errors.push(`${t.ID} 빈 칸: ${k}`);
+}
+
+// ── 집계 ──
+const count = key => { const m = {}; for (const t of tcs) m[t[key]] = (m[t[key]] || 0) + 1; return m; };
+const byArea = count('영역'), byPri = count('우선순위'), byType = count('유형'), byMode = count('실행 방식');
+const feat = {}; for (const t of tcs) for (const f of t['관련 기능'].split(';').map(s => s.trim())) feat[f] = (feat[f] || 0) + 1;
+const needSpec = tcs.filter(t => t['비고'].includes('기획 확인 필요'));
+const clockTcs = tcs.filter(t => t['관련 기능'].split(';').map(s => s.trim()).includes('시간'));
+
+const tbl = (obj, desc) => Object.keys(obj).map(k => `| ${k} | ${desc[k]} | ${refMap.get(k).length} | ${refMap.get(k).join(', ') || '**누락**'} |`).join('\n');
+const cnt = (m, order) => (order || Object.keys(m)).map(k => `| ${k} | ${m[k] || 0} |`).join('\n');
+
+const md = `# 추적표 (v1 기획 항목 ↔ TC)
+
+- 원본: \`tc/testcases.csv\` (TC ${tcs.length}개). 이 파일은 \`node scripts/check-traceability.mjs\`로 만든다. 손으로 고치지 않는다.
+- 근거 문서: \`docs/spec/v1.md\`, \`docs/release/v1-run.md\`, \`docs/release/v1-notes.md\` 세 개뿐이다. \`../mini-shop\` 코드는 보지 않았다.
+- 검사 결과: SPEC 누락 ${Object.keys(SPEC).filter(k => !refMap.get(k).length).length} / ${Object.keys(SPEC).length}, B 누락 ${Object.keys(B).filter(k => !refMap.get(k).length).length} / ${Object.keys(B).length}, Q 누락 ${Object.keys(Q).filter(k => !refMap.get(k).length).length} / ${Object.keys(Q).length}, 알 수 없는 근거 ID ${unknown.length}건, 형식 오류 ${errors.length}건
+
+## 1. SPEC 항목 (v1.md 2~5장)
+
+| 항목 | 내용 | TC 수 | TC |
+| --- | --- | --- | --- |
+${tbl(SPEC, SPEC)}
+
+## 2. 빌더 질문 결정 B-01~B-15 (v1.md 8장)
+
+| 항목 | 내용 | TC 수 | TC |
+| --- | --- | --- | --- |
+${tbl(B, B)}
+
+## 3. 확인 질문 결정 Q-01~Q-06 (v1.md 7장)
+
+| 항목 | 내용 | TC 수 | TC |
+| --- | --- | --- | --- |
+${tbl(Q, Q)}
+
+## 4. 그 밖의 근거 (공통 규칙, 6장, 실행 안내, 구현 메모)
+
+"근거" 열에 쓰는 라벨이다. NOTE-*는 v1-notes.md의 절, RUN-*은 v1-run.md의 장을 가리킨다.
+
+| 라벨 | 가리키는 곳 | TC 수 | TC |
+| --- | --- | --- | --- |
+${tbl(OTHER, OTHER)}
+
+## 5. 집계
+
+**영역**
+
+| 영역 | TC 수 |
+| --- | --- |
+${cnt(byArea)}
+
+**우선순위**
+
+| 우선순위 | TC 수 |
+| --- | --- |
+${cnt(byPri, ['P1', 'P2', 'P3'])}
+
+**유형** (TC마다 하나. 시각 경계는 "경계값", 경계가 아닌 시간 동작은 "시간"으로 적었다)
+
+| 유형 | TC 수 |
+| --- | --- |
+${cnt(byType, ['기능', '경계값', '예외', '동시성', '시간'])}
+
+- /test/clock을 쓰는 TC(관련 기능에 "시간"): ${clockTcs.length}개
+
+**실행 방식**
+
+| 실행 방식 | TC 수 |
+| --- | --- |
+${cnt(byMode, ['API', 'UI', '수동'])}
+
+## 6. 관련 기능 (6단계 영향 분석용)
+
+"관련 기능" 열은 이 TC 결과에 영향을 주는 기능이다. 아래 어휘만 쓴다.
+
+| 관련 기능 | TC 수 |
+| --- | --- |
+${Object.entries(feat).sort((a, b) => b[1] - a[1]).map(([k, v]) => `| ${k} | ${v} |`).join('\n')}
+
+## 7. 경계값 대응
+
+| 숫자 규칙 | 아래 / 경계 / 위 | TC |
+| --- | --- | --- |
+| 수량 1~10 | -1·0 / 1 / — , 9 / 10 / 11 | TC-CART-001, TC-CART-002, TC-CART-015 |
+| 수량 ≤ 재고 | 8 / 9 / 10 (재고 9), 1 / 2 (재고 1), 합산 3+2 / 3+3 (재고 5) | TC-CART-003, TC-CART-004, TC-CART-007 |
+| 다시 담기 합산 | 7+3 / 7+4 | TC-CART-006 |
+| 재고 0·1, 재고 = 수량 | 재고 0 / 1, 재고 = 수량 / 수량−1 | TC-PRD-018, TC-CART-018, TC-CNL-003 |
+| 10종류 | 9 / 10 / 11 | TC-CART-009, TC-CART-010, TC-CART-011 |
+| 정액 최소 20,000 | 19,000 / 20,000 / 21,000 | TC-CPN-001 |
+| 정률 최소 30,000 | 29,000 / 30,000 / 31,000 | TC-CPN-003 |
+| 정률 최대 할인 5,000 | 49,000 / 50,000 / 51,000 | TC-CPN-004 |
+| 포인트 최소 1,000P | 999 / 1,000 / 1,001 | TC-PNT-001 |
+| 포인트 ≤ 보유 | 2,999 / 3,000 / 3,001 (보유 3,000) | TC-PNT-002, TC-PNT-020 |
+| 포인트 한도 50% | 9,999 / 10,000 / 10,001 (합계 20,000) | TC-PNT-003, TC-PNT-008 |
+| 쿠폰·포인트 동시 판단(0 / 1) | 0·빈칸 / 1 | TC-PNT-014, TC-PNT-015 |
+| 무료 배송 30,000 | 29,000 / 30,000 / 31,000 | TC-SHP-001, TC-SHP-004 |
+| 검색어 30자 | 29 / 30 / 31 | TC-PRD-008, TC-PRD-009, TC-PRD-010 |
+| 구매 확정 168시간 | 167:59:59 / 168:00:00 / 168:00:01 | TC-ORD-025, TC-CNL-004 |
+| 쿠폰 만료 23:59:59 | 23:59:58 / 23:59:59 / 00:00:00 (KST, UTC 표기 포함) | TC-CPN-008, TC-CPN-009 |
+| 주문 번호 날짜·일련번호 | 23:59:59 / 00:00:00, 9999 / 10000 | TC-ORD-015, TC-ORD-016, TC-ORD-017 |
+| 외 N건 | N = 0 / 1 / 2 | TC-HIS-002 |
+
+## 8. v1 데이터로 확인할 수 없는 부분
+
+TC로 덮지 못한 규칙의 일부다. 데이터나 수단이 생기면(예: v2) TC를 추가한다.
+
+| 규칙 | 이유 |
+| --- | --- |
+| 금액 1원 단위 경계(29,999·30,001원 등) | 상품 가격이 모두 1,000원 단위이고 가격을 바꾸는 테스트 API가 없다. 가장 가까운 1,000원 단위로 경계를 잡았다 |
+| 정률 할인 버림(SPEC-CPN-02, 공통-2) | 상품 합계가 1,000원 단위라 10%에 소수점이 생기지 않는다. 적립 포인트 버림은 TC-PNT-017로 확인한다 |
+| 포인트 한도 50% 버림(SPEC-PNT-02) | 상품 합계가 1,000원 단위라 50%가 항상 정수다 |
+| 이름순 대소문자 무시, 같은 이름 등록순(B-15) | 초기 상품에 소문자로 시작하는 이름과 같은 이름이 없다 |
+| 지난 주문 금액 유지 - 가격·정책 변경(SPEC-HIS-02) | v1에 가격·정책을 바꾸는 수단이 없다. TC-HIS-005는 재고·시각 변경으로만 확인한다. v2 정책 변경 때 다시 확인한다 |
+| 로그인 세션 만료 없음(SPEC-LGN-04) | 짧은 실행으로 "만료되지 않음"을 보일 수 없다. 잠금 없음만 TC-LGN-011로 확인한다 |
+| B-08의 쿠폰 → 포인트 순서 | 쿠폰과 포인트를 함께 쓸 수 없어(B-06) 두 실패가 겹치는 상황을 만들 수 없다 |
+| 화면에서 서버만 계산함(공통-4) | 코드를 보지 않으므로 직접 확인하지 않는다. 화면 = API 비교(TC-COM-002)로 대신한다 |
+
+## 9. 기획 확인 필요 TC
+
+${needSpec.map(t => `- ${t.ID} ${t['제목']}: ${t['비고']}`).join('\n')}
+`;
+
+writeFileSync(OUT, md, 'utf8');
+
+console.log(`TC ${tcs.length}개`);
+console.log(`SPEC 누락: ${missing.filter(k => k.startsWith('SPEC')).join(', ') || '0'}`);
+console.log(`B 누락: ${missing.filter(k => k.startsWith('B-')).join(', ') || '0'}`);
+console.log(`Q 누락: ${missing.filter(k => k.startsWith('Q-')).join(', ') || '0'}`);
+console.log(`알 수 없는 근거: ${unknown.join(' | ') || '0'}`);
+console.log(`형식 오류: ${errors.join(' | ') || '0'}`);
+console.log('영역', JSON.stringify(byArea));
+console.log('우선순위', JSON.stringify(byPri));
+console.log('유형', JSON.stringify(byType));
+console.log('실행 방식', JSON.stringify(byMode));
+console.log('시간(clock) TC', clockTcs.length, '/ 기획 확인 필요', needSpec.length);
+if (missing.length || unknown.length || errors.length) process.exit(1);
