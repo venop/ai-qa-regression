@@ -2,9 +2,9 @@
 
 새 세션은 이 파일만 읽고 이어서 시작한다. 단계가 끝날 때마다 Claude Code가 갱신한다.
 
-- 마지막 갱신: 2026-12-08 12:03
-- 현재 단계: 3-2 Playwright 자동화 커밋 완료 → 3-2 독립 검토 대기
-- 마지막 커밋: 3-1: 독립 검토 반영 (e361afd)
+- 마지막 갱신: 2026-12-08 15:42
+- 현재 단계: 3-2 독립 검토 반영 커밋 완료 → 3-3 대기
+- 마지막 커밋: 3-2: Playwright 자동화와 v1.1 전체 실행 (c53172a)
 
 ## 끝난 것
 - 0단계 준비 (2026-12-07 15:31~15:41, 커밋 c439e76)
@@ -35,16 +35,25 @@
     - 동시성 6개 모두 겹친 회차 20/20, 연타 2개 클릭 5번 로그 확인, ORD-017 9999·10000 번호 확인
   - 결함 후보: docs/candidates/v1.md C-01(이름순 한글·영문 순서, 빌더 문서와 실제 동작 불일치). 최종 판정은 3-3
   - TC-CPN-002 비고 갱신(주문서 응답에 쿠폰 목록·사용 가능 여부가 있어 API 방식 유지)
+  - 커밋 c53172a
+- 3-2 독립 검토(새 세션, docs/reviews/3-2.md, 지적 43건: 수정 필요 12·권장 17·참고 14) → 반영 (2026-12-08 14:54~15:42, 커밋 대기)
+  - 반영/미반영 표: docs/reviews/3-2-response.md. 수정 필요 12 반영, 권장 16 반영 + R4-01 부분 반영, 참고 7 반영 + 7 미반영(이유 적음)
+  - 동시성: `fireRaw`(node:http 직접 송신, 미리 연결한 소켓, 송신 완료~응답 헤더 구간 겹침), 회차마다 송신 순서 교대, 시범 2회는 판정 제외, 의도한 결과 종류 각 1회 이상(judge `INTENT_OUTCOMES`가 로그로 다시 계산·대조). 기준은 tc/README.md
+  - 좁은 Pass 5건(TC-COM-001·002, ORD-001·002, PNT-003)을 기대 결과 항목 전부 정확히 일치로 고침
+  - QT-07(기획 결정, 이름순 한글 먼저)로 TC-PRD-005·013 기대 결과·근거 변경. C-01 → "v1-notes.md 내부 모순, 문서 결함 Minor", 증거 docs/evidence/C-01-1~3
+  - 판정 해석(decision-log): 3-2 전체 실행의 동시성 TC 6개(TC-ORD-009·010·011·019·022·CNL-007, ORD-010은 R3-01 근거로 기준을 맞춤), 좁은 Pass 5건은 R4 Blocked로 봄. PRD-005·013 Fail은 3-3에서 다시 판정. 보관 CSV는 고치지 않음
+  - 증거 보존: .gitattributes `docs/runs/** -text`, `docs/evidence/** -text`, 원본 CSV 재복사 후 `git add --renormalize`, `scripts/keep-run.mjs`(바이트 복사·해시 대조·docs/runs/SHA256SUMS)
+  - 자가 검증 140건 불일치 0(CSV 파서 11, 실제 testcases.csv 개수 9, judgeRun 6, 동시성 겹침 재계산·결과 종류 포함) → docs/selfcheck/3-2-judge.md
+  - 재확인 실행(R7, 고친 테스트 27개, tc/runlists/3-2-recheck.txt): Pass 27, 7.3초 → docs/runs/3-2-recheck-20261208-153545.csv. 동시성 6개 모두 시범 2/2·본 20/20 겹침, 결과 종류 모두 나옴(ORD-009 일반 10·많음 10 등)
 
 ## 진행 중 (멈춘 지점)
-- 작업: 3-2 커밋 완료("3-2: Playwright 자동화와 v1.1 전체 실행"). 다음은 3-2 독립 검토
+- 작업: 3-2 독립 검토 반영 커밋 완료("3-2: 독립 검토 반영", docs/reviews/3-2.md·docs/spec/v1.md 함께). 다음은 3-3
 - TC를 고칠 때는 tc/README.md "TC를 고치는 방법"을 따른다 (testcases.csv가 원본. 행마다 고치고 `node scripts/check-traceability.mjs`)
 
 ## 다음에 할 것 (순서대로)
 - 실습 전체 계획·단계별 완료 기준·결정 사항은 docs/plan.md에 있다. 새 세션은 status.md 다음으로 plan.md를 읽는다.
-1. 3-2 독립 검토(새 세션, docs/reviews/3-2.md) → 반영
-2. 3-3: 결함 후보 C-01 최종 판정(준영). 결함이면 TC-PRD-005·013에 test.fail() 표시 후 영향 TC 재실행(R7) → v1.1 기준선 결과 확정
-3. 이후 docs/plan.md 4단계(v2 기획)
+1. 3-3: C-01 버그 리포트(문서 결함 Minor, v1-notes.md 26행), v1.1 전체 기준선 실행(`node scripts/regress.mjs --list all --stage 3-3 --label full` → `keep-run.mjs`), TC-PRD-005·013 QT-07 기준 재판정 → v1.1 기준선 결과 확정
+2. 이후 docs/plan.md 4단계(v2 기획)
 
 ## 결정된 것 (2026-12-07)
 - docs/release/는 이 저장소(ai-qa-regression/docs/release/)로 한다. 빌더는 ../mini-shop 쪽에 릴리즈 노트와 변경 요약을 쓰고, 사용자가 버그 힌트가 없는지 확인한 뒤 이 폴더로 직접 복사한다. QA 세션은 ../mini-shop 쪽 문서를 직접 읽지 않는다.
@@ -65,6 +74,13 @@
 - reports/는 원시 실행 결과용으로 gitignore 유지. 후보 목록은 docs/candidates/v1.md(커밋 대상)
 - 실행 결과 CSV는 docs/runs/<단계>-<label>-<시각>.csv로 복사해 커밋한다(tc/README.md "실행 결과 CSV 보관"). 3-2 전체 실행: docs/runs/3-2-full-20261208-115842.csv
 - 실행 시간 비교는 TC-ORD-017 포함·제외 시간을 둘 다 기록한다(plan.md 측정 항목 비고)
+
+## 결정된 것 (2026-12-08, 3-2 반영)
+- QT-07: 이름순은 한글 먼저(가나다 → ABC), 영문끼리 대소문자 무시. v1-notes.md "영문 이름이 한글 이름보다 앞"은 문서 오류
+- C-01 분류: 빌더 문서(v1-notes.md) 내부 모순, 문서 결함 Minor. 버그 리포트는 3-3
+- 3-2 실행 해석은 docs/decision-log.md에만 기록하고 docs/runs/ 파일은 고치지 않는다
+- 동시성 TC는 실제 송신·응답 시각으로 겹침 판단, 송신 순서를 섞고 의도한 결과 각 1회 이상이어야 Pass. 겹침 로그는 docs/runs/concurrency/에 증거로 보관
+- 전체 기준선 실행은 3-3에서 한다(3-2 반영은 고친 테스트만 재확인)
 - TC-CPN-002는 API 방식 유지(주문서 응답에 쿠폰 목록·사용 가능 여부 있음)
 
 ## 결정 대기 (사용자 판단 필요)

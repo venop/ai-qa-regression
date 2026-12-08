@@ -1,0 +1,33 @@
+# 3-2 독립 검토 반영 후 재확인 실행(R7) 목록. 고친 테스트만.
+# 동시성(겹침 측정·순서 교대, R3-01~05)
+TC-ORD-009
+TC-ORD-010
+TC-ORD-011
+TC-ORD-019
+TC-ORD-022
+TC-CNL-007
+# 연타(클릭 전달 기록, R1-11)
+TC-ORD-020
+TC-CNL-008
+# 좁은 Pass(R1-01~05)
+TC-COM-001
+TC-COM-002
+TC-ORD-001
+TC-ORD-002
+TC-PNT-003
+# 기대 결과 근거 변경(QT-07)
+TC-PRD-005
+TC-PRD-013
+# 권장·참고 반영으로 고친 테스트
+TC-PNT-017
+TC-PNT-019
+TC-PNT-023
+TC-ORD-030
+TC-CART-018
+TC-CART-012
+TC-TST-001
+TC-LGN-010
+TC-CART-003
+TC-CART-004
+TC-PRD-018
+TC-ORD-021

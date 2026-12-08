@@ -37,6 +37,7 @@ test('TC-CART-003 재고가 상한일 때 경계 8/9/10(재고 9)', async ({ as,
   for (const q of [8, 9]) {
     await n.clearCart();
     expect((await n.add(1, q)).status, `qty ${q}`).toBeLessThan(300);
+    expect((await n.cart()).items.map((i: any) => [i.productId, i.qty]), `qty ${q} 담김`).toEqual([[1, q]]);
   }
   await n.clearCart();
   const x = await n.add(1, 10);
@@ -47,6 +48,7 @@ test('TC-CART-003 재고가 상한일 때 경계 8/9/10(재고 9)', async ({ as,
 test('TC-CART-004 재고 1 상품 1/2개', async ({ as }) => {
   const n = await as('normal');
   expect((await n.add(8, 1)).status).toBeLessThan(300);
+  expect((await n.cart()).items.map((i: any) => [i.productId, i.qty]), '1개 담김').toEqual([[8, 1]]);
   await n.clearCart();
   const x = await n.add(8, 2);
   expect(x.status).toBeGreaterThanOrEqual(400);
@@ -131,8 +133,14 @@ test('TC-CART-012 수량 변경 시 상품 합계 즉시 재계산', async ({ pa
   await ui.fill([[1, 1], [6, 1]]);
   await page.goto('/#/cart');
   await expect(page.locator('#subtotal')).toHaveText('17,000원');
+  // "새로고침 없이": 문서가 다시 로드되면 이 표시가 사라진다(검토 3-2 R1-08)
+  await page.evaluate(() => { (window as any).__noReload = 'cart-012'; });
+  let loads = 0;
+  page.on('load', () => { loads++; });
   await page.locator('tr[data-product-id="1"] select.qty').selectOption('3');
   await expect(page.locator('#subtotal')).toHaveText('41,000원');
+  expect(await page.evaluate(() => (window as any).__noReload), '문서 다시 로드 없음').toBe('cart-012');
+  expect(loads, 'load 이벤트 0회').toBe(0);
   expect((await ui.cart()).subtotal).toBe(41000);
 });
 
@@ -207,6 +215,7 @@ test('TC-CART-018 재고 부족 경계: 재고 = 수량 / 수량−1', async ({ 
   expect((await n.cart()).hasShortage, '재고 4').toBe(true);
   const x = await n.checkout();
   expect(x.status, '재고 4: 주문서 거절').toBeGreaterThanOrEqual(400);
+  expect(x.body.error, '재고 4: 거절 문구').toBe(MSG_SHORT);
 });
 
 test('TC-CART-019 수량을 재고 이하로 줄여 재고 부족 해소', async ({ page, ui, t }) => {

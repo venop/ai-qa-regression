@@ -53,6 +53,30 @@ export function parseRounds(desc) {
 
 // ---------- 의도 실행 확인(동시성·연타·대량) ----------
 /**
+ * 동시성 TC가 의도한 결과 종류. 테스트 코드와 따로 여기에 적어 두고, 로그의 outcome과 대조한다(검토 3-2 R3-02, R3-05).
+ * 겹친 본 회차에서 종류마다 1회 이상 나와야 한다. 근거: tc/testcases.csv 기대 결과, tc/README.md 동시성 TC.
+ */
+export const INTENT_OUTCOMES = {
+  'TC-ORD-009': ['일반 성공', '많음 성공'],
+  'TC-ORD-010': ['일반 먼저·둘 다 성공', '많음 먼저·둘 다 성공'],
+  'TC-ORD-011': ['일반 성공', '많음 성공', '신규 성공'],
+  'TC-ORD-019': ['1건 생성·4건 같은 주문'],
+  'TC-ORD-022': ['A 성공', 'B 성공'],
+  'TC-CNL-007': ['1건 취소·4건 이미 취소'],
+};
+export const MIN_ROUNDS = 20;
+
+/** 회차 로그의 요청별 시각으로 겹침을 다시 계산한다: 가장 늦은 sentAt < 가장 이른 respondedAt. 계산 못 하면 null */
+export function recomputeOverlap(round) {
+  const rs = round?.results;
+  if (!Array.isArray(rs) || rs.length < 2) return null;
+  const nums = (k) => rs.map(r => r?.[k]);
+  const sent = nums('sentAt'), resp = nums('respondedAt');
+  if ([...sent, ...resp].some(v => typeof v !== 'number' || !Number.isFinite(v) || v < 0)) return null;
+  return Math.max(...sent) < Math.min(...resp);
+}
+
+/**
  * 로그로 TC 의도가 실행됐는지 확인한다(CLAUDE.md 결과 판정, 03 체크리스트 3장).
  * 반환: null = 확인됨, 문자열 = Blocked 사유(R4)
  */
@@ -67,14 +91,31 @@ export function checkIntent(tcId, tcType, logs, annotations) {
   }
   if (tcType !== '동시성') return null;
   if (rounds.length) {
+    const intended = INTENT_OUTCOMES[tcId];
+    if (!intended) return '의도한 결과 종류가 judge에 정의되지 않음';
+    if (rounds.some(l => l.phase !== 'trial' && l.phase !== 'main')) return '회차 로그에 phase(trial/main)가 없음(이전 형식)';
     const a = annotations.find(x => x.type === 'rounds');
     const r = a ? parseRounds(a.description) : null;
     if (!r) return `회차 기록을 해석할 수 없음(${a ? a.description : '기록 없음'})`;
     if (r.need < 1) return `필요 회차가 ${r.need}회로 잘못됨`;
-    const overlapped = rounds.filter(l => l.overlapped === true).length;
-    if (overlapped !== r.ok) return `로그의 겹친 회차 ${overlapped}회와 기록 ${r.ok}회가 다름`;
-    if (rounds.length !== r.tries) return `로그 회차 ${rounds.length}회와 기록 ${r.tries}회가 다름`;
+    if (r.need < MIN_ROUNDS) return `필요 회차 ${r.need}회 < 기준 ${MIN_ROUNDS}회`;
+    const main = rounds.filter(l => l.phase === 'main');
+    for (const l of rounds) {
+      const re = recomputeOverlap(l);
+      if (re === null) return `${l.phase} ${l.round}회차의 요청 시각을 계산할 수 없음`;
+      if (re !== (l.overlapped === true)) return `${l.phase} ${l.round}회차 겹침 기록(${l.overlapped})과 다시 계산한 값(${re})이 다름`;
+    }
+    const over = main.filter(l => l.overlapped === true);
+    if (over.length !== r.ok) return `로그의 겹친 본 회차 ${over.length}회와 기록 ${r.ok}회가 다름`;
+    if (main.length !== r.tries) return `로그 본 회차 ${main.length}회와 기록 ${r.tries}회가 다름`;
     if (r.ok < r.need) return `겹친 회차 ${r.ok}회 < 필요 ${r.need}회`;
+    const count = Object.fromEntries(intended.map(o => [o, 0]));
+    for (const l of over) {
+      if (!(l.outcome in count)) return `${l.round}회차 결과 "${l.outcome}"는 의도한 결과가 아님`;
+      count[l.outcome]++;
+    }
+    const missing = intended.filter(o => count[o] === 0);
+    if (missing.length) return `나오지 않은 결과: ${missing.join(', ')} (${JSON.stringify(count)})`;
     return null;
   }
   if (clicks.length) {
@@ -96,6 +137,14 @@ export function attemptVerdict(status) {
     case 'skipped': return 'Not Run';
     default: return 'Blocked'; // 알 수 없는 상태는 판정 불가(R4)
   }
+}
+
+/** 오류 메시지로 준비 단계 실패를 구분한다. 해당 없으면 '' */
+export function setupTag(message) {
+  const m = String(message ?? '');
+  if (/ECONNREFUSED|ECONNRESET|socket hang up/i.test(m)) return '[서버 연결 실패] ';
+  if (/\/test\/(reset|clock|stock|price|points|coupons)/.test(m)) return '[테스트 API 호출 실패] ';
+  return '';
 }
 
 const firstLine = (s) => String(s ?? '').replace(/\u001b\[[0-9;]*m/g, '').split('\n').map(x => x.trim()).filter(Boolean).slice(0, 2).join(' / ').slice(0, 240);
@@ -133,12 +182,16 @@ export function judgeTc(tc, tests, logs = [], ctx = {}) {
     return { result: 'Blocked', rule: 'R3', note: `${last.status}: ${firstLine(last.error?.message) || '끝나지 않은 실행'}` };
   }
   if (v === 'Fail') {
-    if (knownFail) return { result: 'Fail', rule: 'R1', note: `알려진 결함(test.fail): ${firstLine(last.error?.message)}` };
-    return { result: 'Fail', rule: 'R1', note: firstLine(last.error?.message) || '실패(메시지 없음)' };
+    const msg = firstLine(last.error?.message) || '실패(메시지 없음)';
+    // 준비·정리 단계나 서버 연결 실패는 비고 앞에 표시한다(검토 3-2 R5-03). 판정은 R6에 따라 Fail 유지
+    const tag = setupTag(last.error?.message);
+    if (knownFail) return { result: 'Fail', rule: 'R1', note: `알려진 결함(test.fail): ${tag}${msg}` };
+    return { result: 'Fail', rule: 'R1', note: `${tag}${msg}` };
   }
   // 여기부터 Pass 후보
   if (knownFail) {
-    // test.fail()인데 본문이 실패하지 않음: Playwright가 failed로 보고한다. 기대 결과 충족 여부를 이 도구로 판단하지 않는다
+    // test.fail()인데 본문이 통과함(결과 status는 passed, Playwright는 unexpected로 본다).
+    // 결함이 고쳐졌는지 사람이 확인해야 해서 Pass로 두지 않는다(tc/README.md "판정 스크립트 해석")
     return { result: 'Blocked', rule: 'R4', note: 'test.fail 표시인데 본문이 통과함. 결함 수정 여부 확인 필요' };
   }
   const blocked = ann.filter(a => a.type === 'blocked');
@@ -171,7 +224,7 @@ export function judgeRun(runDir, tcRows) {
   const reportPath = join(runDir, 'results.json');
   const report = existsSync(reportPath) ? JSON.parse(readFileSync(reportPath, 'utf8')) : null;
   const meta = existsSync(join(runDir, 'meta.json')) ? JSON.parse(readFileSync(join(runDir, 'meta.json'), 'utf8')) : {};
-  const selected = readFileSync(join(runDir, 'selected.txt'), 'utf8').split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+  const selected = readFileSync(join(runDir, 'selected.txt'), 'utf8').replace(/^﻿/, '').split(/\r?\n/).map(s => s.trim()).filter(Boolean);
   const byTc = new Map();
   for (const t of report ? flattenSpecs(report) : []) {
     const id = tcOfTitle(t.title); if (!id) continue;
@@ -189,7 +242,16 @@ export function judgeRun(runDir, tcRows) {
     const sec = tests.flatMap(t => t.results ?? []).reduce((a, r) => a + (r.duration ?? 0), 0) / 1000;
     rows.push([id, tc?.['제목'] ?? '', tc?.['실행 방식'] ?? '', j.result, j.rule, sec.toFixed(1), j.note]);
   }
-  return { rows, report, meta };
+  // 실행 범위 대조(검토 3-2 R6-02): 선택한 자동 TC와 실제로 결과가 있는 TC
+  const manual = new Set(tcRows.filter(r => r['실행 방식'] === '수동').map(r => r.ID));
+  const expected = selected.filter(id => !manual.has(id));
+  const ran = [...byTc.keys()].filter(id => byTc.get(id).some(t => (t.results ?? []).some(r => r.status !== 'skipped')));
+  const scope = {
+    expected: expected.length, ran: ran.length,
+    notRun: expected.filter(id => !ran.includes(id)),
+    extra: [...byTc.keys()].filter(id => !selected.includes(id)),
+  };
+  return { rows, report, meta, scope };
 }
 
 function main() {
@@ -198,7 +260,7 @@ function main() {
     console.error('사용: node scripts/judge.mjs <실행 폴더(selected.txt가 있는 곳)>');
     process.exit(2);
   }
-  const { rows, meta } = judgeRun(runDir, loadTcs());
+  const { rows, meta, scope } = judgeRun(runDir, loadTcs());
   writeFileSync(join(runDir, 'results.csv'), toCsv(['TC', '제목', '실행 방식', '결과', '근거 조항', '소요(초)', '비고'], rows));
   const count = {};
   for (const r of rows) count[r[3]] = (count[r[3]] ?? 0) + 1;
@@ -208,6 +270,7 @@ function main() {
     `- 선택 TC: ${rows.length}개`,
     `- 결과: ${['Pass', 'Fail', 'Blocked', 'N/A', 'Not Run'].map(k => `${k} ${count[k] ?? 0}`).join(', ')}`,
     meta.elapsedSec != null ? `- 실행 시간: ${meta.elapsedSec.toFixed(1)}초 (${meta.startedAt} ~ ${meta.endedAt}, 종료 코드 ${meta.exitCode})` : '- 실행 시간: 기록 없음',
+    `- 실행 범위 대조: 선택한 자동 TC ${scope.expected}개, 결과가 있는 TC ${scope.ran}개, 선택했지만 실행 안 됨 ${scope.notRun.join(', ') || '없음'}, 선택 안 했는데 실행됨 ${scope.extra.join(', ') || '없음'}`,
     '', '## Pass가 아닌 TC', '',
     '| TC | 결과 | 조항 | 비고 |', '|---|---|---|---|',
     ...notPass.map(r => `| ${r[0]} | ${r[3]} | ${r[4]} | ${String(r[6]).replace(/\|/g, '\\|')} |`), '',

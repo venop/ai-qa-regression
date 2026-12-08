@@ -1,4 +1,4 @@
-import { test, expect, loginPage, runRounds, fireTogether, logRound, markBlocked, type Shop } from './support/shop';
+import { test, expect, loginPage, runRounds, fireRaw, briefRaw, rotate, logRound, installClickCounter, clicksDelivered, type Shop } from './support/shop';
 
 const E_STOCK = '재고가 부족합니다';
 const E_CHANGED = '장바구니가 변경되었습니다. 다시 확인해 주세요';
@@ -6,15 +6,14 @@ const E_TOKEN = '주문서 정보가 없습니다. 장바구니에서 다시 주
 const NORMAL = 'normal@minishop.test';
 const detail = async (n: Shop, no: string) => { const x = await n.orderDetail(no); expect(x.status, `상세 ${no}`).toBe(200); return x.body.order ?? x.body; };
 const cartOf = async (n: Shop) => (await n.cart()).items.map((i: any) => [i.productId, i.qty]);
-/** 동시 요청 결과 요약(로그용) */
-const brief = (rs: any[]) => rs.map(r => ({ sentAt: +r.sentAt.toFixed(2), respondedAt: +r.respondedAt.toFixed(2), status: r.status, orderNo: r.body?.order?.orderNo, error: r.body?.error }));
 
 test('TC-ORD-001 주문서 금액 항목 표시', async ({ page, ui }) => {
   await loginPage(page, 'normal');
   await ui.fill([[6, 4], [15, 1]]);
   await page.goto('/#/checkout');
-  for (const [sel, v] of [['#amt-subtotal', '21,000원'], ['#amt-coupon', '-0원'], ['#amt-points', '0'], ['#amt-shipping', '3,000원'], ['#amt-total', '24,000원'], ['#amt-earn', '210P']] as const)
-    await expect(page.locator(sel), sel).toContainText(v);
+  // 값은 TC 기대 결과, 표시 형식(원·P·부호)은 화면 형식(tc/README.md "화면 표시 형식"). 정확히 일치로 본다(검토 3-2 R1-03)
+  for (const [sel, v] of [['#amt-subtotal', '21,000원'], ['#amt-coupon', '-0원'], ['#amt-points', '-0원'], ['#amt-shipping', '3,000원'], ['#amt-total', '24,000원'], ['#amt-earn', '210P']] as const)
+    await expect(page.locator(sel), sel).toHaveText(v);
 });
 
 test('TC-ORD-002 쿠폰·포인트를 바꾸면 모든 항목 재계산', async ({ page, ui }) => {
@@ -23,18 +22,18 @@ test('TC-ORD-002 쿠폰·포인트를 바꾸면 모든 항목 재계산', async 
   await page.goto('/#/checkout');
   const chk = async (label: string, d: string, p: string, total: string, earn: string) => {
     await expect(page.locator('#amt-coupon'), `${label} 할인`).toHaveText(d);
-    await expect(page.locator('#amt-points'), `${label} 포인트`).toContainText(p);
+    await expect(page.locator('#amt-points'), `${label} 포인트`).toHaveText(p);
     await expect(page.locator('#amt-total'), `${label} 결제`).toHaveText(total);
     await expect(page.locator('#amt-earn'), `${label} 적립`).toHaveText(earn);
     await expect(page.locator('#amt-subtotal'), `${label} 상품 합계`).toHaveText('21,000원');
     await expect(page.locator('#amt-shipping'), `${label} 배송비`).toHaveText('3,000원');
   };
   await page.locator('#coupon-list input[name=coupon][value="1"]').check();
-  await chk('1)', '-3,000원', '0', '21,000원', '180P');
+  await chk('1)', '-3,000원', '-0원', '21,000원', '180P');
   await page.locator('#coupon-list input[name=coupon][value=""]').check();
-  await chk('2)', '-0원', '0', '24,000원', '210P');
+  await chk('2)', '-0원', '-0원', '24,000원', '210P');
   await page.locator('#points').fill('1000');
-  await chk('3)', '-0원', '1,000', '23,000원', '200P');
+  await chk('3)', '-0원', '-1,000원', '23,000원', '200P');
 });
 
 test('TC-ORD-003 주문서를 연 뒤 재고 부족 → 거절, 아무것도 바뀌지 않음', async ({ as, t }) => {
@@ -120,19 +119,33 @@ test('TC-ORD-008 재고 부족이 쿠폰보다 먼저', async ({ as, t }) => {
   expect(o.body.error).toBe(E_STOCK);
 });
 
+/** 주문 본문 */
+const orderBody = (token: string, couponId: number | null = null, points = '') => ({ token, couponId, points });
+/** 동시 요청 결과의 공통 로그 */
+const rawLog = (f: Awaited<ReturnType<typeof fireRaw>>) => ({ lastSent: +f.lastSent.toFixed(3), firstResp: +f.firstResp.toFixed(3), sendOrder: f.results.map(r => r.label), results: briefRaw(f.results) });
+/** 201을 받은 요청의 label. 정확히 1건이 아니면 '기타' */
+const winner = (f: Awaited<ReturnType<typeof fireRaw>>) => { const w = f.results.filter(r => r.status === 201); return w.length === 1 ? w[0].label : '기타'; };
+
 test('TC-ORD-009 동시 주문: 재고 1, 두 계정 → 하나만 성공', async ({ as, t, runDir }, info) => {
-  test.setTimeout(120_000);
+  test.setTimeout(180_000);
   const nm = await as('normal'), rc = await as('rich');
+  // 의도한 경우: 일반이 이기는 경우, 많음이 이기는 경우(각 1회 이상). 회차마다 먼저 보내는 계정을 바꾼다
   await runRounds(info, runDir, {
-    round: async () => {
+    outcomes: ['일반 성공', '많음 성공'],
+    round: async (i) => {
       await t.reset();
       await nm.fill([[8, 1]]); await rc.fill([[8, 1]]);
       const a = await nm.openCheckout(), b = await rc.openCheckout();
-      const f = await fireTogether([() => nm.order(a.token, 1), () => rc.order(b.token, null, '1000')]);
-      const [rn, rr] = f.results;
+      const f = await fireRaw(rotate([
+        { label: '일반', shop: nm, method: 'POST', path: '/api/orders', data: orderBody(a.token, 1) },
+        { label: '많음', shop: rc, method: 'POST', path: '/api/orders', data: orderBody(b.token, null, '1000') },
+      ], i));
+      const rn = f.results.find(r => r.label === '일반')!, rr = f.results.find(r => r.label === '많음')!;
+      const w = winner(f);
       return {
         overlapped: f.overlapped,
-        log: { lastSent: f.lastSent, firstResp: f.firstResp, normal: brief([rn])[0], rich: brief([rr])[0] },
+        outcome: w === '기타' ? '기타' : `${w} 성공`,
+        log: rawLog(f),
         check: async () => {
           const ok = [rn, rr].filter(r => r.status === 201);
           expect(ok.length, '성공 1건').toBe(1);
@@ -156,18 +169,25 @@ test('TC-ORD-009 동시 주문: 재고 1, 두 계정 → 하나만 성공', asyn
 });
 
 test('TC-ORD-010 동시 주문: 재고 2, 두 계정 각 1개 → 둘 다 성공', async ({ as, t, runDir }, info) => {
-  test.setTimeout(120_000);
+  test.setTimeout(180_000);
   const nm = await as('normal'), rc = await as('rich');
+  // 의도한 경우: 어느 계정이 먼저 보내도 둘 다 성공(송신 순서 두 가지 각 1회 이상)
   await runRounds(info, runDir, {
-    round: async () => {
+    outcomes: ['일반 먼저·둘 다 성공', '많음 먼저·둘 다 성공'],
+    round: async (i) => {
       await t.reset();
       await t.stock(8, 2);
       await nm.fill([[8, 1]]); await rc.fill([[8, 1]]);
       const a = await nm.openCheckout(), b = await rc.openCheckout();
-      const f = await fireTogether([() => nm.order(a.token), () => rc.order(b.token)]);
+      const f = await fireRaw(rotate([
+        { label: '일반', shop: nm, method: 'POST', path: '/api/orders', data: orderBody(a.token) },
+        { label: '많음', shop: rc, method: 'POST', path: '/api/orders', data: orderBody(b.token) },
+      ], i));
+      const both = f.results.every(r => r.status === 201);
       return {
         overlapped: f.overlapped,
-        log: { lastSent: f.lastSent, firstResp: f.firstResp, results: brief(f.results) },
+        outcome: both ? `${f.results[0].label} 먼저·둘 다 성공` : '기타',
+        log: rawLog(f),
         check: async () => {
           expect(f.results.map(r => r.status), '둘 다 201').toEqual([201, 201]);
           expect((await nm.product(8)).body.stock, '재고 0').toBe(0);
@@ -178,18 +198,23 @@ test('TC-ORD-010 동시 주문: 재고 2, 두 계정 각 1개 → 둘 다 성공
 });
 
 test('TC-ORD-011 동시 주문: 재고 1, 세 계정 → 1건만 성공', async ({ as, t, runDir }, info) => {
-  test.setTimeout(120_000);
+  test.setTimeout(180_000);
+  const labels = ['일반', '많음', '신규'];
   const accs = [await as('normal'), await as('rich'), await as('new')];
+  // 의도한 경우: 세 계정이 각각 이기는 경우(각 1회 이상). 회차마다 먼저 보내는 계정을 돌린다
   await runRounds(info, runDir, {
-    round: async () => {
+    outcomes: labels.map(l => `${l} 성공`),
+    round: async (i) => {
       await t.reset();
       for (const s of accs) await s.fill([[8, 1]]);
-      const toks = [];
+      const toks: string[] = [];
       for (const s of accs) toks.push((await s.openCheckout()).token);
-      const f = await fireTogether(accs.map((s, i) => () => s.order(toks[i])));
+      const f = await fireRaw(rotate(accs.map((s, k) => ({ label: labels[k], shop: s, method: 'POST', path: '/api/orders', data: orderBody(toks[k]) })), i));
+      const w = winner(f);
       return {
         overlapped: f.overlapped,
-        log: { lastSent: f.lastSent, firstResp: f.firstResp, results: brief(f.results) },
+        outcome: w === '기타' ? '기타' : `${w} 성공`,
+        log: rawLog(f),
         check: async () => {
           expect(f.results.filter(r => r.status === 201).length, '성공 1건').toBe(1);
           const fails = f.results.filter(r => r.status !== 201);
@@ -296,17 +321,23 @@ test('TC-ORD-018 같은 토큰으로 다시 요청하면 같은 주문', async (
 });
 
 test('TC-ORD-019 같은 토큰 동시 요청(연타 API)', async ({ as, t, runDir }, info) => {
-  test.setTimeout(120_000);
+  test.setTimeout(180_000);
   const n = await as('rich');
+  // 의도한 경우: 같은 요청 5개라 결과 종류는 하나(201 1건 + 200 4건, 같은 주문 번호). 어느 요청이 201인지는 로그에 남긴다
+  const OK = '1건 생성·4건 같은 주문';
   await runRounds(info, runDir, {
+    outcomes: [OK],
     round: async () => {
       await t.reset();
       await n.fill([[1, 1]]);
       const co = await n.openCheckout();
-      const f = await fireTogether(Array.from({ length: 5 }, () => () => n.order(co.token, null, '1000')));
+      const f = await fireRaw(Array.from({ length: 5 }, (_, k) => ({ label: `요청${k + 1}`, shop: n, method: 'POST', path: '/api/orders', data: orderBody(co.token, null, '1000') })));
+      const st = f.results.map(r => r.status);
+      const same = new Set(f.results.map(r => r.body?.order?.orderNo)).size === 1;
       return {
         overlapped: f.overlapped,
-        log: { lastSent: f.lastSent, firstResp: f.firstResp, results: brief(f.results) },
+        outcome: st.filter(s => s === 201).length === 1 && st.filter(s => s === 200).length === 4 && same ? OK : '기타',
+        log: { ...rawLog(f), winnerSlot: f.results.findIndex(r => r.status === 201) },
         check: async () => {
           const st = f.results.map(r => r.status);
           expect(st.filter(s => s === 201).length, `201 한 건 ${st}`).toBe(1);
@@ -338,6 +369,7 @@ test('TC-ORD-020 주문하기 연타(화면)', async ({ page, ui, runDir }, info
   await page.goto('/#/checkout');
   const btn = page.locator('#order-btn');
   await expect(btn).toBeEnabled();
+  await installClickCounter(page, ['#order-btn']);
   await btn.click();
   clicks.push({ at: Date.now() - t0, how: 'click' });
   await expect(btn, '3) 처리 중 비활성').toBeDisabled();
@@ -346,12 +378,13 @@ test('TC-ORD-020 주문하기 연타(화면)', async ({ page, ui, runDir }, info
     clicks.push({ at: Date.now() - t0, how: 'dispatchEvent' });
   }
   await page.waitForTimeout(300);
+  const delivered = await clicksDelivered(page); // 완료 화면으로 바뀌기 전에 읽는다
   release();
   await expect(page).toHaveURL(/#\/complete\//);
   await page.unrouteAll({ behavior: 'wait' });
   const orders = await ui.orders();
   const stock = (await ui.product(1)).body.stock;
-  logRound(runDir, info, { tc: 'TC-ORD-020', clicks, postOrderRequestsAt: reqs, orders: orders.length, stock });
+  logRound(runDir, info, { tc: 'TC-ORD-020', clicks, deliveredClicks: delivered, postOrderRequestsAt: reqs, orders: orders.length, stock });
   expect(clicks.length, '보낸 클릭 5번 기록').toBe(5);
   expect(reqs.length, '보낸 주문 요청 1건').toBe(1);
   expect(orders.length, '주문 1건').toBe(1);
@@ -365,23 +398,31 @@ test('TC-ORD-021 같은 토큰 재요청에 다른 쿠폰·포인트 값', async
   const a = await n.order(co.token, 1);
   expect(a.status).toBe(201);
   const b = await n.order(co.token, null, '');
+  expect(b.status, '같은 토큰 재요청은 200').toBe(200);
   expect(b.body.order?.orderNo).toBe(a.body.order.orderNo);
   expect(b.body.order?.couponDiscount).toBe(3000);
   expect((await n.orders()).length).toBe(1);
 });
 
 test('TC-ORD-022 같은 계정 두 주문서 동시 주문 → 1건만', async ({ as, t, runDir }, info) => {
-  test.setTimeout(120_000);
+  test.setTimeout(180_000);
   const n = await as('rich');
+  // 의도한 경우: 토큰 A가 이기는 경우, B가 이기는 경우(각 1회 이상). 회차마다 먼저 보내는 토큰을 바꾼다
   await runRounds(info, runDir, {
-    round: async () => {
+    outcomes: ['A 성공', 'B 성공'],
+    round: async (i) => {
       await t.reset();
       await n.fill([[1, 2]]);
       const A = (await n.openCheckout()).token, B = (await n.openCheckout()).token;
-      const f = await fireTogether([() => n.order(A, null, '1000'), () => n.order(B, null, '1000')]);
+      const f = await fireRaw(rotate([
+        { label: 'A', shop: n, method: 'POST', path: '/api/orders', data: orderBody(A, null, '1000') },
+        { label: 'B', shop: n, method: 'POST', path: '/api/orders', data: orderBody(B, null, '1000') },
+      ], i));
+      const w = winner(f);
       return {
         overlapped: f.overlapped,
-        log: { lastSent: f.lastSent, firstResp: f.firstResp, results: brief(f.results) },
+        outcome: w === '기타' ? '기타' : `${w} 성공`,
+        log: rawLog(f),
         check: async () => {
           expect(f.results.filter(r => r.status === 201).length, '201 한 건').toBe(1);
           const other = f.results.find(r => r.status !== 201);
@@ -503,7 +544,7 @@ test('TC-ORD-030 주문 완료 화면 표시', async ({ page, ui }) => {
   await page.locator('#order-btn').click();
   await expect(page).toHaveURL(/#\/complete\/ORD-\d{8}-\d{4,}$/);
   await expect(page.locator('#order-no')).toHaveText(/^ORD-\d{8}-\d{4,}$/);
-  await expect(page.locator('#order-total')).toContainText('21,000원');
+  await expect(page.locator('#order-total')).toHaveText('21,000원');
   await expect(page.locator('#app')).toContainText('적립 예정 포인트');
-  await expect(page.locator('#order-earn')).toContainText('180');
+  await expect(page.locator('#order-earn')).toHaveText('180P');
 });

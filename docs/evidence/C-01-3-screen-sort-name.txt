@@ -1,0 +1,23 @@
+# C-01-3 화면 이름순 표시 순서
+# 수집: 2026-12-08 15:0x, reports/3-2/explore-dom3.mjs, /#/products?sort=name 의 .grid .product data-product-id 순서(POST /test/reset 직후)
+# 서버 실행 환경: Node v26.13.1, ICU 78.3 (npm --prefix ../mini-shop start, TEST_MODE=1)
+1	8	가죽 카드지갑
+2	15	극세사 수건
+3	3	린넨 셔츠
+4	13	머그컵
+5	20	미니 가습기
+6	1	베이직 반팔 티셔츠
+7	10	볼캡
+8	4	와이드 슬랙스
+9	19	유리 밀폐용기 세트
+10	12	장우산
+11	7	캔버스 토트백
+12	18	쿠션 커버
+13	16	텀블러
+14	5	후드 집업
+15	2	Denim Jacket
+16	17	Desk Lamp
+17	9	Leather Belt
+18	14	Scented Candle
+19	11	Silver Ring
+20	6	Wool Socks

@@ -1,9 +1,8 @@
-import { test, expect, loginPage, runRounds, fireTogether, logRound, type Shop } from './support/shop';
+import { test, expect, loginPage, runRounds, fireRaw, briefRaw, logRound, installClickCounter, clicksDelivered, type Shop } from './support/shop';
 
 const E_DONE = '이미 취소된 주문입니다';
 const E_CONFIRMED = '구매 확정된 주문은 취소할 수 없습니다';
 const detail = async (n: Shop, no: string) => { const x = await n.orderDetail(no); expect(x.status).toBe(200); return x.body.order ?? x.body; };
-const brief = (rs: any[]) => rs.map(r => ({ sentAt: +r.sentAt.toFixed(2), respondedAt: +r.respondedAt.toFixed(2), status: r.status, error: r.body?.error }));
 
 test('TC-CNL-001 결제 완료 주문 취소 → 재고·쿠폰 복원', async ({ as }) => {
   const n = await as('normal');
@@ -74,16 +73,22 @@ test('TC-CNL-006 취소된 주문 다시 취소', async ({ page, ui }) => {
 });
 
 test('TC-CNL-007 취소 동시 요청(연타 API)', async ({ as, t, runDir }, info) => {
-  test.setTimeout(120_000);
+  test.setTimeout(180_000);
   const n = await as('normal');
+  // 의도한 경우: 같은 요청 5개라 결과 종류는 하나(성공 1건 + "이미 취소" 4건). 어느 요청이 성공했는지는 로그에 남긴다
+  const OK = '1건 취소·4건 이미 취소';
   await runRounds(info, runDir, {
+    outcomes: [OK],
     round: async () => {
       await t.reset();
       const o = await n.buyOk([[1, 2]], { couponId: 1 });
-      const f = await fireTogether(Array.from({ length: 5 }, () => () => n.cancel(o.orderNo)));
+      const f = await fireRaw(Array.from({ length: 5 }, (_, k) => ({ label: `요청${k + 1}`, shop: n, method: 'POST', path: `/api/orders/${o.orderNo}/cancel` })));
+      const st = f.results.map(r => r.status);
+      const ok = st.filter(s => s === 200).length === 1 && f.results.filter(r => r.status !== 200).every(r => r.body?.error === E_DONE);
       return {
         overlapped: f.overlapped,
-        log: { lastSent: f.lastSent, firstResp: f.firstResp, results: brief(f.results) },
+        outcome: ok ? OK : '기타',
+        log: { lastSent: +f.lastSent.toFixed(3), firstResp: +f.firstResp.toFixed(3), sendOrder: f.results.map(r => r.label), results: briefRaw(f.results), winnerSlot: st.indexOf(200) },
         check: async () => {
           const st = f.results.map(r => r.status);
           expect(st.filter(s => s === 200).length, `성공 1건 ${st}`).toBe(1);
@@ -111,6 +116,7 @@ test('TC-CNL-008 취소 확인 버튼 연타(화면)', async ({ page, ui, runDir
   const held = new Promise<void>(res => { release = res; });
   await page.route(`**/api/orders/${o.orderNo}/cancel`, async route => { await held; await route.continue(); });
   await page.goto(`/#/orders/${o.orderNo}`);
+  await installClickCounter(page, ['#cancel-confirm', '#cancel-btn']);
   await page.locator('#cancel-btn').click();
   const confirm = page.locator('#cancel-confirm');
   await confirm.click();
@@ -121,13 +127,14 @@ test('TC-CNL-008 취소 확인 버튼 연타(화면)', async ({ page, ui, runDir
     if (await target.count()) { await target.dispatchEvent('click'); clicks.push({ at: Date.now() - t0, target: `${name}(dispatchEvent)` }); }
   }
   await page.waitForTimeout(300);
+  const delivered = await clicksDelivered(page);
   release();
   await expect.poll(() => resps.length, { message: '응답 수신' }).toBe(reqs.length);
   await page.unrouteAll({ behavior: 'wait' });
   const me = await ui.me();
   const d = await detail(ui, o.orderNo);
   const stock = (await ui.product(6)).body.stock;
-  logRound(runDir, info, { tc: 'TC-CNL-008', clicks, cancelRequestsAt: reqs, responses: resps, points: me.points, status: d.statusLabel, stock });
+  logRound(runDir, info, { tc: 'TC-CNL-008', clicks, deliveredClicks: delivered, cancelRequestsAt: reqs, responses: resps, points: me.points, status: d.statusLabel, stock });
   expect(clicks.length, '추가 클릭 4번을 보냈다').toBe(5);
   expect(d.statusLabel).toBe('취소됨');
   expect(me.points, '정확히 1,000만 복원').toBe(50000);

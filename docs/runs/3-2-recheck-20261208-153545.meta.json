@@ -1,0 +1,14 @@
+{
+  "stage": "3-2",
+  "label": "recheck",
+  "selected": 27,
+  "toRun": 27,
+  "manual": [],
+  "reuse": false,
+  "startedAt": "2026-12-08T06:35:45.125Z",
+  "command": "node C:\\Users\\kjo19\\ai-qa-regression\\node_modules\\@playwright\\test\\cli.js test --grep <grep 27개> --reporter=list,json",
+  "endedAt": "2026-12-08T06:35:52.445Z",
+  "elapsedSec": 7.319113199999999,
+  "exitCode": 0,
+  "interrupted": false
+}

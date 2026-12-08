@@ -1,0 +1,1 @@
+{"tc":"TC-ORD-020","clicks":[{"at":81,"how":"click"},{"at":96,"how":"dispatchEvent"},{"at":98,"how":"dispatchEvent"},{"at":100,"how":"dispatchEvent"},{"at":103,"how":"dispatchEvent"}],"postOrderRequestsAt":[79],"orders":1,"stock":49}

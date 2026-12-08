@@ -120,6 +120,9 @@ test('TC-LGN-010 로그아웃 후 로그인 화면 이동, 다시 로그인해�
   await expect(page).toHaveURL(/#\/login/);
   expect((await ui.call('GET', '/api/cart')).status).toBe(401);
   await fillLogin(page, ACC.normal.email, ACC.normal.password);
+  // 로그인 완료를 기다린 뒤 장바구니를 읽는다(검토 3-2 R1-10: 경쟁 상태 방지)
+  await expect(page).not.toHaveURL(/#\/login/);
+  await expect.poll(async () => (await ui.session()).body.loggedIn, { message: '다시 로그인됨' }).toBe(true);
   const c = await ui.cart();
   expect(c.items.map((i: any) => [i.productId, i.qty])).toEqual([[1, 2], [6, 1]]);
 });

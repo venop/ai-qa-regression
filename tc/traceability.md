@@ -2,7 +2,7 @@
 
 - 원본: `tc/testcases.csv` (TC 164개). 이 파일은 `node scripts/check-traceability.mjs`로 만든다. 손으로 고치지 않는다.
 - 근거 문서: `docs/spec/v1.md`, `docs/release/v1-run.md`, `docs/release/v1-notes.md` 세 개뿐이다. `../mini-shop` 코드는 보지 않았다.
-- 검사 결과: SPEC 누락 0 / 40, B 누락 0 / 15, Q 누락 0 / 6, QT 누락 0 / 6, 알 수 없는 근거 ID 0건, 형식 오류 0건
+- 검사 결과: SPEC 누락 0 / 40, B 누락 0 / 15, Q 누락 0 / 6, QT 누락 0 / 7, 알 수 없는 근거 ID 0건, 형식 오류 0건
 - 형식 검사에는 관련 기능 어휘, "clock을 쓰면 관련 기능에 시간", 시각 약식 표기 금지가 들어 있다. 우선순위·어휘 기준은 `tc/README.md`
 
 ## 1. SPEC 항목 (v1.md 2~5장)
@@ -81,7 +81,7 @@
 | Q-05 | 세션 만료·잠금 없음 | 1 | TC-LGN-011 |
 | Q-06 | 다른 탭 장바구니 변경 | 1 | TC-ORD-006 |
 
-## 3-1. QA 확인 질문 결정 QT-01~QT-06 (v1.md 9장)
+## 3-1. QA 확인 질문 결정 QT-01~QT-07 (v1.md 9장)
 
 | 항목 | 내용 | TC 수 | TC |
 | --- | --- | --- | --- |
@@ -91,6 +91,7 @@
 | QT-04 | 로그인 후 자동으로 담기지 않음 | 1 | TC-LGN-005 |
 | QT-05 | 취소된 주문에 취소 버튼 없음 | 1 | TC-CNL-006 |
 | QT-06 | 수량 변경 API 상한 초과 문구 | 1 | TC-CART-015 |
+| QT-07 | 이름순은 한글 먼저(가나다 → ABC), 영문끼리 대소문자 무시 (3-2 반영 때 결정) | 2 | TC-PRD-005, TC-PRD-013 |
 
 ## 4. 그 밖의 근거 (공통 규칙, 6장, 실행 안내, 구현 메모)
 
@@ -113,7 +114,7 @@
 | RUN-서비스 API | v1-run.md 7장 서비스 API | 1 | TC-LGN-004 |
 | RUN-TST | v1-run.md 6장 테스트 지원 API | 5 | TC-TST-001, TC-TST-002, TC-TST-003, TC-TST-004, TC-TST-005 |
 | NOTE-LGN | v1-notes.md 로그인 | 3 | TC-LGN-005, TC-LGN-008, TC-LGN-012 |
-| NOTE-PRD | v1-notes.md 상품 목록 | 3 | TC-PRD-005, TC-PRD-008, TC-PRD-015 |
+| NOTE-PRD | v1-notes.md 상품 목록 | 2 | TC-PRD-008, TC-PRD-015 |
 | NOTE-CART | v1-notes.md 장바구니 | 8 | TC-PRD-017, TC-CART-001, TC-CART-005, TC-CART-014, TC-CART-015, TC-CART-017, TC-CART-019, TC-CART-021 |
 | NOTE-CHK | v1-notes.md 주문서 | 4 | TC-PNT-007, TC-PNT-015, TC-PNT-016, TC-ORD-023 |
 | NOTE-ORD | v1-notes.md 주문·주문 내역·취소 | 13 | TC-ORD-017, TC-ORD-025, TC-ORD-026, TC-ORD-027, TC-ORD-028, TC-HIS-004, TC-HIS-006, TC-HIS-007, TC-CNL-004, TC-CNL-006, TC-CNL-009, TC-CNL-010, TC-CNL-012 |
@@ -239,4 +240,4 @@ TC로 덮지 못한 규칙의 일부다. 데이터나 수단이 생기면(예: v
 
 ## 9. 기획 확인 필요 TC
 
-- 없음 (QT-01~06은 v1.md 9장으로 확정돼 반영함)
+- 없음 (QT-01~07은 v1.md 9장으로 확정돼 반영함)

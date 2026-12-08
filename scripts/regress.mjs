@@ -57,13 +57,24 @@ async function main() {
   const all = tcs.map(r => r.ID);
   let ids;
   if (o.list === 'all') ids = all;
-  else if (existsSync(o.list)) ids = readFileSync(o.list, 'utf8').split(/\r?\n/).map(l => l.replace(/#.*/, '').trim()).filter(Boolean);
+  else if (existsSync(o.list)) ids = readFileSync(o.list, 'utf8').replace(/^﻿/, '').split(/\r?\n/).map(l => l.replace(/#.*/, '').trim()).filter(Boolean);
   else ids = o.list.split(',').map(s => s.trim()).filter(Boolean);
+  // --exclude도 --list처럼 검사한다(검토 3-2 R6-03): 모르는 ID·중복·목록에 없는 ID면 실행하지 않음
+  const exDup = o.exclude.filter((id, i) => o.exclude.indexOf(id) !== i);
+  const exUnknown = o.exclude.filter(id => !all.includes(id));
+  const exNotListed = o.exclude.filter(id => all.includes(id) && !ids.includes(id));
+  if (exDup.length || exUnknown.length || exNotListed.length) {
+    console.error(`--exclude 오류: 중복 ${exDup.join(',') || '없음'} / 모르는 ID ${exUnknown.join(',') || '없음'} / 목록에 없는 ID ${exNotListed.join(',') || '없음'}`);
+    process.exit(2);
+  }
   ids = ids.filter(id => !o.exclude.includes(id));
   const dup = ids.filter((id, i) => ids.indexOf(id) !== i);
   const unknown = ids.filter(id => !all.includes(id));
   if (dup.length || unknown.length) { console.error(`중복 ${dup.join(',') || '없음'} / 모르는 ID ${unknown.join(',') || '없음'}`); process.exit(2); }
   if (!ids.length) { console.error('선택한 TC가 없습니다'); process.exit(2); }
+  // 초기 쿠폰 만료일(v1-run.md 3장 2027-12-31) 이후에는 시계를 고정하지 않는 쿠폰 TC가 날짜 때문에 실패한다(검토 3-2 R4-01)
+  const todayKst = new Date(Date.now() + 9 * 3600_000).toISOString().slice(0, 10);
+  if (todayKst > '2027-12-31') console.warn(`경고: 오늘(KST ${todayKst})이 초기 쿠폰 만료일 2027-12-31 이후입니다. tc/README.md "실행 날짜" 참고`);
 
   const manual = new Set(tcs.filter(r => r['실행 방식'] === '수동').map(r => r.ID));
   const impl = implementedIds();
@@ -83,7 +94,9 @@ async function main() {
   const startMs = performance.now();
   let exitCode = null, interrupted = false;
   if (toRun.length) {
-    const grep = `(${toRun.join('|')})(?!\\d)`;
+    // Playwright는 "프로젝트 파일 describe 제목"을 공백으로 이은 문자열에 grep을 적용한다. 앞뒤 경계를 둬서
+    // 다른 테스트 제목 안에 선택한 ID가 들어 있어도 걸리지 않게 한다(검토 3-2 R6-01)
+    const grep = `(?:^|\\s)(?:${toRun.join('|')})(?=\\s|$)`;
     const cli = resolve('node_modules', '@playwright', 'test', 'cli.js');
     const cmd = [cli, 'test', '--grep', grep, '--reporter=list,json'];
     meta.command = `node ${cmd.slice(0, 3).join(' ')} <grep ${toRun.length}개> --reporter=list,json`;

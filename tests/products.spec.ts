@@ -35,8 +35,9 @@ test('TC-PRD-004 가격 높은 순, 같은 가격은 등록순', async ({ anon }
   expect(ids((await anon.products('?sort=price_desc')).body.items)).toEqual([11, 2, 5, 17, 4, 20, 3, 19, 8, 9, 16, 7, 10, 14, 1, 18, 12, 13, 6, 15]);
 });
 
-test('TC-PRD-005 이름순(오름차순, ICU ko, 영문이 한글보다 앞)', async ({ anon }) => {
-  expect(ids((await anon.products('?sort=name')).body.items)).toEqual([2, 17, 9, 14, 11, 6, 8, 15, 3, 13, 20, 1, 10, 4, 19, 12, 7, 18, 16, 5]);
+// 기대 순서는 QT-07(2026-12-08 기획 결정: 한글 먼저 가나다 → 영문 ABC)
+test('TC-PRD-005 이름순(오름차순, 한글 먼저 가나다 → 영문 ABC)', async ({ anon }) => {
+  expect(ids((await anon.products('?sort=name')).body.items)).toEqual([8, 15, 3, 13, 20, 1, 10, 4, 19, 12, 7, 18, 16, 5, 2, 17, 9, 14, 11, 6]);
 });
 
 test('TC-PRD-006 검색: 부분 일치·대소문자 무시', async ({ anon }) => {
@@ -108,7 +109,7 @@ test('TC-PRD-013 카테고리·검색·정렬 함께 적용', async ({ anon }) =
   const g = async (qs: string) => ids((await anon.products(qs)).body.items);
   expect(await g(`?category=${encodeURIComponent('의류')}&q=${encodeURIComponent('셔츠')}&sort=price_desc`)).toEqual([3, 1]);
   expect(await g(`?category=${encodeURIComponent('잡화')}&sort=price_desc`)).toEqual([11, 8, 9, 7, 10, 12]);
-  expect(await g(`?category=${encodeURIComponent('생활')}&sort=name`)).toEqual([17, 14, 15, 13, 20, 19, 18, 16]);
+  expect(await g(`?category=${encodeURIComponent('생활')}&sort=name`), '(c) QT-07').toEqual([15, 13, 20, 19, 18, 16, 17, 14]);
 });
 
 test('TC-PRD-014 주소 쿼리의 결합 조건이 화면에 적용', async ({ page }) => {
@@ -148,7 +149,9 @@ test('TC-PRD-018 재고 경계 0/1 전환', async ({ as, t }) => {
   await t.stock(8, 0);
   const p0 = (await n.product(8)).body;
   expect(p0.soldOut, '재고 0: 품절').toBe(true);
-  expect((await n.add(8, 1)).status, '재고 0: 담기 거절').toBeGreaterThanOrEqual(400);
+  const x0 = await n.add(8, 1);
+  expect(x0.status, '재고 0: 담기 거절').toBeGreaterThanOrEqual(400);
+  expect(x0.body.error, '재고 0: 거절 문구').toBe('품절된 상품입니다');
   await t.stock(8, 1);
   const p1 = (await n.product(8)).body;
   expect(p1.soldOut, '재고 1: 품절 아님').toBe(false);

@@ -53,10 +53,17 @@ test('TC-PNT-002 보유 포인트 경계 2,999/3,000/3,001(보유 3,000)', async
 
 test('TC-PNT-003 사용 한도 50% 경계 9,999/10,000/10,001', async ({ as, t }) => {
   const n = await as('rich');
-  for (const p of ['9999', '10000']) {
+  // "사용 가능" = 입력한 포인트가 그대로 쓰이고 결제 금액에 반영됨(검토 3-2 R1-05). 20,000 + 배송 3,000 − 포인트
+  for (const [p, total] of [['9999', 13001], ['10000', 13000]] as const) {
     await t.reset();
-    const o = await n.buy([[6, 4]], { points: p });
+    await n.fill([[6, 4]]);
+    const x = await q(n, p);
+    expect(x.body.pointsError ?? null, `${p} quote 오류 없음`).toBeFalsy();
+    expect({ pointsUsed: x.body.pointsUsed, total: x.body.total }, `${p} quote`).toEqual({ pointsUsed: Number(p), total });
+    const o = await n.order(x.co.token, null, p);
     expect(o.status, `${p}: ${JSON.stringify(o.body)}`).toBe(201);
+    expect({ pointsUsed: o.body.order.pointsUsed, total: o.body.order.total }, `${p} 주문`).toEqual({ pointsUsed: Number(p), total });
+    expect((await n.me()).points, `${p} 보유 차감`).toBe(50000 - Number(p));
   }
   await t.reset();
   await n.fill([[6, 4]]);
@@ -260,7 +267,7 @@ test('TC-PNT-017 적립 예정 포인트: 포인트 사용분 빼고 1% 버림',
   expect(o.total).toBe(28950);
   expect(o.earnPoints).toBe(289);
   await page.goto(`/#/complete/${o.orderNo}`);
-  await expect(page.locator('#order-earn')).toContainText('289');
+  await expect(page.locator('#order-earn')).toHaveText('289P');
 });
 
 test('TC-PNT-018 적립 예정 포인트: 쿠폰 할인 빼고, 배송비 제외', async ({ as }) => {
@@ -278,7 +285,7 @@ test('TC-PNT-019 주문 시에는 적립하지 않음', async ({ page, ui }) => 
   expect(o.earnPoints).toBe(190);
   await page.goto(`/#/complete/${o.orderNo}`);
   await expect(page.locator('#app')).toContainText('적립 예정 포인트');
-  await expect(page.locator('#order-earn')).toContainText('190');
+  await expect(page.locator('#order-earn')).toHaveText('190P');
 });
 
 test('TC-PNT-020 주문서를 연 뒤 보유 포인트가 줄면 주문 거절', async ({ as, t }) => {
@@ -346,11 +353,15 @@ test('TC-PNT-023 한도가 최소 1,000P와 만나는 곳 1,999/2,000/2,001', as
     await useAll(page);
     await expect(page.locator('#points'), name).toHaveValue('1000');
     await expect(page.locator('#amt-total'), name).toHaveText(total);
-    await expect(page.locator('#amt-earn'), name).toContainText('10P');
+    await expect(page.locator('#amt-earn'), name).toHaveText('10P');
     await page.locator('#order-btn').click();
     await expect(page, name).toHaveURL(/#\/complete\//);
-    await expect(page.locator('#order-total'), name).toContainText(total);
-    await expect(page.locator('#order-earn'), name).toContainText('10');
+    await expect(page.locator('#order-total'), name).toHaveText(total);
+    await expect(page.locator('#order-earn'), name).toHaveText('10P');
+    // 적립을 API로도 확인(검토 3-2 R1-06)
+    const no = page.url().split('/').pop()!;
+    const d = (await ui.orderDetail(no)).body;
+    expect((d.order ?? d).earnPoints, `${name} 적립(API)`).toBe(10);
   }
 });
 
