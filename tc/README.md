@@ -63,3 +63,9 @@
 ### 지급 쿠폰 (`/test/coupons`, 검토 R5-08)
 
 지급한 쿠폰은 `/test/coupons` 응답의 `coupon.id`를 기록해 쓴다. reset 뒤 같은 id가 나온다고 가정하지 않는다.
+
+### 실행 결과 CSV 보관
+
+- 실행은 `node scripts/regress.mjs`로 하고, 원시 결과는 `reports/<단계>/<label>-<YYYYMMDD-HHMMSS>/`에 남는다(gitignore).
+- 기록으로 남길 실행은 그 폴더의 `results.csv`를 `docs/runs/<단계>-<label>-<YYYYMMDD-HHMMSS>.csv`로 복사해 커밋한다(예: `docs/runs/3-2-full-20261208-115842.csv`). 이름은 원시 결과 폴더 이름과 맞춰 어느 실행인지 찾을 수 있게 한다.
+- 복사한 파일은 고치지 않는다. 판정을 바꿔야 하면 docs/decision-log.md에 근거 조항과 함께 적는다.

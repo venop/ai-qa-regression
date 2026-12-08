@@ -2,9 +2,9 @@
 
 새 세션은 이 파일만 읽고 이어서 시작한다. 단계가 끝날 때마다 Claude Code가 갱신한다.
 
-- 마지막 갱신: 2026-12-07 19:05
-- 현재 단계: 3-1 독립 검토 반영 커밋 완료 → 3-2 Playwright 자동화 대기
-- 마지막 커밋: 3-1: 독립 검토 반영 (해시는 git log 참고)
+- 마지막 갱신: 2026-12-08 12:03
+- 현재 단계: 3-2 Playwright 자동화 커밋 완료 → 3-2 독립 검토 대기
+- 마지막 커밋: 3-1: 독립 검토 반영 (e361afd)
 
 ## 끝난 것
 - 0단계 준비 (2026-12-07 15:31~15:41, 커밋 c439e76)
@@ -24,15 +24,27 @@
   - 반영: 수정 필요 24건 전부, 권장 16건 전부, 참고 일부. 새 TC 13개(/test/price 1원 경계·버림 등). 기존 TC 88개 수정. 기획 확인 필요 0
   - tc/traceability.md: SPEC 40·B 15·Q 6·QT 6 누락 0. 형식 검사(관련 기능 어휘, clock→시간 태그, 시각 약식 표기 금지) 통과
   - tc/README.md: 우선순위 기준, 관련 기능 어휘 기준, 동시성 겹침 기준, 화면 연타·가격 변경·지급 쿠폰 실행 규칙
+- 3-2 Playwright 자동화 (2026-12-07 19:58~20:23 사용량 한도로 중단, 2026-12-08 11:49~12:03 이어서, 커밋 대기)
+  - playwright.config.ts(workers 1, retries 0, webServer `npm --prefix ../mini-shop start`, TEST_MODE=1), tests/support/{shop,seed}.ts, tests/*.spec.ts 10개
+  - 자동화 TC 163개(API 104, UI 59). 제외 1개: TC-TST-004(TEST_MODE 없이 서버를 다시 띄워야 해서 수동) → judge가 Not Run
+  - scripts/regress.mjs: `--list all|ID,ID|파일 --stage <단계> --label <이름> [--exclude ID] [--reuse]`. 모르는 ID·중복 거부, 포트 사용 중이면 실행 안 함, 결과는 reports/<단계>/<label>-<시각>/
+  - scripts/judge.mjs: results.json → results.csv(TC, 결과, 근거 조항, 소요, 비고)·summary.md. 타임아웃·중단·시작 못 함 → Blocked(R3), 재실행 통과 → Fail(R5), blocked 표시 → Blocked(R4), 동시성 TC는 회차 로그와 기록이 맞고 겹친 회차 ≥ 20, 연타는 클릭 5번 로그, ORD-017은 완료 로그가 있어야 Pass
+  - 자가 검증: `node scripts/selfcheck-judge.mjs` 90건 중 불일치 0 → docs/selfcheck/3-2-judge.md (숫자 변환 경계값, 합성 판정, 실제 Playwright 실행 11건: 통과·실패·타임아웃·global-timeout 중단·재실행 통과·test.fail·skip)
+  - TC-ORD-017 사전 측정(직접 fetch 100건): 건당 1.32ms. 예상 5~10분이라고 보고 → 실제 TC 안 시범 100건 건당 3.2ms, 1만 건 89.1초
+  - 전체 1회(webServer, reports/3-2/full-20261208-115842): **123.0초**, Pass 161, Fail 2(TC-PRD-005·013), Blocked 0, Not Run 1(TC-TST-004)
+    - 동시성 6개 모두 겹친 회차 20/20, 연타 2개 클릭 5번 로그 확인, ORD-017 9999·10000 번호 확인
+  - 결함 후보: docs/candidates/v1.md C-01(이름순 한글·영문 순서, 빌더 문서와 실제 동작 불일치). 최종 판정은 3-3
+  - TC-CPN-002 비고 갱신(주문서 응답에 쿠폰 목록·사용 가능 여부가 있어 API 방식 유지)
 
 ## 진행 중 (멈춘 지점)
-- 작업: 3-1 반영 커밋 완료("3-1: 독립 검토 반영"). 다음은 3-2
+- 작업: 3-2 커밋 완료("3-2: Playwright 자동화와 v1.1 전체 실행"). 다음은 3-2 독립 검토
 - TC를 고칠 때는 tc/README.md "TC를 고치는 방법"을 따른다 (testcases.csv가 원본. 행마다 고치고 `node scripts/check-traceability.mjs`)
 
 ## 다음에 할 것 (순서대로)
 - 실습 전체 계획·단계별 완료 기준·결정 사항은 docs/plan.md에 있다. 새 세션은 status.md 다음으로 plan.md를 읽는다.
-1. 3-2 Playwright 자동화 시작. 시작할 때 서버(v1.1)를 띄워 POST /api/checkout 응답에 쿠폰 목록·사용 가능 여부가 있는지 확인하고 TC-CPN-002 실행 방식을 정한다(검토 R1-09)
-2. 이후 v1.1 전체 회귀 (docs/plan.md 순서, 각 단계: 커밋 → 독립 검토 → 반영)
+1. 3-2 독립 검토(새 세션, docs/reviews/3-2.md) → 반영
+2. 3-3: 결함 후보 C-01 최종 판정(준영). 결함이면 TC-PRD-005·013에 test.fail() 표시 후 영향 TC 재실행(R7) → v1.1 기준선 결과 확정
+3. 이후 docs/plan.md 4단계(v2 기획)
 
 ## 결정된 것 (2026-12-07)
 - docs/release/는 이 저장소(ai-qa-regression/docs/release/)로 한다. 빌더는 ../mini-shop 쪽에 릴리즈 노트와 변경 요약을 쓰고, 사용자가 버그 힌트가 없는지 확인한 뒤 이 폴더로 직접 복사한다. QA 세션은 ../mini-shop 쪽 문서를 직접 읽지 않는다.
@@ -48,6 +60,13 @@
 - TC-CNL-006(UI로 바꾸고 QT-05 화면 확인 포함), TC-PRD-012(API만) 처리는 그대로 둔다. B-04 입력창 30자 화면 규칙은 TC-PRD-010(UI)이 확인하므로 TC를 추가하지 않는다.
 - 검토 "확인 필요" 결정: R1-09는 3-2 시작 시 응답 확인, R3-08은 "상품 가격" 어휘 추가, R4-03은 TC-HIS-007·TC-CNL-012를 P1로, R5-08은 coupon.id를 응답에서 받아 쓴다.
 
+## 결정된 것 (2026-12-08, 3-2)
+- TC-PRD-005·013 기대 결과는 그대로 둔다(근거 v1-notes.md "영문 이름이 한글 이름보다 앞"). "빌더 문서와 실제 동작 불일치" 후보 C-01로 기록, B-15가 한글·영문 순서를 정하지 않은 점도 적음. 최종 판정은 3-3
+- reports/는 원시 실행 결과용으로 gitignore 유지. 후보 목록은 docs/candidates/v1.md(커밋 대상)
+- 실행 결과 CSV는 docs/runs/<단계>-<label>-<시각>.csv로 복사해 커밋한다(tc/README.md "실행 결과 CSV 보관"). 3-2 전체 실행: docs/runs/3-2-full-20261208-115842.csv
+- 실행 시간 비교는 TC-ORD-017 포함·제외 시간을 둘 다 기록한다(plan.md 측정 항목 비고)
+- TC-CPN-002는 API 방식 유지(주문서 응답에 쿠폰 목록·사용 가능 여부 있음)
+
 ## 결정 대기 (사용자 판단 필요)
 - 없음
 
@@ -60,3 +79,5 @@
 - mini-shop 데이터는 메모리에 있어 서버를 다시 시작하면 초기화된다 (v1-run.md 1장).
 - v1.1에서도 확인할 수 없는 것: 이름순 대소문자 무시·같은 이름 등록순, 정책 변경 후 지난 주문 금액 유지 (tc/traceability.md 8장)
 - 미해결 관찰(OBS): 없음
+- 3-2 전체 실행 원시 결과(reports/3-2/full-20261208-115842)는 gitignore라 커밋되지 않는다. TC별 결과는 docs/runs/3-2-full-20261208-115842.csv(SHA-256 원본과 같음)
+- python은 이 PC에 없다(Windows 스토어 스텁). 스크립트는 node로 쓴다

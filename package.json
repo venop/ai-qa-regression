@@ -1,0 +1,16 @@
+{
+  "name": "ai-qa-regression",
+  "version": "1.0.0",
+  "private": true,
+  "description": "실습 4: mini-shop 변경 영향 기반 회귀 범위 선정 (QA)",
+  "type": "module",
+  "scripts": {
+    "test": "playwright test",
+    "regress": "node scripts/regress.mjs",
+    "judge": "node scripts/judge.mjs",
+    "trace": "node scripts/check-traceability.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2"
+  }
+}
