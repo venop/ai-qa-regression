@@ -1,0 +1,17 @@
+{
+  "stage": "3-3",
+  "label": "baseline1",
+  "selected": 164,
+  "toRun": 163,
+  "manual": [
+    "TC-TST-004"
+  ],
+  "reuse": false,
+  "note": "mini-shop v1.1 태그 cbcb275와 같은 커밋(2026-12-08 Claude 대화에서 ../mini-shop/.git 직접 확인, 사용자 제공). 서버: npm --prefix ../mini-shop start, TEST_MODE=1, PORT=3000, Node v26.13.1, ICU 78.3",
+  "startedAt": "2026-12-08T07:09:04.197Z",
+  "command": "node C:\\Users\\kjo19\\ai-qa-regression\\node_modules\\@playwright\\test\\cli.js test --grep <grep 163개> --reporter=list,json",
+  "endedAt": "2026-12-08T07:11:11.657Z",
+  "elapsedSec": 127.4591199,
+  "exitCode": 0,
+  "interrupted": false
+}

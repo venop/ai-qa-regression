@@ -21,6 +21,7 @@ function args() {
     else if (a[i] === '--label') o.label = a[++i];
     else if (a[i] === '--exclude') o.exclude = a[++i].split(',').map(s => s.trim()).filter(Boolean);
     else if (a[i] === '--reuse') o.reuse = true;
+    else if (a[i] === '--note') o.note = a[++i];
     else { console.error(`알 수 없는 인자: ${a[i]}`); process.exit(2); }
   }
   if (!o.list || !o.stage) { console.error('--list와 --stage가 필요합니다'); process.exit(2); }
@@ -90,7 +91,7 @@ async function main() {
   mkdirSync(runDir, { recursive: true });
   writeFileSync(join(runDir, 'selected.txt'), ids.join('\n') + '\n');
 
-  const meta = { stage: o.stage, label: o.label, selected: ids.length, toRun: toRun.length, manual: ids.filter(id => manual.has(id)), reuse: o.reuse, startedAt: new Date().toISOString() };
+  const meta = { stage: o.stage, label: o.label, selected: ids.length, toRun: toRun.length, manual: ids.filter(id => manual.has(id)), reuse: o.reuse, note: o.note ?? null, startedAt: new Date().toISOString() };
   const startMs = performance.now();
   let exitCode = null, interrupted = false;
   if (toRun.length) {
