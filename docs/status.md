@@ -2,9 +2,9 @@
 
 새 세션은 이 파일만 읽고 이어서 시작한다. 단계가 끝날 때마다 Claude Code가 갱신한다.
 
-- 마지막 갱신: 2026-12-09 15:26
-- 현재 단계: 7 v2 선정 회귀 실행 완료, 커밋 승인 대기
-- 마지막 커밋: 6-2: v2 회귀 최종 선정(사용자) (9d90f6c, 태그 qa-v2-selection)
+- 마지막 갱신: 2026-12-09 15:55
+- 현재 단계: 8 v2 전체 회귀 실행 완료, 커밋 승인 대기
+- 마지막 커밋: 7: v2 선정 회귀 실행 (ba224eb, 태그 qa-v2-selected-run)
 
 ## 끝난 것
 - 0단계 준비 (2026-12-07 15:31~15:41, 커밋 c439e76)
@@ -75,23 +75,30 @@
   - 함께 쓴 주문의 동시 취소 TC는 만들지 않음. 한계를 v2-impact.md 7장, traceability.md 8-1절에 적음
   - B-01 닫음. tc/questions.md QV-01 결정됨. make-classification.mjs에 FINAL(사용자 추가) 반영(`--ai`로 AI 제안 재현, SHA-256 같음), estimate-v2.mjs 목록 머리·ORD-032 예상 소요 갱신
   - `npx playwright test --list` 184개, 선정 96개 모두 자동화 있음(중복 0, 모르는 ID 0). v2 서버로는 실행하지 않음. check-traceability 누락 0·형식 오류 0, 기획 확인 필요 0
-- 7 v2 선정 회귀 실행 (2026-12-09 15:07~15:26, 커밋 대기)
+- 7 v2 선정 회귀 실행 (2026-12-09 15:07~15:26, 커밋 ba224eb, 태그 `qa-v2-selected-run`)
+  - 커밋 전 반영: B-05 원인 표현을 관찰(블랙박스 추정)로, decision-log에 한계(여러 단계 TC, 다음 실습부터 expect.soft)·교훈(예상 시간에 실패 대기 누락)
+  - 커밋 뒤 보완: .gitignore `test-results/`가 docs/runs 아래 증거 폴더까지 막아 스크린샷·trace가 빠졌다. `!docs/runs/*/test-results/` 예외를 넣고 같은 커밋을 고쳐(amend, 푸시 전) 태그를 다시 달았다(ee170a6 → ba224eb)
   - 대상 mini-shop v2(태그 v2 = 26b81b8). 96개 1회 실행(15:07:54~15:08:37): **Pass 83 / Fail 13 / Blocked 0 / N/A 0 / Not Run 0**, 실행 43.1초(ORD-017 미선정). 재실행 없음
   - 보관: docs/runs/7-selected-20261209-150754.csv·.meta.json(keep-run), 원시 결과 폴더 docs/runs/7-selected-20261209-150754/(results.json, run.log, test-results 스크린샷·trace, 자체 SHA256SUMS 42개, 원본과 해시 같음)
   - Fail 13 = 제품 결함 5건: B-02 남은 금액 안내 30,000 기준(SHP-004·005·007·010, Major), B-03 포인트 오류 순서(PNT-010, ORD-032, Minor), B-04 주문 API 한도 쿠폰 미반영(PNT-025, COM-007, Major), B-05 적립 1P 많음(PNT-017·027, Minor), B-06 함께 쓴 주문 취소 시 포인트 미복원(CNL-013·014·015, Critical). 5건 모두 6-1 영향 분석이 예측한 곳
   - TC-ORD-032는 기획 누락 아님(QV-01 부분은 결정대로 동작, 탐색 X5). TC·자동화 결함 0
   - 탐색 테스트 docs/runs/7-explore.md(X1~X6, API만, 판정에 안 씀), 증거 docs/evidence/7-*.txt 6개
   - metrics.md "v2 선정 회귀": 예상 17.6~18.6초 vs 실측 43.1초. 차이는 화면 Fail 5개의 단언 대기(26.2초)
+- 8 v2 전체 회귀 실행 (2026-12-09 15:49~15:55, 커밋 대기)
+  - 185개 1회(15:52:01~15:54:42): **Pass 171 / Fail 13 / Blocked 0 / N/A 0 / Not Run 1**(수동 TC-TST-004). 160.9초(ORD-017 제외 60.5초, ORD-017 100.4초). 재실행 없음
+  - 보관: docs/runs/8-full-20261209-155201.csv·.meta.json, 원시 결과 폴더 docs/runs/8-full-20261209-155201/(자체 SHA256SUMS 48개, 원본과 같음)
+  - 7·8 결과가 다른 TC 0, Fail 13개는 7단계와 같은 TC·같은 실패 지점. 미선정 89개 Pass 88·Not Run 1 → 새 결함 0, B-07 없음, 8-explore 없음
+  - v2-impact.md 8장: 선정이 찾은 결함 5/5(100%, 봉인 전 기준), 놓친 결함 0, 시간 선정/전체 = 71.2%(ORD-017 제외)·26.8%(포함)
 
 ## 진행 중 (멈춘 지점)
-- 작업: 7 산출물 완료, 커밋 전 멈춤. 메시지 "7: v2 선정 회귀 실행", 승인 뒤 태그 `qa-v2-selected-run`. 푸시 안 함. .codex/, AGENTS.md는 커밋하지 않는다
+- 작업: 8 산출물 완료, 커밋 전 멈춤. 메시지 "8: v2 전체 회귀 실행", 승인 뒤 태그 `qa-v2-full-run`. 푸시 안 함. .codex/, AGENTS.md는 커밋하지 않는다
 - 3-3 독립 검토는 생략(2026-12-08 준영 결정). 사유: 3-3은 실행과 기록만 한 단계이고, 기준선 2회 실행 결과가 TC 164개 모두 같았으며, 실행한 테스트 코드는 3-2 독립 검토(docs/reviews/3-2.md)와 반영(4b5de34)에서 이미 확인했다. 3-3에서 바뀐 코드는 `regress.mjs --note`(실행 메타 기록용, 판정 로직 아님)뿐이다
 - TC를 고칠 때는 tc/README.md "TC를 고치는 방법"을 따른다 (testcases.csv가 원본. 행마다 고치고 `node scripts/check-traceability.mjs`)
 
 ## 다음에 할 것 (순서대로)
 - 실습 전체 계획·단계별 완료 기준·결정 사항은 docs/plan.md에 있다. 새 세션은 status.md 다음으로 plan.md를 읽는다.
-1. 7 커밋(승인 후) + 태그 qa-v2-selected-run
-2. 8단계: v2 전체 회귀(plan.md). 선정 회귀(43.1초)와 시간·발견 결함 비교
+1. 8 커밋(승인 후) + 태그 qa-v2-full-run
+2. 9단계 채점(plan.md): 봉인 해제 전 후보 전체 독립 검토 → 해제(docs/seal/v2-seal.md 해시 대조) → 심은 버그별 분류, 놓친 버그마다 원인 기록. 해제 때 처음 ../mini-shop-secret을 읽는다(그 전까지 금지)
 - 주의: 선정 회귀에서 v2 테스트(신규 21·E 16)를 처음 v2 서버에서 실행했다. Fail 13개는 모두 제품 동작으로 확인(TC 결함 0)
 
 ## 결정된 것 (2026-12-07)

@@ -48,6 +48,12 @@
 | 시간 | 사전조건·절차에서 `/test/clock`을 쓰거나 시각에 따라 결과가 달라질 때(스크립트가 검사) |
 | 그 밖 | 로그인, 상품 목록, 검색, 정렬, 상품 상세, 장바구니, 주문서, 주문, 주문 번호, 주문 상태, 주문 내역, 취소, 내 정보, 테스트 지원 |
 
+## 작업 규칙
+
+- 로컬 서버 확인(포트·응답 코드)에는 curl 대신 `node -e`와 `fetch`를 쓴다(예: `node -e "fetch('http://localhost:3000/').then(r=>console.log(r.status))"`). curl -o 확인 규칙은 다운로드를 막는 용도라서 그대로 둔다.
+- 읽기만 하는 확인(`git status`·`git log`·`git diff`, `sha256sum -c`)은 커밋 명령과 섞지 않고 따로 실행한다. 커밋 명령에는 `git add`, `git commit`, `git tag`만 묶는다.
+- 커밋 전에 SHA256SUMS에 적힌 파일이 모두 `git add` 대상에 들어가는지(.gitignore에 막히지 않는지 포함) 먼저 대조한다(예: `git check-ignore`). 7단계에서 `test-results/` 규칙 때문에 증거 폴더가 빠진 일이 있었다(docs/decision-log.md "태그 `qa-v2-selected-run` 이동").
+
 ## 실행 규칙
 
 ### 동시성 TC의 겹침 기준 (3-1 검토 R5-03, 3-2 검토 R3-01~R3-05로 고침)

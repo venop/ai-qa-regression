@@ -1,0 +1,17 @@
+{
+  "stage": "8",
+  "label": "full",
+  "selected": 185,
+  "toRun": 184,
+  "manual": [
+    "TC-TST-004"
+  ],
+  "reuse": false,
+  "note": "8: v2 전체 회귀",
+  "startedAt": "2026-12-09T06:52:01.851Z",
+  "command": "node C:\\Users\\kjo19\\ai-qa-regression\\node_modules\\@playwright\\test\\cli.js test --grep <grep 184개> --reporter=list,json",
+  "endedAt": "2026-12-09T06:54:42.754Z",
+  "elapsedSec": 160.9024801,
+  "exitCode": 1,
+  "interrupted": false
+}
