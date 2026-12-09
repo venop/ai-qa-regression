@@ -211,37 +211,47 @@ test('TC-PNT-013 쉼표·공백·앞자리 0이 들어간 입력', async ({ as }
   expect(body.total).toBe(23000);
 });
 
-test('TC-PNT-014 화면에서 쿠폰·포인트 상호 비활성', async ({ page, ui }) => {
+// v2 기대 결과(6-1): B-06(쿠폰·포인트 상호 비활성) 삭제. 어느 쪽을 골라도 다른 쪽이 비활성화되지 않는다
+test('TC-PNT-014 화면에서 쿠폰 선택과 포인트 입력이 서로 비활성화되지 않음(B-06 삭제)', async ({ page, ui }) => {
   await loginPage(page, 'normal');
   await ui.fill([[6, 4]]);
   await page.goto('/#/checkout');
   const radio = (v: string) => page.locator(`#coupon-list input[name=coupon][value="${v}"]`);
   await radio('1').check();
-  await expect(page.locator('#points'), '1)').toBeDisabled();
-  await expect(page.locator('#points-all'), '1)').toBeDisabled();
+  await expect(radio('1'), '1) 선택됨').toBeChecked();
+  await expect(page.locator('#points'), '1)').toBeEnabled();
+  await expect(page.locator('#points-all'), '1)').toBeEnabled();
   await radio('').check();
   await expect(page.locator('#points'), '2)').toBeEnabled();
   await expect(page.locator('#points-all'), '2)').toBeEnabled();
   await page.locator('#points').fill('1');
-  await expect(radio('1'), '3)').toBeDisabled();
   await expect(page.locator('#points-error'), '3)').toContainText(E_MIN);
+  await expect(radio('1'), '3)').toBeEnabled();
   await page.locator('#points').fill('0');
   await expect(radio('1'), '4)').toBeEnabled();
 });
 
-test('TC-PNT-015 서버: 쿠폰과 포인트를 함께 보내면 거절', async ({ as, t }) => {
+// v2 기대 결과(6-1): 함께 보내면 둘 다 적용. (b) 1P는 함께 사용 거절이 아니라 포인트 최소 1,000P로 거절
+test('TC-PNT-015 서버: 쿠폰과 포인트를 함께 보내면 둘 다 적용(B-06 삭제)', async ({ as, t }) => {
   const n = await as('normal');
-  for (const p of ['1000', '1']) {
-    await t.reset();
-    const o = await n.buy([[6, 4]], { couponId: 1, points: p });
-    expect(o.status, p).toBeGreaterThanOrEqual(400);
-    expect(o.body.error, p).toBe(E_BOTH);
-    expect(await n.orders(), `${p}: 주문 없음`).toEqual([]);
-    const me = await n.me();
-    expect(me.points, `${p}: 포인트 변화 없음`).toBe(5000);
-    expect(me.coupons.map((c: any) => c.id), `${p}: 쿠폰 변화 없음`).toContain(1);
-    expect((await n.product(6)).body.stock, `${p}: 재고 변화 없음`).toBe(100);
-  }
+  const a = await n.buy([[6, 4]], { couponId: 1, points: '1000' });
+  expect(a.status, `(a) ${JSON.stringify(a.body)}`).toBe(201);
+  const ao = a.body.order;
+  expect({ d: ao.couponDiscount, p: ao.pointsUsed, fee: ao.shippingFee, total: ao.total, earn: ao.earnPoints }, '(a) 금액')
+    .toEqual({ d: 3000, p: 1000, fee: 3000, total: 19000, earn: 160 });
+  const meA = await n.me();
+  expect(meA.points, '(a) 보유').toBe(4000);
+  expect(meA.coupons.map((c: any) => c.id), '(a) 정액 쿠폰 사용 처리').not.toContain(1);
+  await t.reset();
+  const b = await n.buy([[6, 4]], { couponId: 1, points: '1' });
+  expect(b.status, '(b)').toBeGreaterThanOrEqual(400);
+  expect(b.body.error, '(b)').toBe('포인트를 사용할 수 없습니다 (최소 1,000P)');
+  expect(b.body.error, '(b) 옛 함께 사용 문구 아님').not.toBe(E_BOTH);
+  expect(await n.orders(), '(b) 주문 없음').toEqual([]);
+  const meB = await n.me();
+  expect(meB.points, '(b) 포인트 변화 없음').toBe(5000);
+  expect(meB.coupons.map((c: any) => c.id), '(b) 쿠폰 변화 없음').toContain(1);
+  expect((await n.product(6)).body.stock, '(b) 재고 변화 없음').toBe(100);
   for (const p of ['0', '']) {
     await t.reset();
     const o = await n.buy([[6, 4]], { couponId: 1, points: p });
@@ -251,20 +261,27 @@ test('TC-PNT-015 서버: 쿠폰과 포인트를 함께 보내면 거절', async 
   }
 });
 
-test('TC-PNT-016 함께 사용 거절이 재확인보다 먼저', async ({ as }) => {
+// v2 기대 결과(6-1): 함께 사용 거절이 없어져 B-08 순서의 첫 번째(장바구니 변경)가 나온다
+test('TC-PNT-016 쿠폰·포인트를 함께 보내도 재확인은 장바구니 변경이 먼저', async ({ as }) => {
   const n = await as('normal');
   await n.fill([[6, 4]]);
   const co = await n.openCheckout();
   await n.setQty(6, 5);
   const o = await n.order(co.token, 1, '1000');
   expect(o.status).toBeGreaterThanOrEqual(400);
-  expect(o.body.error).toBe(E_BOTH);
+  expect(o.body.error).toBe('장바구니가 변경되었습니다. 다시 확인해 주세요');
+  expect(await n.orders(), '주문 없음').toEqual([]);
+  const me = await n.me();
+  expect(me.points, '포인트 변화 없음').toBe(5000);
+  expect(me.coupons.map((c: any) => c.id), '쿠폰 변화 없음').toContain(1);
 });
 
 test('TC-PNT-017 적립 예정 포인트: 포인트 사용분 빼고 1% 버림', async ({ page, ui }) => {
   await loginPage(page, 'rich');
   const o = await ui.buyOk([[10, 2]], { points: '1050' });
-  expect(o.total).toBe(28950);
+  // v2 기대 결과(6-1): 무료 배송 기준 40,000원이라 배송비 3,000
+  expect(o.shippingFee).toBe(3000);
+  expect(o.total).toBe(31950);
   expect(o.earnPoints).toBe(289);
   await page.goto(`/#/complete/${o.orderNo}`);
   await expect(page.locator('#order-earn')).toHaveText('289P');

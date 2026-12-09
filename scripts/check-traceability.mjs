@@ -35,25 +35,25 @@ const SPEC = {
   'SPEC-PRD-05': '재고 0 품절·담기 불가', 'SPEC-PRD-06': '상세 표시 항목',
   'SPEC-CART-01': '수량 1~10, 재고 이하', 'SPEC-CART-02': '다시 담기 합산·상한 초과 문구',
   'SPEC-CART-03': '최대 10종류', 'SPEC-CART-04': '변경·삭제 시 재계산, 수량 0 불가',
-  'SPEC-CART-05': '상품 합계, 무료 배송 안내', 'SPEC-CART-06': '재고 부족 표시·주문서 진입 불가',
+  'SPEC-CART-05': '상품 합계, 무료 배송 안내(v2: "40,000원 이상 구매 시 무료 배송")', 'SPEC-CART-06': '재고 부족 표시·주문서 진입 불가',
   'SPEC-CPN-01': '최소 주문 금액(상품 합계 기준, 같으면 가능)', 'SPEC-CPN-02': '정률 10% 버림 후 최대 할인',
   'SPEC-CPN-03': '쿠폰 1장, 못 쓰는 쿠폰 흐리게·이유', 'SPEC-CPN-04': '만료일 23:59:59까지',
   'SPEC-CPN-05': '사용 쿠폰 사라짐, 취소 시 복원(만료 쿠폰은 기간 만료)',
-  'SPEC-PNT-01': '1,000P 이상 1P 단위, 보유 이하', 'SPEC-PNT-02': '상품 합계 50% 한도',
-  'SPEC-PNT-03': '전액 사용 = min(보유, 한도)', 'SPEC-PNT-04': '범위 밖 입력 시 주문 불가·이유',
-  'SPEC-PNT-05': '적립 = (합계−쿠폰−포인트)×1%, 구매 확정 때 적립',
-  'SPEC-SHP-01': '30,000원 이상 무료, 할인 전 상품 합계 기준', 'SPEC-SHP-02': '"N원 더 담으면 무료 배송" 안내',
+  'SPEC-PNT-01': '1,000P 이상 1P 단위, 보유 이하', 'SPEC-PNT-02': '(v2) (상품 합계 − 쿠폰 할인) × 50% 한도(버림)',
+  'SPEC-PNT-03': '전액 사용 = min(보유, 한도) (v2: 한도는 쿠폰 적용 후)', 'SPEC-PNT-04': '범위 밖 입력 시 주문 불가·이유',
+  'SPEC-PNT-05': '적립 = (합계−쿠폰−포인트)×1%, 구매 확정 때 적립 (v2: 쿠폰·포인트가 함께 빠질 수 있음)',
+  'SPEC-SHP-01': '(v2) 40,000원 이상 무료, 할인 전 상품 합계 기준', 'SPEC-SHP-02': '"N원 더 담으면 무료 배송" 안내 (v2: 기준 40,000원)',
   'SPEC-ORD-01': '주문서 금액 항목 표시·재계산', 'SPEC-ORD-02': '주문 시 재확인, 동시 주문, 장바구니 변경',
   'SPEC-ORD-03': '재고·쿠폰·포인트·장바구니 한 번에 처리', 'SPEC-ORD-04': '주문 번호 형식, 상태 3가지',
   'SPEC-ORD-05': '연타해도 주문 1건', 'SPEC-ORD-06': '168시간 후 구매 확정·적립, /test/clock',
   'SPEC-HIS-01': '주문 목록 최신순·표시 항목', 'SPEC-HIS-02': '주문 당시 금액 유지',
-  'SPEC-CNL-01': '결제 완료만 전체 취소, 확정 주문 취소 불가', 'SPEC-CNL-02': '재고·쿠폰·포인트 복원',
-  'SPEC-CNL-03': '재취소 불가, 연타 1회 처리', 'SPEC-CNL-04': '취소 전 복원 내용 확인',
+  'SPEC-CNL-01': '결제 완료만 전체 취소, 확정 주문 취소 불가', 'SPEC-CNL-02': '재고·쿠폰·포인트 복원 (v2: 함께 쓴 주문은 둘 다)',
+  'SPEC-CNL-03': '재취소 불가, 연타 1회 처리', 'SPEC-CNL-04': '취소 전 복원 내용 확인 (v2: 둘 다 있으면 둘 다 표시)',
 };
 const B = {
   'B-01': 'KST 시간대', 'B-02': '주문 번호 일련번호(날짜별·공용·reset)', 'B-03': '최대 N개 = min(10, 재고)',
-  'B-04': '검색어 30자 초과·공백만', 'B-05': '포인트 오류 순서·소수·음수·문자·빈칸·0', 'B-06': '쿠폰·포인트 상호 비활성·서버 거절',
-  'B-07': '이유 둘 다면 기간 만료', 'B-08': '재확인 문구·순서', 'B-09': '장바구니 변경 기준',
+  'B-04': '검색어 30자 초과·공백만', 'B-05': '포인트 오류 순서·소수·음수·문자·빈칸·0', 'B-06': '(v2 삭제) 쿠폰·포인트 상호 비활성·서버 거절',
+  'B-07': '이유 둘 다면 기간 만료', 'B-08': '재확인 문구·순서 (v2 보충은 V2-B-08)', 'B-09': '장바구니 변경 기준',
   'B-10': '주문서 토큰당 주문 1건', 'B-11': '로그인 후 이동', 'B-12': '대표 상품·외 N건',
   'B-13': '초기 쿠폰 만료일, 시계 해제, reset과 시계', 'B-14': '재고 부족 해소, 10종 포함', 'B-15': '이름순 방향·기준',
 };
@@ -64,7 +64,6 @@ const QT = { 'QT-01': '대표 상품 = 지금 장바구니에서 가장 먼저 �
   'QT-05': '취소된 주문에 취소 버튼 없음', 'QT-06': '수량 변경 API 상한 초과 문구',
   'QT-07': '이름순은 한글 먼저(가나다 → ABC), 영문끼리 대소문자 무시 (3-2 반영 때 결정)' };
 const OTHER = {
-  '4장': 'v1.md 4장: 쿠폰·포인트 중 하나만 사용',
   '6장-가격 변경': 'v1.md 6장: /test/price와 가격 변경 규칙(장바구니 즉시 반영, 지난 주문 유지, reset 복원)',
   '공통-1': 'v1.md 1장 공통: 원 단위 정수, 1P=1원', '공통-2': '공통: 소수점 버림(정률 할인, 적립)',
   '공통-3': '공통: 화면 금액 = API 금액', '공통-4': '공통: 금액 계산은 서버', '공통-5': '공통: 결제 금액 공식',
@@ -75,7 +74,19 @@ const OTHER = {
   'NOTE-CHK': 'v1-notes.md 주문서', 'NOTE-ORD': 'v1-notes.md 주문·주문 내역·취소', 'NOTE-ME': 'v1-notes.md 내 정보',
   'NOTE-TST': 'v1-notes.md 테스트 지원 API',
 };
-const known = new Set([...Object.keys(SPEC), ...Object.keys(B), ...Object.keys(Q), ...Object.keys(QT), ...Object.keys(OTHER)]);
+// v2 기획 변경(docs/spec/v2-changes.md)에서 새로 생긴 규칙. 각각 TC가 1개 이상 있어야 한다(6-1)
+const V2 = {
+  'V2-동시 사용': 'v2 2장: 쿠폰·포인트 함께 사용, 쿠폰 → 포인트 순서(4장 서두 변경, B-06 삭제)',
+  'V2-쿠폰 변경': 'v2 2장: 포인트 입력 뒤 쿠폰 선택·변경 시 한도 재계산, 입력값 유지, 넘으면 "사용 한도 초과"·주문하기 막음',
+  'V2-B-08': 'v2 2장 B-08: 포인트 한도는 쿠폰 적용 후 기준, 쿠폰이 실패하면 쿠폰 오류만',
+  'V2-예시1': 'v2 3장 예시 1: 40,000 + 정액 + 포인트 전액', 'V2-예시2': 'v2 3장 예시 2: 39,999 + 정률 + 포인트 전액',
+  'V2-예시3': 'v2 3장 예시 3: 35,000 + 포인트 1,000', 'V2-예시4': 'v2 3장 예시 4: 60,000 + 정률(최대 할인) + 포인트 전액',
+  'V2-예시5': 'v2 3장 예시 5: 20,000, 포인트 10,000 입력 후 정액 선택',
+  'REL2-장바구니 API': 'docs/release/v2-changes.md 3장: 장바구니를 돌려주는 API의 freeShippingNotice',
+};
+// v2에서 삭제된 근거. 표에는 남기되 누락으로 보지 않고, TC가 근거로 쓰면 오류
+const DELETED = ['B-06'];
+const known = new Set([...Object.keys(SPEC), ...Object.keys(B), ...Object.keys(Q), ...Object.keys(QT), ...Object.keys(OTHER), ...Object.keys(V2)]);
 // 관련 기능 어휘 (뜻은 tc/README.md)
 const FEATURES = ['로그인', '상품 목록', '검색', '정렬', '상품 상세', '상품 가격', '재고', '장바구니', '상품 합계', '쿠폰', '포인트',
   '쿠폰·포인트 동시 사용', '적립', '배송비', '결제 금액', '주문서', '주문', '주문 번호', '주문 상태', '주문 내역', '취소', '내 정보', '시간', '테스트 지원'];
@@ -86,11 +97,12 @@ const refMap = new Map([...known].map(k => [k, []]));
 const unknown = [];
 for (const t of tcs) {
   for (const ref of t['근거'].split(';').map(s => s.trim()).filter(Boolean)) {
-    if (!known.has(ref)) unknown.push(`${t.ID}: ${ref}`);
+    if (DELETED.includes(ref)) unknown.push(`${t.ID}: ${ref}(v2에서 삭제된 근거)`);
+    else if (!known.has(ref)) unknown.push(`${t.ID}: ${ref}`);
     else refMap.get(ref).push(t.ID);
   }
 }
-const missing = [...Object.keys(SPEC), ...Object.keys(B), ...Object.keys(Q), ...Object.keys(QT)].filter(k => refMap.get(k).length === 0);
+const missing = [...Object.keys(SPEC), ...Object.keys(B), ...Object.keys(Q), ...Object.keys(QT), ...Object.keys(V2)].filter(k => !DELETED.includes(k) && refMap.get(k).length === 0);
 
 // ── 검사: ID 형식·중복, 허용 값 ──
 const errors = [];
@@ -116,15 +128,18 @@ const byArea = count('영역'), byPri = count('우선순위'), byType = count('�
 const feat = {}; for (const t of tcs) for (const f of t['관련 기능'].split(';').map(s => s.trim())) feat[f] = (feat[f] || 0) + 1;
 const needSpec = tcs.filter(t => t['비고'].includes('기획 확인 필요'));
 const clockTcs = tcs.filter(t => t['관련 기능'].split(';').map(s => s.trim()).includes('시간'));
+const v2New = tcs.filter(t => t['비고'].includes('[v2 신규]'));
+const v2Changed = tcs.filter(t => t['비고'].includes('[v2 기대 결과 변경]'));
 
-const tbl = (obj, desc) => Object.keys(obj).map(k => `| ${k} | ${desc[k]} | ${refMap.get(k).length} | ${refMap.get(k).join(', ') || '**누락**'} |`).join('\n');
+const tbl = (obj, desc) => Object.keys(obj).map(k => `| ${k} | ${desc[k]} | ${refMap.get(k).length} | ${refMap.get(k).join(', ') || (DELETED.includes(k) ? '— (v2 삭제)' : '**누락**')} |`).join('\n');
 const cnt = (m, order) => (order || Object.keys(m)).map(k => `| ${k} | ${m[k] || 0} |`).join('\n');
 
-const md = `# 추적표 (v1 기획 항목 ↔ TC)
+const md = `# 추적표 (v1·v2 기획 항목 ↔ TC)
 
 - 원본: \`tc/testcases.csv\` (TC ${tcs.length}개). 이 파일은 \`node scripts/check-traceability.mjs\`로 만든다. 손으로 고치지 않는다.
-- 근거 문서: \`docs/spec/v1.md\`, \`docs/release/v1-run.md\`, \`docs/release/v1-notes.md\` 세 개뿐이다. \`../mini-shop\` 코드는 보지 않았다.
-- 검사 결과: SPEC 누락 ${Object.keys(SPEC).filter(k => !refMap.get(k).length).length} / ${Object.keys(SPEC).length}, B 누락 ${Object.keys(B).filter(k => !refMap.get(k).length).length} / ${Object.keys(B).length}, Q 누락 ${Object.keys(Q).filter(k => !refMap.get(k).length).length} / ${Object.keys(Q).length}, QT 누락 ${Object.keys(QT).filter(k => !refMap.get(k).length).length} / ${Object.keys(QT).length}, 알 수 없는 근거 ID ${unknown.length}건, 형식 오류 ${errors.length}건
+- 근거 문서: \`docs/spec/v1.md\`, \`docs/spec/v2-changes.md\`(v2 기획 변경), \`docs/release/v1-run.md\`, \`docs/release/v1-notes.md\`, \`docs/release/v2-changes.md\`(v2 변경 요약). \`../mini-shop\` 코드와 diff는 보지 않았다.
+- v2(6-1): 신규 TC ${v2New.length}개(비고 \`[v2 신규]\`), 기대 결과를 v2 기준으로 바꾼 TC ${v2Changed.length}개(비고 \`[v2 기대 결과 변경]\`, 이전 값은 docs/decision-log.md). SPEC 설명의 "(v2)"는 v2에서 바뀐 규칙이다
+- 검사 결과: SPEC 누락 ${Object.keys(SPEC).filter(k => !refMap.get(k).length).length} / ${Object.keys(SPEC).length}, B 누락 ${Object.keys(B).filter(k => !refMap.get(k).length).length} / ${Object.keys(B).length}, Q 누락 ${Object.keys(Q).filter(k => !refMap.get(k).length).length} / ${Object.keys(Q).length}, QT 누락 ${Object.keys(QT).filter(k => !refMap.get(k).length).length} / ${Object.keys(QT).length}, V2 누락 ${Object.keys(V2).filter(k => !refMap.get(k).length).length} / ${Object.keys(V2).length}, 알 수 없는 근거 ID ${unknown.length}건, 형식 오류 ${errors.length}건
 - 형식 검사에는 관련 기능 어휘, "clock을 쓰면 관련 기능에 시간", 시각 약식 표기 금지가 들어 있다. 우선순위·어휘 기준은 \`tc/README.md\`
 
 ## 1. SPEC 항목 (v1.md 2~5장)
@@ -150,6 +165,18 @@ ${tbl(Q, Q)}
 | 항목 | 내용 | TC 수 | TC |
 | --- | --- | --- | --- |
 ${tbl(QT, QT)}
+
+## 3-2. v2 기획 변경 (docs/spec/v2-changes.md, docs/release/v2-changes.md)
+
+v2에서 새로 생긴 규칙이다. 바뀐 기존 규칙(SPEC-SHP-01·02, CART-05, PNT-02·03·05, CNL-02·04)은 1장의 같은 ID에 "(v2)"로 적었다. B-06은 v2에서 삭제됐다.
+
+| 항목 | 내용 | TC 수 | TC |
+| --- | --- | --- | --- |
+${tbl(V2, V2)}
+
+**v2 신규 TC** (${v2New.length}개): ${v2New.map(t => t.ID).join(', ')}
+
+**v2 기대 결과 변경 TC** (${v2Changed.length}개): ${v2Changed.map(t => t.ID).join(', ')}
 
 ## 4. 그 밖의 근거 (공통 규칙, 6장, 실행 안내, 구현 메모)
 
@@ -213,8 +240,13 @@ ${Object.entries(feat).sort((a, b) => b[1] - a[1]).map(([k, v]) => `| ${k} | ${v
 | 포인트 한도 50% | 9,999 / 10,000 / 10,001 (합계 20,000), 합계 19,999 / 20,000 / 20,001 (버림 10,000.5) | TC-PNT-003, TC-PNT-021, TC-PNT-022 |
 | 한도와 최소 1,000P | 합계 1,999 / 2,000 / 2,001 | TC-PNT-023, TC-PNT-008 |
 | 적립 1% 버림 | 적립 기준 99 / 100, 10,099 (100.99) | TC-PNT-024, TC-PNT-017 |
-| 쿠폰·포인트 동시 판단(0 / 1) | 0·빈칸 / 1 | TC-PNT-014, TC-PNT-015 |
-| 무료 배송 30,000 | 29,999 / 30,000 / 30,001 (1,000원 단위: 29,000 / 30,000 / 31,000), 할인 뒤 기준선을 넘나드는 경우 | TC-SHP-006, TC-SHP-007, TC-SHP-008, TC-SHP-001, TC-SHP-004 |
+| 쿠폰과 함께 보낸 포인트 0·빈칸 / 1 / 1,000 (v2) | 0·빈칸 / 1 / 1,000 | TC-PNT-014, TC-PNT-015 |
+| 쿠폰 할인 후 포인트 한도 (v2) | 18,500 / 18,501 (합계 40,000 + 정액), 합계 40,001(18,500.5 버림), 정률 33,335·33,339(할인 버림 후 한도) | TC-PNT-025, TC-PNT-026, TC-COM-003, TC-COM-004 |
+| 쿠폰 최소 주문 금액 + 포인트 (v2) | 19,999 / 20,000 (정액), 29,999 / 30,000 (정률) | TC-CPN-020 |
+| 포인트 최소 1,000P + 쿠폰 (v2) | 999 / 1,000 / 1,001 | TC-PNT-027 |
+| 적립 1% 버림 + 쿠폰·포인트 (v2) | 21,399(213.99) | TC-PNT-030 |
+| 무료 배송 40,000 (v2) | 39,999 / 40,000 / 40,001, 할인(쿠폰·포인트) 뒤 기준선 아래로 내려가는 경우 | TC-SHP-009, TC-SHP-010, TC-SHP-011, TC-COM-004 |
+| 옛 기준 30,000이 남지 않았는지 (v2) | 29,999 / 30,000 / 30,001 (1,000원 단위: 29,000 / 30,000 / 31,000) | TC-SHP-006, TC-SHP-007, TC-SHP-008, TC-SHP-001, TC-SHP-004 |
 | 검색어 30자 | 29 / 30 / 31 | TC-PRD-008, TC-PRD-009, TC-PRD-010 |
 | 구매 확정 168시간 | 167:59:59 / 168:00:00 / 168:00:01 | TC-ORD-025, TC-CNL-004 |
 | 쿠폰 만료 23:59:59 | 23:59:58 / 23:59:59 / 00:00:00 (KST, UTC 표기 포함) | TC-CPN-008, TC-CPN-009 |
@@ -228,10 +260,9 @@ TC로 덮지 못한 규칙의 일부다. 데이터나 수단이 생기면(예: v
 | 규칙 | 이유 |
 | --- | --- |
 | 이름순 대소문자 무시, 같은 이름 등록순(B-15) | 초기 상품에 소문자로 시작하는 이름과 같은 이름이 없고, 상품 이름을 바꾸는 테스트 API가 없다 |
-| 지난 주문 금액 유지 - 정책 변경(SPEC-HIS-02) | 무료 배송 기준·쿠폰 조건 같은 정책을 바꾸는 수단이 없다. 가격 변경은 TC-HIS-005로 확인한다. 정책 변경은 v2에서 다시 확인한다 |
+| 지난 주문 금액 유지 - 정책 변경(SPEC-HIS-02) | 정책을 바꾸는 수단이 없다. v2에서도 서버를 바꾸면 데이터가 초기화돼 v1.1 주문을 v2에서 볼 수 없다(v2-changes.md 4장 범위 밖). 가격 변경은 TC-HIS-005로 확인한다 |
 | 주문서를 연 뒤 가격 변경 | v1.md 6장이 테스트 범위 밖으로 정했다. 가격은 담기·주문서 열기 전에만 바꾼다 |
 | 로그인 세션 만료 없음(SPEC-LGN-04) | 짧은 실행으로 "만료되지 않음"을 보일 수 없다. 잠금 없음만 TC-LGN-011로 확인한다 |
-| B-08의 쿠폰 → 포인트 순서 | 쿠폰과 포인트를 함께 쓸 수 없어(B-06) 두 실패가 겹치는 상황을 만들 수 없다 |
 | 화면에서 서버만 계산함(공통-4) | 코드를 보지 않으므로 직접 확인하지 않는다. 화면 = API 비교(TC-COM-002)로 대신한다 |
 
 ## 9. 기획 확인 필요 TC
@@ -246,6 +277,7 @@ console.log(`SPEC 누락: ${missing.filter(k => k.startsWith('SPEC')).join(', ')
 console.log(`B 누락: ${missing.filter(k => k.startsWith('B-')).join(', ') || '0'}`);
 console.log(`Q 누락: ${missing.filter(k => k.startsWith('Q-')).join(', ') || '0'}`);
 console.log(`QT 누락: ${missing.filter(k => k.startsWith('QT-')).join(', ') || '0'}`);
+console.log(`V2 누락: ${missing.filter(k => k in V2).join(', ') || '0'} / v2 신규 ${v2New.length}, v2 기대 결과 변경 ${v2Changed.length}`);
 console.log(`알 수 없는 근거: ${unknown.join(' | ') || '0'}`);
 console.log(`형식 오류: ${errors.join(' | ') || '0'}`);
 console.log('영역', JSON.stringify(byArea));

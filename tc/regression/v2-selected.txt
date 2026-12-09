@@ -1,0 +1,94 @@
+# v2 회귀 선정 목록 — AI 제안 (6-1). `node scripts/regress.mjs --list tc/regression/v2-selected.txt --stage 7 --label selected`
+# 만든 방법: node scripts/estimate-v2.mjs (tc/regression/v2-classification.csv의 S + tc/testcases.csv의 [v2 신규])
+# 근거: docs/impact/v2-impact.md. 사용자가 고치면 이 파일을 고치고 v2-impact.md "최종 선정(사용자)"에 이유를 적는다
+# 기존 TC 중 선정(S) 68개 (그중 기대 결과 변경 E 16개)
+TC-CART-016  # E
+TC-CNL-001
+TC-CNL-002
+TC-CNL-004
+TC-CNL-006
+TC-CNL-007
+TC-CNL-008
+TC-CNL-009
+TC-CNL-010
+TC-COM-001
+TC-COM-002
+TC-CPN-001
+TC-CPN-002
+TC-CPN-003  # E
+TC-CPN-004
+TC-CPN-005
+TC-CPN-007
+TC-CPN-010
+TC-CPN-011
+TC-CPN-012
+TC-CPN-013
+TC-CPN-016
+TC-CPN-017  # E
+TC-CPN-018  # E
+TC-CPN-019
+TC-HIS-005
+TC-ORD-001
+TC-ORD-002
+TC-ORD-003
+TC-ORD-007
+TC-ORD-008
+TC-ORD-009
+TC-ORD-012
+TC-ORD-021
+TC-ORD-025
+TC-ORD-028
+TC-ORD-030
+TC-PNT-001
+TC-PNT-002
+TC-PNT-003
+TC-PNT-004
+TC-PNT-005
+TC-PNT-007
+TC-PNT-008
+TC-PNT-009
+TC-PNT-010
+TC-PNT-011
+TC-PNT-012
+TC-PNT-013
+TC-PNT-014  # E
+TC-PNT-015  # E
+TC-PNT-016  # E
+TC-PNT-017  # E
+TC-PNT-018
+TC-PNT-019
+TC-PNT-020
+TC-PNT-021
+TC-PNT-022
+TC-PNT-023
+TC-PNT-024
+TC-SHP-001  # E
+TC-SHP-002  # E
+TC-SHP-003  # E
+TC-SHP-004  # E
+TC-SHP-005  # E
+TC-SHP-006  # E
+TC-SHP-007  # E
+TC-SHP-008  # E
+# v2 신규 TC 21개
+TC-CART-023
+TC-CPN-020
+TC-PNT-025
+TC-PNT-026
+TC-PNT-027
+TC-PNT-028
+TC-PNT-029
+TC-PNT-030
+TC-SHP-009
+TC-SHP-010
+TC-SHP-011
+TC-ORD-031
+TC-ORD-032  # 기획 확인 필요 → Not Run(test.skip)
+TC-CNL-013
+TC-CNL-014
+TC-CNL-015
+TC-COM-003
+TC-COM-004
+TC-COM-005
+TC-COM-006
+TC-COM-007

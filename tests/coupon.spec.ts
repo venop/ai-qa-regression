@@ -41,9 +41,10 @@ test('TC-CPN-003 정률 쿠폰 최소 주문 금액 경계 29,000/30,000/31,000'
   expect(a.status, '(a) 29,000').toBeGreaterThanOrEqual(400);
   expect(a.body.error).toBe(E_MIN);
   await t.reset();
-  expect(amt(await n.buyOk([[10, 2]], { couponId: 2 })), '(b) 30,000').toMatchObject({ discount: 3000, total: 27000 });
+  // v2 기대 결과(6-1): 무료 배송 기준 40,000원이라 배송비 3,000
+  expect(amt(await n.buyOk([[10, 2]], { couponId: 2 })), '(b) 30,000').toMatchObject({ discount: 3000, shipping: 3000, total: 30000 });
   await t.reset();
-  expect(amt(await n.buyOk([[20, 1]], { couponId: 2 })), '(c) 31,000').toMatchObject({ discount: 3100, total: 27900 });
+  expect(amt(await n.buyOk([[20, 1]], { couponId: 2 })), '(c) 31,000').toMatchObject({ discount: 3100, shipping: 3000, total: 30900 });
 });
 
 test('TC-CPN-004 정률 최대 할인 경계 49,000/50,000/51,000', async ({ as, t }) => {
@@ -244,15 +245,17 @@ test('TC-CPN-017 정률 쿠폰 최소 주문 금액 1원 경계 29,999/30,000/30
   expect(a.body.error).toBe(E_MIN);
   const b = await priceCase(t, n, 30000, 2);
   expect(b.status).toBe(201);
-  expect(amt(b.body.order), '(b)').toEqual({ discount: 3000, shipping: 0, total: 27000, earn: 270 });
+  // v2 기대 결과(6-1): 무료 배송 기준 40,000원이라 배송비 3,000
+  expect(amt(b.body.order), '(b)').toEqual({ discount: 3000, shipping: 3000, total: 30000, earn: 270 });
   const c = await priceCase(t, n, 30001, 2);
   expect(c.status).toBe(201);
-  expect(amt(c.body.order), '(c)').toMatchObject({ discount: 3000, total: 27001, earn: 270 });
+  expect(amt(c.body.order), '(c)').toEqual({ discount: 3000, shipping: 3000, total: 30001, earn: 270 });
 });
 
 test('TC-CPN-018 정률 할인 버림(소수 0.5 이상)', async ({ as, t }) => {
   const n = await as('normal');
-  for (const [name, price, total] of [['(a) 33,335', 33335, 30002], ['(b) 33,339', 33339, 30006], ['(c) 33,333', 33333, 30000]] as const) {
+  // v2 기대 결과(6-1): 무료 배송 기준 40,000원이라 배송비 3,000이 붙는다
+  for (const [name, price, total] of [['(a) 33,335', 33335, 33002], ['(b) 33,339', 33339, 33006], ['(c) 33,333', 33333, 33000]] as const) {
     await t.reset();
     await t.price(15, price);
     await n.fill([[15, 1]]);
@@ -261,7 +264,7 @@ test('TC-CPN-018 정률 할인 버림(소수 0.5 이상)', async ({ as, t }) => 
     expect(q.body.couponDiscount, `${name} quote`).toBe(3333);
     const o = await n.order(co.token, 2);
     expect(o.status, name).toBe(201);
-    expect(amt(o.body.order), name).toMatchObject({ discount: 3333, total, earn: 300 });
+    expect(amt(o.body.order), name).toEqual({ discount: 3333, shipping: 3000, total, earn: 300 });
   }
 });
 

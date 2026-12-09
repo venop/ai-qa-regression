@@ -1,0 +1,165 @@
+﻿TC,분류,E,이유,관련 변경(변경 요약의 이름)
+TC-CART-001,X,,장바구니 수량·종류 한도는 변경 없음(4장),
+TC-CART-002,X,,수량 한도 변경 없음,
+TC-CART-003,X,,수량 한도 변경 없음,
+TC-CART-004,X,,수량 한도 변경 없음,
+TC-CART-005,X,,수량 입력 검사 변경 없음,
+TC-CART-006,X,,다시 담기 합산 변경 없음,
+TC-CART-007,X,,다시 담기 합산 변경 없음,
+TC-CART-008,X,,담기 문구 변경 없음,
+TC-CART-009,X,,종류 한도 변경 없음,
+TC-CART-010,X,,종류 한도 변경 없음,
+TC-CART-011,X,,종류 한도 변경 없음,
+TC-CART-012,X,,상품 합계 계산은 변경 없음. 장바구니 응답의 바뀐 부분(안내 문구)은 TC-CART-016·023이 본다,
+TC-CART-013,X,,상품 합계 계산 변경 없음. 안내 문구는 TC-CART-016·023,
+TC-CART-014,X,,수량 선택지 변경 없음,
+TC-CART-015,X,,수량 변경 API 한도 변경 없음,
+TC-CART-016,S,E,"E: 장바구니 안내 문구 40,000원",MSG.FREE_SHIPPING_NOTICE
+TC-CART-017,X,,재고 부족 → 주문서 진입 차단은 금액 계산 전 단계. 변경 없음,
+TC-CART-018,X,,재고 부족 경계는 금액 계산 전 단계,
+TC-CART-019,X,,재고 부족 해소(화면) 변경 없음,
+TC-CART-020,X,,재고 0 상품 삭제 변경 없음,
+TC-CART-021,X,,빈 장바구니 차단 변경 없음,
+TC-CART-022,X,,가격 변경 → 상품 합계 반영은 변경 없음(/test/* 변경 없음),
+TC-CNL-001,S,,취소 → 재고·쿠폰 복원. cancelOrder·restoreDiscounts,"cancelOrder, restoreDiscounts"
+TC-CNL-002,S,,포인트 사용 주문 취소 → 포인트 복원. restoreDiscounts,restoreDiscounts
+TC-CNL-003,X,,재고 복원은 변경 요약에 없음(복원 분리는 쿠폰·포인트). 재고 복원 값은 TC-CNL-001·013도 확인,
+TC-CNL-004,S,,취소 가능 시간 경계(167:59:59 / 168:00:00). cancelOrder 변경,cancelOrder
+TC-CNL-005,X,,구매 확정 주문 취소 버튼 없음(화면) 변경 없음,
+TC-CNL-006,S,,다시 취소 → 재고·포인트가 더 늘지 않음. restoreDiscounts 이중 실행 위험,"cancelOrder, restoreDiscounts"
+TC-CNL-007,S,,취소 동시 요청 → 쿠폰 1장만 복원. restoreDiscounts 분리 뒤 동시성,"cancelOrder, restoreDiscounts"
+TC-CNL-008,S,,"취소 확인 연타(화면) → 포인트 1,000만 복원","cancelOrder, restoreDiscounts"
+TC-CNL-009,S,,취소 확인창의 복원 쿠폰·포인트(cancelPreview),"cancelPreview, restoreDiscounts"
+TC-CNL-010,S,,만료된 쿠폰 복원 안내(확인창),"cancelPreview, restoreDiscounts"
+TC-CNL-011,X,,부분 취소 없음(화면) 변경 없음,
+TC-CNL-012,X,,다른 계정 주문 취소 404. 소유 확인은 변경 요약에 없음,
+TC-COM-001,S,,결제 금액 공식 4조합(쿠폰·포인트 각각). computeAmounts 순서 변경,computeAmounts
+TC-COM-002,S,,화면 금액 = API 금액(장바구니·주문서·완료·목록·상세),"computeAmounts, renderCheckout, paint"
+TC-CPN-001,S,,"정액 쿠폰 주문 금액(배송비 3,000 포함)이 바뀐 computeAmounts·shippingFeeFor를 거친다","computeAmounts, shippingFeeFor"
+TC-CPN-002,S,,최소 주문 금액 판단에 배송비를 넣지 않는지. 배송비 계산이 새 함수로 옮겨져 섞일 위험,"shippingFeeFor, quote"
+TC-CPN-003,S,E,"E: 30,000원대 정률 주문에 배송비 3,000","computeAmounts, shippingFeeFor"
+TC-CPN-004,S,,"정률 최대 할인 + 무료 배송(49,000~51,000, 새 기준 40,000 위). 할인·배송비 조합",computeAmounts
+TC-CPN-005,S,,"주문서 쿠폰 목록 표시. renderCheckout·paint가 바뀌었다(쿠폰 영역 문구, 비활성 처리 제거)","renderCheckout, paint"
+TC-CPN-006,X,,B-07(이유 둘이면 기간 만료) 변경 없음. 쿠폰 목록 화면 변경은 TC-CPN-005가 본다,
+TC-CPN-007,S,,쿠폰을 바꿀 때 재계산(화면). 쿠폰 선택 처리와 paint가 바뀌었다,"paint, quote"
+TC-CPN-008,X,,쿠폰 만료 판단(시각 경계)은 변경 없음(4장). 만료 쿠폰의 재확인 경로는 TC-CPN-010·ORD-031,
+TC-CPN-009,X,,KST 시각 변환 변경 없음,
+TC-CPN-010,S,,주문서를 연 뒤 만료 → 재확인 거절. placeOrder 재확인 순서가 바뀌었다(B-08),placeOrder
+TC-CPN-011,S,,쿠폰 사용 처리. placeOrder가 쿠폰·포인트를 함께 기록하도록 바뀌었다,placeOrder
+TC-CPN-012,S,,취소 시 쿠폰 복원. restoreDiscounts로 분리됐다,"restoreDiscounts, cancelOrder"
+TC-CPN-013,S,,"만료 뒤 취소 시 쿠폰 ""기간 만료"" 복원. restoreDiscounts 분기","restoreDiscounts, cancelOrder"
+TC-CPN-014,X,,보유하지 않은 쿠폰 문구는 변경 없음. 쿠폰 실패 + 포인트 조합은 신규 TC-ORD-031(b)가 같은 문구를 본다,
+TC-CPN-015,X,,"사용한 쿠폰 재사용 거절. 쿠폰 사용 처리는 TC-CPN-011, 보유하지 않은 쿠폰 문구는 TC-ORD-031(b)",
+TC-CPN-016,S,,정액 1원 경계 결제·적립. computeAmounts·earnFor,"computeAmounts, earnFor"
+TC-CPN-017,S,E,"E: 30,000원대 배송비 3,000","computeAmounts, shippingFeeFor, earnFor"
+TC-CPN-018,S,E,"E: 정률 버림 + 배송비 3,000","computeAmounts, shippingFeeFor, earnFor"
+TC-CPN-019,S,,정률 최대 할인 1원 경계(무료 배송 구간),computeAmounts
+TC-HIS-001,X,,주문 목록 정렬·표시 변경 없음. 목록 금액은 TC-COM-002,
+TC-HIS-002,X,,대표 상품·외 N건 변경 없음,
+TC-HIS-003,X,,QT-01 변경 없음,
+TC-HIS-004,X,,같은 시각 정렬 변경 없음,
+TC-HIS-005,S,,주문 상세가 주문 당시 금액(쿠폰 할인·배송비·적립)을 유지. 주문 기록 방식 변경,"placeOrder, computeAmounts"
+TC-HIS-006,X,,주문일 형식·KST 변경 없음,
+TC-HIS-007,X,,다른 계정 주문 조회 차단 변경 없음,
+TC-HIS-008,X,,상태 3가지 표시 변경 없음. 취소 처리는 CNL TC가 본다,
+TC-LGN-001,X,,"로그인은 v2 변경 없음(v2-changes.md 4장 ""바뀌지 않는 것""). 바뀐 함수를 쓰지 않는다",
+TC-LGN-002,X,,"로그인은 v2 변경 없음(v2-changes.md 4장 ""바뀌지 않는 것""). 바뀐 함수를 쓰지 않는다",
+TC-LGN-003,X,,"로그인은 v2 변경 없음(v2-changes.md 4장 ""바뀌지 않는 것""). 바뀐 함수를 쓰지 않는다",
+TC-LGN-004,X,,"로그인은 v2 변경 없음(v2-changes.md 4장 ""바뀌지 않는 것""). 바뀐 함수를 쓰지 않는다",
+TC-LGN-005,X,,"로그인은 v2 변경 없음(v2-changes.md 4장 ""바뀌지 않는 것""). 바뀐 함수를 쓰지 않는다",
+TC-LGN-006,X,,"로그인은 v2 변경 없음(v2-changes.md 4장 ""바뀌지 않는 것""). 바뀐 함수를 쓰지 않는다",
+TC-LGN-007,X,,"로그인은 v2 변경 없음(v2-changes.md 4장 ""바뀌지 않는 것""). 바뀐 함수를 쓰지 않는다",
+TC-LGN-008,X,,"로그인은 v2 변경 없음(v2-changes.md 4장 ""바뀌지 않는 것""). 바뀐 함수를 쓰지 않는다",
+TC-LGN-009,X,,"로그인은 v2 변경 없음(v2-changes.md 4장 ""바뀌지 않는 것""). 바뀐 함수를 쓰지 않는다",
+TC-LGN-010,X,,"로그인은 v2 변경 없음(v2-changes.md 4장 ""바뀌지 않는 것""). 바뀐 함수를 쓰지 않는다",
+TC-LGN-011,X,,"로그인은 v2 변경 없음(v2-changes.md 4장 ""바뀌지 않는 것""). 바뀐 함수를 쓰지 않는다",
+TC-LGN-012,X,,"로그인은 v2 변경 없음(v2-changes.md 4장 ""바뀌지 않는 것""). 바뀐 함수를 쓰지 않는다",
+TC-ME-001,X,,내 정보 표시 화면 코드 변경 없음(P-08). 함께 쓴 주문 뒤 내 정보는 신규 TC-CNL-014,
+TC-ME-002,X,,지급 쿠폰 만료 표시 변경 없음,
+TC-ORD-001,S,,주문서 금액 6항목 표시(화면). computeAmounts·renderCheckout,"computeAmounts, renderCheckout"
+TC-ORD-002,S,,쿠폰·포인트를 바꾸면 모두 재계산(화면). paint 변경,"paint, quote"
+TC-ORD-003,S,,포인트를 넣은 주문의 재고 부족 거절과 원자성. placeOrder 재확인 순서,placeOrder
+TC-ORD-004,X,,장바구니 변경 거절 단독. 재확인 순서의 장바구니 변경 분기는 TC-ORD-007·PNT-016이 본다,
+TC-ORD-005,X,,B-09(되돌리면 같은 구성) 변경 없음,
+TC-ORD-006,X,,다른 탭 장바구니 변경(화면) 변경 없음,
+TC-ORD-007,S,,B-08 순서: 장바구니 변경 > 재고 부족. placeOrder 재확인 순서 변경,placeOrder
+TC-ORD-008,S,,B-08 순서: 재고 부족 > 쿠폰. placeOrder 재확인 순서 변경,placeOrder
+TC-ORD-009,S,,동시 주문(쿠폰 쓴 계정 / 포인트 쓴 계정). 실패한 쪽 쿠폰·포인트 그대로인지. placeOrder 변경,placeOrder
+TC-ORD-010,X,,재고 2 동시 주문(할인 없음). 재고 차감 처리는 변경 요약에 없고 할인 계산과 무관,
+TC-ORD-011,X,,재고 1 세 계정 동시 주문(할인 없음). 위와 같음,
+TC-ORD-012,S,,주문 완료 시 재고·쿠폰·포인트·장바구니 한 번에. placeOrder 기록 변경,placeOrder
+TC-ORD-013,X,,주문 번호 형식 변경 없음(4장),
+TC-ORD-014,X,,주문 번호 reset 변경 없음,
+TC-ORD-015,X,,주문 번호 날짜 경계 변경 없음,
+TC-ORD-016,X,,주문 번호 KST 변경 없음,
+TC-ORD-017,X,,주문 번호 9999→10000 변경 없음. 실행 1~2분으로 비용이 가장 크다,
+TC-ORD-018,X,,같은 토큰 재요청(B-10) 변경 없음. 토큰 재요청 + 쿠폰·포인트 값 처리는 TC-ORD-021이 본다,
+TC-ORD-019,X,,같은 토큰 동시 요청(포인트만). B-10 변경 없음. 포인트 차감은 TC-ORD-012·018 경로와 같다,
+TC-ORD-020,X,,주문하기 연타(화면) 버튼 비활성은 변경 요약의 paint 변경(쿠폰·포인트 비활성)과 다른 버튼,
+TC-ORD-021,S,,같은 토큰 재요청에 다른 쿠폰·포인트 값. placeOrder 입력 처리 변경,placeOrder
+TC-ORD-022,X,,같은 계정 두 주문서 동시 주문(포인트만). 장바구니 변경 판정 변경 없음,
+TC-ORD-023,X,,토큰 검사 변경 없음,
+TC-ORD-024,X,,실패한 토큰 재사용(QT-03) 변경 없음,
+TC-ORD-025,S,,구매 확정 때 적립 예정 포인트 적립(168시간 경계). earnFor로 계산한 값이 적립되는지,earnFor
+TC-ORD-026,X,,구매 확정 상태 유지 변경 없음. 적립 값은 TC-ORD-025,
+TC-ORD-027,X,,조회 시점 상태 표시(화면). 적립 값은 TC-ORD-025·PNT-030,
+TC-ORD-028,S,,취소된 주문은 확정·적립 안 됨. cancelOrder 변경,cancelOrder
+TC-ORD-029,X,,주문별 확정 시각 변경 없음,
+TC-ORD-030,S,,주문 완료 화면 결제 금액·적립 예정(P-06),"computeAmounts, earnFor"
+TC-PNT-001,S,,"최소 1,000P 경계. validatePoints·parsePoints 분리","validatePoints, parsePoints, computeAmounts"
+TC-PNT-002,S,,보유 포인트 경계. validatePoints 인자 변경,validatePoints
+TC-PNT-003,S,,"쿠폰 없는 한도 50% 경계(quote·주문). pointLimit 기본 인자, validatePoints 세 번째 인자 변경","pointLimit, validatePoints, placeOrder"
+TC-PNT-004,S,,전액 사용(화면). maxUsablePoints가 pointLimit 기준으로 바뀌었다,"pointLimit, paint"
+TC-PNT-005,S,,전액 사용 보유 > 한도(화면),"pointLimit, paint"
+TC-PNT-006,X,,보유 = 한도 전액 사용은 TC-PNT-005(보유 > 한도)·TC-PNT-022(1원 경계)와 같은 경로,
+TC-PNT-007,S,,"전액 사용 값 < 1,000(화면). 오류 표시·주문하기 비활성(paint 변경)","validatePoints, paint"
+TC-PNT-008,S,,"한도 = 최소값(합계 2,000). pointLimit·validatePoints 경계","pointLimit, validatePoints"
+TC-PNT-009,S,,범위 밖 입력 오류·주문하기 비활성(화면). paint 변경,"validatePoints, paint"
+TC-PNT-010,S,,오류 순서(B-05). validatePoints 분리로 순서가 바뀔 위험,"validatePoints, parsePoints"
+TC-PNT-011,S,,소수·음수·문자. parsePoints 신규 분리,parsePoints
+TC-PNT-012,S,,빈칸·0. parsePoints 신규 분리,parsePoints
+TC-PNT-013,S,,쉼표·공백·앞자리 0(QT-02). parsePoints 신규 분리,parsePoints
+TC-PNT-014,S,E,E: B-06 삭제(화면 상호 비활성 없음),"renderCheckout, paint, pointsProvided"
+TC-PNT-015,S,E,E: B-06 삭제(서버 함께 사용 허용),"placeOrder, MSG.BOTH_DISCOUNTS"
+TC-PNT-016,S,E,E: 재확인 순서(함께 사용 거절 삭제),placeOrder
+TC-PNT-017,S,E,"E: 30,000 주문에 배송비 3,000","computeAmounts, earnFor"
+TC-PNT-018,S,,적립 = 쿠폰 할인 빼고 1%. earnFor 신규,"earnFor, computeAmounts"
+TC-PNT-019,S,,주문 때 적립하지 않음·적립 예정 표시. earnFor,"earnFor, computeAmounts"
+TC-PNT-020,S,,주문서를 연 뒤 보유 감소 → 재확인 거절. placeOrder의 validatePoints 호출 변경,"placeOrder, validatePoints"
+TC-PNT-021,S,,한도 50% 1원 경계·버림(쿠폰 없음). pointLimit 식 변경의 기본 경로,"pointLimit, validatePoints"
+TC-PNT-022,S,,전액 사용 1원 경계(화면),"pointLimit, paint"
+TC-PNT-023,S,,"한도와 최소 1,000P가 만나는 곳(화면·주문)","pointLimit, validatePoints, earnFor"
+TC-PNT-024,S,,적립 1% 버림 경계. earnFor 신규,earnFor
+TC-PRD-001,X,,"상품 목록·검색·정렬·상세는 변경 없음(4장). B-01은 문서만 고침(""동작은 바뀌지 않는다"")",
+TC-PRD-002,X,,"상품 목록·검색·정렬·상세는 변경 없음(4장). B-01은 문서만 고침(""동작은 바뀌지 않는다"")",
+TC-PRD-003,X,,"상품 목록·검색·정렬·상세는 변경 없음(4장). B-01은 문서만 고침(""동작은 바뀌지 않는다"")",
+TC-PRD-004,X,,"상품 목록·검색·정렬·상세는 변경 없음(4장). B-01은 문서만 고침(""동작은 바뀌지 않는다"")",
+TC-PRD-005,X,,"상품 목록·검색·정렬·상세는 변경 없음(4장). B-01은 문서만 고침(""동작은 바뀌지 않는다"")",
+TC-PRD-006,X,,"상품 목록·검색·정렬·상세는 변경 없음(4장). B-01은 문서만 고침(""동작은 바뀌지 않는다"")",
+TC-PRD-007,X,,"상품 목록·검색·정렬·상세는 변경 없음(4장). B-01은 문서만 고침(""동작은 바뀌지 않는다"")",
+TC-PRD-008,X,,"상품 목록·검색·정렬·상세는 변경 없음(4장). B-01은 문서만 고침(""동작은 바뀌지 않는다"")",
+TC-PRD-009,X,,"상품 목록·검색·정렬·상세는 변경 없음(4장). B-01은 문서만 고침(""동작은 바뀌지 않는다"")",
+TC-PRD-010,X,,"상품 목록·검색·정렬·상세는 변경 없음(4장). B-01은 문서만 고침(""동작은 바뀌지 않는다"")",
+TC-PRD-011,X,,"상품 목록·검색·정렬·상세는 변경 없음(4장). B-01은 문서만 고침(""동작은 바뀌지 않는다"")",
+TC-PRD-012,X,,"상품 목록·검색·정렬·상세는 변경 없음(4장). B-01은 문서만 고침(""동작은 바뀌지 않는다"")",
+TC-PRD-013,X,,"상품 목록·검색·정렬·상세는 변경 없음(4장). B-01은 문서만 고침(""동작은 바뀌지 않는다"")",
+TC-PRD-014,X,,"상품 목록·검색·정렬·상세는 변경 없음(4장). B-01은 문서만 고침(""동작은 바뀌지 않는다"")",
+TC-PRD-015,X,,"상품 목록·검색·정렬·상세는 변경 없음(4장). B-01은 문서만 고침(""동작은 바뀌지 않는다"")",
+TC-PRD-016,X,,"상품 목록·검색·정렬·상세는 변경 없음(4장). B-01은 문서만 고침(""동작은 바뀌지 않는다"")",
+TC-PRD-017,X,,"상품 목록·검색·정렬·상세는 변경 없음(4장). B-01은 문서만 고침(""동작은 바뀌지 않는다"")",
+TC-PRD-018,X,,"상품 목록·검색·정렬·상세는 변경 없음(4장). B-01은 문서만 고침(""동작은 바뀌지 않는다"")",
+TC-PRD-019,X,,"상품 목록·검색·정렬·상세는 변경 없음(4장). B-01은 문서만 고침(""동작은 바뀌지 않는다"")",
+TC-PRD-020,X,,"상품 목록·검색·정렬·상세는 변경 없음(4장). B-01은 문서만 고침(""동작은 바뀌지 않는다"")",
+TC-SHP-001,S,E,"E: 무료 배송 기준 40,000","shippingFeeFor, SHIPPING"
+TC-SHP-002,S,E,"E: 무료 배송 기준 40,000(쿠폰)","shippingFeeFor, computeAmounts"
+TC-SHP-003,S,E,"E: 무료 배송 기준 40,000(포인트)","shippingFeeFor, computeAmounts"
+TC-SHP-004,S,E,"E: 남은 금액 안내 기준 40,000",computeAmounts(freeShippingRemaining)
+TC-SHP-005,S,E,E: 남은 금액 안내(쿠폰),computeAmounts(freeShippingRemaining)
+TC-SHP-006,S,E,"E: 옛 30,000 1원 경계에 배송비 3,000",shippingFeeFor
+TC-SHP-007,S,E,E: 남은 금액 안내 1원(쿠폰),computeAmounts(freeShippingRemaining)
+TC-SHP-008,S,E,E: 할인 뒤 금액과 배송비 기준,"shippingFeeFor, computeAmounts"
+TC-TST-001,X,,"테스트 지원 API 변경 없음(4장, v2-changes.md 3장 ""`/test/*` 바뀌지 않았다"")",
+TC-TST-002,X,,"테스트 지원 API 변경 없음(4장, v2-changes.md 3장 ""`/test/*` 바뀌지 않았다"")",
+TC-TST-003,X,,"테스트 지원 API 변경 없음(4장, v2-changes.md 3장 ""`/test/*` 바뀌지 않았다"")",
+TC-TST-004,X,,"테스트 지원 API 변경 없음(4장, v2-changes.md 3장 ""`/test/*` 바뀌지 않았다"")",
+TC-TST-005,X,,"테스트 지원 API 변경 없음(4장, v2-changes.md 3장 ""`/test/*` 바뀌지 않았다"")",

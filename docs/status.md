@@ -2,9 +2,9 @@
 
 새 세션은 이 파일만 읽고 이어서 시작한다. 단계가 끝날 때마다 Claude Code가 갱신한다.
 
-- 마지막 갱신: 2026-12-08 16:16
-- 현재 단계: 3단계 완료(3-3 v1.1 기준선 커밋) → 4단계 v2 기획 대기
-- 마지막 커밋: 3-2: 독립 검토 반영 (4b5de34)
+- 마지막 갱신: 2026-12-09 12:43
+- 현재 단계: 6-1 v2 영향 분석·회귀 선정 AI 제안 완료, 커밋 승인 대기
+- 마지막 커밋: 3-3: v1.1 기준선 (90d322e)
 
 ## 끝난 것
 - 0단계 준비 (2026-12-07 15:31~15:41, 커밋 c439e76)
@@ -56,15 +56,29 @@
   - 결함: B-01(docs/bug-reports/B-01.md, v1-notes.md 내부 모순, 문서 결함 Minor). 새 실패 없음 → 제품 결함 0, test.fail() 없음
   - docs/metrics.md에 v1.1 기준선 수치 확정, docs/plan.md 3단계 완료 기준에 기준선 파일 이름
 
+- 4단계 v2 기획(Claude 대화, 확정 2026-12-09) → docs/spec/v2-changes.md. 5단계 v2 빌드(빌더 세션) → docs/release/v2-changes.md(변경 요약), docs/release/v1-notes.md(B-01 수정). 사용자가 확인 후 복사. 봉인 docs/seal/v2-seal.md(12:20, 심은 버그 목록 SHA-256)
+- 6-1 v2 영향 분석·회귀 선정 AI 제안 (2026-12-09 12:26~12:43, 커밋 대기)
+  - docs/impact/v2-impact.md: 변경 항목(화면 5·API 6·함수·상수)별 직접 기획 ID·간접 영향·위험도, 공용 함수 8개 × 후보 화면 6곳 표, 변경 요약에 없는 의심 9곳, 분류표, AI 제안(선정 수·예상 시간·위험 상위 5), 빈 "최종 선정(사용자)" 절
+  - 기존 164개: S 68 / X 96, E 16(모두 S). 분류표 tc/regression/v2-classification.csv
+  - E 16개 기대 결과를 v2로 고침(무료 배송 40,000: CART-016, CPN-003·017·018, PNT-017, SHP-001~008 / B-06 삭제: PNT-014·015·016). 이전 값·근거는 docs/decision-log.md "v2 기대 결과 변경". TC-ORD-008은 비고만 수정
+  - 신규 21개(TC-CART-023, CPN-020, PNT-025~030, SHP-009~011, ORD-031·032, CNL-013~015, COM-003~007), tests/v2.spec.ts. TC-ORD-032는 기획 확인 필요(QV-01) → test.skip → Not Run
+  - TC 164 → 185(ID 전후 비교: 빠짐 0, 중복 0). check-traceability: V2 라벨 9개 추가, B-06 삭제 처리, 누락 0·형식 오류 0
+  - 선정 목록 tc/regression/v2-selected.txt 89개(기존 68 + 신규 21) = 48.1%(기존만 41.5%). 예상 17.0~18.0초(v1.1 기준선, ORD-017 제외, scripts/estimate-v2.mjs)
+  - `npx playwright test --list` 184개(수동 TC-TST-004 제외), TC ID와 1:1. v2 서버로는 실행하지 않음(지시)
+  - B-01: 수정 문서 확인, 상태 "닫기 승인 대기"
+
 ## 진행 중 (멈춘 지점)
-- 작업: 3-3 커밋 완료("3-3: v1.1 기준선"). 3단계 끝. 다음은 4단계(v2 기획)
+- 작업: 6-1 산출물 완료, 커밋 전 멈춤. 커밋 메시지 "6-1: v2 영향 분석·회귀 선정 AI 제안", docs/seal/v2-seal.md 함께. 푸시 안 함
+- 커밋에 넣을 것: 위 산출물 + docs/spec/v2-changes.md, docs/release/v2-changes.md, docs/release/v1-notes.md(입력 문서). .codex/, AGENTS.md는 이 세션이 만든 파일이 아니라 넣지 않는다(사용자 확인 필요)
 - 3-3 독립 검토는 생략(2026-12-08 준영 결정). 사유: 3-3은 실행과 기록만 한 단계이고, 기준선 2회 실행 결과가 TC 164개 모두 같았으며, 실행한 테스트 코드는 3-2 독립 검토(docs/reviews/3-2.md)와 반영(4b5de34)에서 이미 확인했다. 3-3에서 바뀐 코드는 `regress.mjs --note`(실행 메타 기록용, 판정 로직 아님)뿐이다
 - TC를 고칠 때는 tc/README.md "TC를 고치는 방법"을 따른다 (testcases.csv가 원본. 행마다 고치고 `node scripts/check-traceability.mjs`)
 
 ## 다음에 할 것 (순서대로)
 - 실습 전체 계획·단계별 완료 기준·결정 사항은 docs/plan.md에 있다. 새 세션은 status.md 다음으로 plan.md를 읽는다.
-1. docs/plan.md 4단계(v2 기획). 3단계 완료 기준(기준선 확정)은 충족
-2. B-01(v1-notes.md 26행 수정)은 4~5단계에서 빌더에게 v2 작업과 함께 요청한다(준영 전달). 수정된 v1-notes.md(또는 v2 문서)를 받으면 B-01 상태를 갱신한다
+1. 6-1 커밋(승인 후) → 6-1 독립 검토(docs/reviews/6-1.md) → 반영
+2. 사용자가 docs/impact/v2-impact.md 7장 "최종 선정(사용자)"을 채우고 tc/regression/v2-selected.txt를 고친다 → 6-2 커밋(plan.md 6단계 완료 기준: AI 안과 최종안 둘 다 커밋)
+3. 7단계: v2에서 최종안 선별 회귀 실행(`node scripts/regress.mjs --list tc/regression/v2-selected.txt --stage 7 --label selected`), 태그 고정. 8단계 전체 회귀보다 먼저
+- 주의: v2 테스트(신규 21개·E 16개)는 v2 서버에서 한 번도 돌리지 않았다. 7단계 첫 실행의 실패는 제품 결함과 테스트 결함(선택자·응답 필드 이름 추정)을 나눠 봐야 한다
 
 ## 결정된 것 (2026-12-07)
 - docs/release/는 이 저장소(ai-qa-regression/docs/release/)로 한다. 빌더는 ../mini-shop 쪽에 릴리즈 노트와 변경 요약을 쓰고, 사용자가 버그 힌트가 없는지 확인한 뒤 이 폴더로 직접 복사한다. QA 세션은 ../mini-shop 쪽 문서를 직접 읽지 않는다.
@@ -95,7 +109,11 @@
 - TC-CPN-002는 API 방식 유지(주문서 응답에 쿠폰 목록·사용 가능 여부 있음)
 
 ## 결정 대기 (사용자 판단 필요)
-- 없음
+- QV-01(TC-ORD-032): quote에서 쿠폰 오류와 포인트 오류가 겹칠 때 표시(tc/questions.md)
+- 최종 선정(사용자): AI 제안 89개(48.1%)를 받아들일지, 목표 30~40%에 맞춰 줄일지
+- 함께 쓴 주문의 동시 취소 TC 추가 여부(v2-impact.md 3장 의심 8). 추가하면 judge `INTENT_OUTCOMES` 수정과 03 자가 검증이 필요하다
+- B-01 닫기 승인
+- .codex/, AGENTS.md(미추적, 이 세션이 만든 파일 아님) 커밋 여부
 
 ## 알려진 문제·주의
 - 환경: Windows 11, Git Bash·PowerShell. ../mini-shop은 빌더가 v1.1을 구현함. QA는 서버 실행만 한다.

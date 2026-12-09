@@ -4,9 +4,17 @@
 | --- | --- |
 | `testcases.csv` | TC 원본. 열: ID, 근거, 영역, 제목, 사전조건, 절차, 기대 결과, 우선순위, 유형, 실행 방식, 관련 기능, 비고 |
 | `traceability.md` | 기획 항목 ↔ TC 추적표. `node scripts/check-traceability.mjs`로 만든다(손으로 고치지 않음) |
-| `questions.md` | TC 작성 중 기획 확인 질문(QT-01~06, v1.md 9장으로 확정) |
+| `questions.md` | TC 작성 중 기획 확인 질문(QT-01~06, v1.md 9장으로 확정), v2 질문(QV-01~, 6-1) |
+| `regression/v2-classification.csv` | 기존 TC 164개의 v2 회귀 분류(S 선정 / X 제외, E 기대 결과 변경)와 이유. 근거는 docs/impact/v2-impact.md |
+| `regression/v2-selected.txt` | v2 회귀 선정 목록(`regress.mjs --list`용). `node scripts/estimate-v2.mjs`가 분류표와 신규 TC로 만들고 예상 시간을 계산한다 |
 
-근거 문서는 `docs/spec/v1.md`(v1.1, 9장 포함), `docs/release/v1-run.md`, `docs/release/v1-notes.md` 세 개뿐이다.
+근거 문서는 `docs/spec/v1.md`(v1.1, 9장 포함), `docs/release/v1-run.md`, `docs/release/v1-notes.md`, 그리고 v2부터 `docs/spec/v2-changes.md`(기획 변경), `docs/release/v2-changes.md`(빌더 변경 요약)다. v2 기획에서 바뀐 규칙은 v2-changes.md가 v1.md보다 우선한다.
+
+## v2 표시 (6-1)
+
+- 비고 `[v2 신규]`: v2에서 새로 만든 TC(영역별 다음 번호). 자동화는 `tests/v2.spec.ts`
+- 비고 `[v2 기대 결과 변경]`: v2 기획 때문에 기대 결과를 바꾼 기존 TC. 이전 값은 docs/decision-log.md "v2 기대 결과 변경"
+- 근거 라벨 `V2-*`(v2-changes.md 2·3장), `REL2-*`(빌더 변경 요약). B-06은 v2에서 삭제돼 근거로 쓰면 `check-traceability.mjs`가 오류를 낸다
 
 ## TC를 고치는 방법
 

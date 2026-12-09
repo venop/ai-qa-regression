@@ -187,7 +187,9 @@ test('TC-CART-016 상품 합계 계산과 무료 배송 안내', async ({ page, 
   await ui.fill([[1, 2], [6, 3], [15, 1]]);
   await page.goto('/#/cart');
   await expect(page.locator('#subtotal')).toHaveText('40,000원');
-  await expect(page.locator('#app')).toContainText('30,000원 이상 구매 시 무료 배송');
+  // v2 기대 결과(6-1): 안내 문구 40,000원(SPEC-CART-05 v2). 옛 문구가 남지 않았는지도 본다
+  await expect(page.locator('#app')).toContainText('40,000원 이상 구매 시 무료 배송');
+  await expect(page.locator('#app')).not.toContainText('30,000원 이상 구매 시 무료 배송');
 });
 
 test('TC-CART-017 재고가 수량보다 줄면 재고 부족 표시·주문서 진입 불가', async ({ page, ui, t }) => {
