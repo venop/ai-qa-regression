@@ -1,4 +1,5 @@
-// 6-1: 기존 TC 164개 S/X/E 분류를 tc/regression/v2-classification.csv로 쓴다(근거는 docs/impact/v2-impact.md)
+// 기존 TC 164개 S/X/E 분류를 tc/regression/v2-classification.csv로 쓴다(근거는 docs/impact/v2-impact.md)
+// 6-1 AI 제안(S·X) 위에 6-2 최종 선정(사용자, FINAL)을 덮어쓴다. AI 제안만 다시 만들려면: node scripts/make-classification.mjs --ai
 // 실행: node scripts/make-classification.mjs  (저장소 루트에서. 기존 TC = tc/testcases.csv에서 비고에 [v2 신규]가 없는 행)
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 const csvRows = readFileSync('tc/testcases.csv', 'utf8').replace(/^\uFEFF/, '').split(/\r?\n/).filter(Boolean).slice(1);
@@ -77,6 +78,17 @@ const S = {
   'TC-COM-001': ['결제 금액 공식 4조합(쿠폰·포인트 각각). computeAmounts 순서 변경', 'computeAmounts'],
   'TC-COM-002': ['화면 금액 = API 금액(장바구니·주문서·완료·목록·상세)', 'computeAmounts, renderCheckout, paint'],
 };
+// 6-2 최종 선정(사용자, 2026-12-09): AI 제안의 X → S. 근거는 v2-impact.md 7장
+const FINAL = {
+  'TC-CNL-003': ['[6-2 사용자] 2장에서 cancelOrder 위험도 상·확인할 점에 재고 복원을 적었는데 재고 복원 단독 TC를 뺀 불일치를 바로잡음(재고 1 → 0 → 1 경계)', 'cancelOrder'],
+  'TC-LGN-001': ['[6-2 사용자] 스모크(로그인): 로그인 기본 흐름. P1 중 004·006은 예외 경로라 기능 TC인 001을 고름', '변경 요약 없음(스모크)'],
+  'TC-PRD-001': ['[6-2 사용자] 스모크(상품): 상품 20개·카테고리·가격·재고 기본 데이터. P1 기능 API, 모든 금액 TC의 전제', '변경 요약 없음(스모크)'],
+  'TC-PRD-005': ['[6-2 사용자] 스모크(상품, 이름순 정렬): B-01로 v1-notes.md 문장을 고친 뒤 동작이 그대로인지. 단일 조건이라 결합 조건인 PRD-013보다 기본', 'v1-notes.md 26행(B-01, 문서만 고침)'],
+  'TC-CART-012': ['[6-2 사용자] 스모크(장바구니 수량 변경): 수량 변경 → 상품 합계 즉시 재계산. 수량 변경의 유일한 P1 기능 TC이고, v2에서 안내 문구가 바뀐 같은 화면', '변경 요약 없음(스모크)'],
+  'TC-HIS-001': ['[6-2 사용자] 스모크(주문 내역 목록): 목록 최신순·표시 항목. HIS의 P1은 상세(HIS-005, 이미 S)와 다른 계정 예외(HIS-007)뿐이라 목록 기본 TC인 P2를 고름', '변경 요약 없음(스모크)'],
+  'TC-ME-001': ['[6-2 사용자] 스모크(내 정보): 보유 포인트·쿠폰 목록·상태, 화면 = API. ME에 P1이 없고 ME-002는 P3·테스트 API 경로라 001을 고름', '변경 요약 없음(스모크)'],
+};
+if (!process.argv.includes('--ai')) Object.assign(S, FINAL);
 // X: 이유
 const X = {
   LGN: '로그인은 v2 변경 없음(v2-changes.md 4장 "바뀌지 않는 것"). 바뀐 함수를 쓰지 않는다',
@@ -135,5 +147,6 @@ for (const id of Object.keys(S)) if (!ids.includes(id)) throw new Error(`모르�
 for (const id of E) if (!S[id]) throw new Error(`E가 S에 없음: ${id}`);
 const q = (s) => /[",\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
 mkdirSync('tc/regression', { recursive: true });
-writeFileSync('tc/regression/v2-classification.csv', '﻿' + rows.map(r => r.map(q).join(',')).join('\r\n') + '\r\n');
-console.log(`기존 ${ids.length}: S ${nS} (E ${E.size}) / X ${nX}`);
+const out = process.argv.includes('--ai') ? (process.argv[process.argv.indexOf('--ai') + 1] ?? 'tc/regression/v2-classification-ai.csv') : 'tc/regression/v2-classification.csv';
+writeFileSync(out, '﻿' + rows.map(r => r.map(q).join(',')).join('\r\n') + '\r\n');
+console.log(`${out} — 기존 ${ids.length}: S ${nS} (E ${E.size}) / X ${nX}`);

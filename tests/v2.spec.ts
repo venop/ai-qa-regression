@@ -312,9 +312,27 @@ test('TC-ORD-031 재확인에서 쿠폰이 실패하면 쿠폰 오류만 표시'
   await unchanged(m, '(c)', 2999, cid, [[6, 4]]);
 });
 
-test('TC-ORD-032 주문서 계산(quote)에서 쿠폰 오류와 포인트 오류가 겹칠 때 표시', async () => {
-  // 기대 결과를 기획서만으로 정할 수 없다(tc/questions.md QV-01). 답이 오기 전까지 Not Run
-  test.skip(true, '기획 확인 필요(tc/questions.md QV-01)');
+test('TC-ORD-032 주문서 계산(quote)에서 쿠폰 오류와 포인트 오류가 겹칠 때 표시', async ({ as, t }) => {
+  // QV-01 결정(2026-12-09): 쿠폰이 실패하면 쿠폰 할인 0으로 한도를 계산하고, 포인트 오류가 있으면 쿠폰 오류와 함께 표시
+  const pick = (q: any) => ({ cpnMin: String(q.couponError ?? '').includes('최소 주문 금액 미달'), err: q.pointsError || null, limit: q.pointLimit, canOrder: q.canOrder });
+  const n = await as('normal');
+  // (a) 보유 5,000P, 15,000P
+  await t.price(15, 19999);
+  await n.fill([[15, 1]]);
+  const a = await openQuote(n, 1, '15000');
+  expect(pick(a.q), '(a) 15000').toEqual({ cpnMin: true, err: '보유 포인트 초과', limit: 9999, canOrder: false });
+  // (b)(c) 보유 20,000P: 한도 9,999(쿠폰 할인 0 기준) 경계
+  await t.reset();
+  await t.price(15, 19999);
+  await t.points(NORMAL, 20000);
+  await n.fill([[15, 1]]);
+  const co = await n.openCheckout();
+  const b = await n.quote(co.token, 1, '9999');
+  expect(b.status, `(b) ${JSON.stringify(b.body)}`).toBe(200);
+  expect(pick(b.body), '(b) 9999').toEqual({ cpnMin: true, err: null, limit: 9999, canOrder: false });
+  const c = await n.quote(co.token, 1, '10000');
+  expect(c.status, `(c) ${JSON.stringify(c.body)}`).toBe(200);
+  expect(pick(c.body), '(c) 10000').toEqual({ cpnMin: true, err: E_LIMIT, limit: 9999, canOrder: false });
 });
 
 // ── 취소 ──
