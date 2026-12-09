@@ -1,0 +1,6 @@
+# 7단계 탐색 테스트 출력 발췌 (2026-12-09 15:23, mini-shop v2 태그 v2 = 26b81b8, TEST_MODE=1, 포트 3000)
+# 원본: docs/runs/7-explore/explore7-out.txt (스크립트 docs/runs/7-explore/explore7.mjs). 선정 회귀 결과와 별개
+## X3 함께 쓴 주문 취소 → 복원
+- 쿠폰 1, points 5000: 주문 201, cancelPreview {"coupon":{"id":1,"name":"정액 쿠폰","expiresOn":"2027-12-31","expired":false},"points":5000} → 취소 200 → 보유 0 쿠폰 ["1:사용 가능","2:사용 가능"]
+- 쿠폰 1, points 1000: 주문 201, cancelPreview {"coupon":{"id":1,"name":"정액 쿠폰","expiresOn":"2027-12-31","expired":false},"points":1000} → 취소 200 → 보유 4000 쿠폰 ["1:사용 가능","2:사용 가능"]
+- 쿠폰 없음, points 5000: 주문 201, cancelPreview {"coupon":null,"points":5000} → 취소 200 → 보유 5000 쿠폰 ["1:사용 가능","2:사용 가능"]

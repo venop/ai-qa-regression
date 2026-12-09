@@ -1,0 +1,40 @@
+## X1 적립 예정 포인트(earnPoints)
+- 많음 50,000P, id10×2(30,000), 쿠폰 없음
+  - points "": {"d":0,"p":0,"fee":3000,"total":33000,"earn":300,"limit":15000,"cErr":null,"pErr":null,"canOrder":true,"remain":0}
+  - points "1000": {"d":0,"p":1000,"fee":3000,"total":32000,"earn":290,"limit":15000,"cErr":null,"pErr":null,"canOrder":true,"remain":0}
+  - points "1001": {"d":0,"p":1001,"fee":3000,"total":31999,"earn":290,"limit":15000,"cErr":null,"pErr":null,"canOrder":true,"remain":0}
+  - points "1050": {"d":0,"p":1050,"fee":3000,"total":31950,"earn":290,"limit":15000,"cErr":null,"pErr":null,"canOrder":true,"remain":0}
+  - points "1500": {"d":0,"p":1500,"fee":3000,"total":31500,"earn":285,"limit":15000,"cErr":null,"pErr":null,"canOrder":true,"remain":0}
+  - points "1999": {"d":0,"p":1999,"fee":3000,"total":31001,"earn":281,"limit":15000,"cErr":null,"pErr":null,"canOrder":true,"remain":0}
+  - points "2000": {"d":0,"p":2000,"fee":3000,"total":31000,"earn":280,"limit":15000,"cErr":null,"pErr":null,"canOrder":true,"remain":0}
+  - points "2001": {"d":0,"p":2001,"fee":3000,"total":30999,"earn":280,"limit":15000,"cErr":null,"pErr":null,"canOrder":true,"remain":0}
+- 일반 50,000P, id6×4(20,000), 정액 쿠폰
+  - points "1000": {"d":3000,"p":1000,"fee":3000,"total":19000,"earn":160,"limit":8500,"cErr":null,"pErr":null,"canOrder":true,"remain":10000}
+  - points "1001": {"d":3000,"p":1001,"fee":3000,"total":18999,"earn":160,"limit":8500,"cErr":null,"pErr":null,"canOrder":true,"remain":10000}
+  - points "1500": {"d":3000,"p":1500,"fee":3000,"total":18500,"earn":155,"limit":8500,"cErr":null,"pErr":null,"canOrder":true,"remain":10000}
+  - points "1999": {"d":3000,"p":1999,"fee":3000,"total":18001,"earn":151,"limit":8500,"cErr":null,"pErr":null,"canOrder":true,"remain":10000}
+## X2 주문 API 포인트 한도(쿠폰 사용)
+- 합계 40,000 + 정액, points 18501: quote {"limit":18500,"pErr":"사용 한도 초과","canOrder":false} → 주문 201 {"p":18501,"total":18499}
+- 합계 40,000 + 정액, points 20000: quote {"limit":18500,"pErr":"사용 한도 초과","canOrder":false} → 주문 201 {"p":20000,"total":17000}
+- 합계 40,000 + 정액, points 20001: quote {"limit":18500,"pErr":"사용 한도 초과","canOrder":false} → 주문 400 포인트를 사용할 수 없습니다 (사용 한도 초과)
+- 합계 40,000, 쿠폰 없음, points 20001 → 주문 400 포인트를 사용할 수 없습니다 (사용 한도 초과)
+## X3 함께 쓴 주문 취소 → 복원
+- 쿠폰 1, points 5000: 주문 201, cancelPreview {"coupon":{"id":1,"name":"정액 쿠폰","expiresOn":"2027-12-31","expired":false},"points":5000} → 취소 200 → 보유 0 쿠폰 ["1:사용 가능","2:사용 가능"]
+- 쿠폰 1, points 1000: 주문 201, cancelPreview {"coupon":{"id":1,"name":"정액 쿠폰","expiresOn":"2027-12-31","expired":false},"points":1000} → 취소 200 → 보유 4000 쿠폰 ["1:사용 가능","2:사용 가능"]
+- 쿠폰 없음, points 5000: 주문 201, cancelPreview {"coupon":null,"points":5000} → 취소 200 → 보유 5000 쿠폰 ["1:사용 가능","2:사용 가능"]
+## X4 포인트 오류 순서
+- 보유 3,000, 합계 4,000(한도 2,000), 3,500 → 보유·한도 모두 초과: quote {"limit":2000,"pErr":"사용 한도 초과"} / 주문 400 포인트를 사용할 수 없습니다 (사용 한도 초과)
+- 보유 3,000, 합계 30,000(한도 15,000), 3,500 → 보유만 초과: quote {"limit":15000,"pErr":"보유 포인트 초과"} / 주문 400 포인트를 사용할 수 없습니다 (보유 포인트 초과)
+- 보유 50,000, 합계 4,000(한도 2,000), 3,500 → 한도만 초과: quote {"limit":2000,"pErr":"사용 한도 초과"} / 주문 400 포인트를 사용할 수 없습니다 (사용 한도 초과)
+- 보유 500, 합계 20,000, 800 → 최소·보유: quote {"limit":10000,"pErr":"최소 1,000P"} / 주문 400 포인트를 사용할 수 없습니다 (최소 1,000P)
+- 보유 500, 합계 1,000×? id15×1, 800 → 최소·보유·한도: quote {"limit":500,"pErr":"최소 1,000P"} / 주문 400 포인트를 사용할 수 없습니다 (최소 1,000P)
+## X5 QV-01 (b)(c)
+- 합계 19,999 + 정액(미달), 보유 20,000, points 9999: {"d":0,"p":9999,"fee":3000,"total":13000,"earn":100,"limit":9999,"cErr":"최소 주문 금액 미달","pErr":null,"canOrder":false,"remain":10001}
+- 합계 19,999 + 정액(미달), 보유 20,000, points 10000: {"d":0,"p":0,"fee":3000,"total":22999,"earn":199,"limit":9999,"cErr":"최소 주문 금액 미달","pErr":"사용 한도 초과","canOrder":false,"remain":10001}
+- 같은 값 10000으로 주문: 400 쿠폰을 사용할 수 없습니다 (최소 주문 금액 미달)
+## X6 무료 배송 남은 금액(주문서 응답)
+- 합계 12000: checkout {"fee":3000,"remain":18000} / 응답 키 ["token","items","coupons","selectedCouponId","heldPoints","pointLimit","maxUsablePoints","pointMin","subtotal","couponDiscount","pointsUsed","shippingFee","total","earnPoints","freeShippingRemaining","couponError","pointsError","canOrder"] / 장바구니 문구 40,000원 이상 구매 시 무료 배송
+- 합계 29999: checkout {"fee":3000,"remain":1} / 응답 키 ["token","items","coupons","selectedCouponId","heldPoints","pointLimit","maxUsablePoints","pointMin","subtotal","couponDiscount","pointsUsed","shippingFee","total","earnPoints","freeShippingRemaining","couponError","pointsError","canOrder"] / 장바구니 문구 40,000원 이상 구매 시 무료 배송
+- 합계 30000: checkout {"fee":3000,"remain":0} / 응답 키 ["token","items","coupons","selectedCouponId","heldPoints","pointLimit","maxUsablePoints","pointMin","subtotal","couponDiscount","pointsUsed","shippingFee","total","earnPoints","freeShippingRemaining","couponError","pointsError","canOrder"] / 장바구니 문구 40,000원 이상 구매 시 무료 배송
+- 합계 39999: checkout {"fee":3000,"remain":0} / 응답 키 ["token","items","coupons","selectedCouponId","heldPoints","pointLimit","maxUsablePoints","pointMin","subtotal","couponDiscount","pointsUsed","shippingFee","total","earnPoints","freeShippingRemaining","couponError","pointsError","canOrder"] / 장바구니 문구 40,000원 이상 구매 시 무료 배송
+- 합계 40000: checkout {"fee":0,"remain":0} / 응답 키 ["token","items","coupons","selectedCouponId","heldPoints","pointLimit","maxUsablePoints","pointMin","subtotal","couponDiscount","pointsUsed","shippingFee","total","earnPoints","freeShippingRemaining","couponError","pointsError","canOrder"] / 장바구니 문구 40,000원 이상 구매 시 무료 배송

@@ -1,0 +1,3991 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "C:\\Users\\kjo19\\ai-qa-regression\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "--grep",
+      "(?:^|\\s)(?:TC-CART-012|TC-CART-016|TC-CNL-001|TC-CNL-002|TC-CNL-003|TC-CNL-004|TC-CNL-006|TC-CNL-007|TC-CNL-008|TC-CNL-009|TC-CNL-010|TC-COM-001|TC-COM-002|TC-CPN-001|TC-CPN-002|TC-CPN-003|TC-CPN-004|TC-CPN-005|TC-CPN-007|TC-CPN-010|TC-CPN-011|TC-CPN-012|TC-CPN-013|TC-CPN-016|TC-CPN-017|TC-CPN-018|TC-CPN-019|TC-HIS-001|TC-HIS-005|TC-LGN-001|TC-ME-001|TC-ORD-001|TC-ORD-002|TC-ORD-003|TC-ORD-007|TC-ORD-008|TC-ORD-009|TC-ORD-012|TC-ORD-021|TC-ORD-025|TC-ORD-028|TC-ORD-030|TC-PNT-001|TC-PNT-002|TC-PNT-003|TC-PNT-004|TC-PNT-005|TC-PNT-007|TC-PNT-008|TC-PNT-009|TC-PNT-010|TC-PNT-011|TC-PNT-012|TC-PNT-013|TC-PNT-014|TC-PNT-015|TC-PNT-016|TC-PNT-017|TC-PNT-018|TC-PNT-019|TC-PNT-020|TC-PNT-021|TC-PNT-022|TC-PNT-023|TC-PNT-024|TC-PRD-001|TC-PRD-005|TC-SHP-001|TC-SHP-002|TC-SHP-003|TC-SHP-004|TC-SHP-005|TC-SHP-006|TC-SHP-007|TC-SHP-008|TC-CART-023|TC-CPN-020|TC-PNT-025|TC-PNT-026|TC-PNT-027|TC-PNT-028|TC-PNT-029|TC-PNT-030|TC-SHP-009|TC-SHP-010|TC-SHP-011|TC-ORD-031|TC-ORD-032|TC-CNL-013|TC-CNL-014|TC-CNL-015|TC-COM-003|TC-COM-004|TC-COM-005|TC-COM-006|TC-COM-007)(?=\\s|$)",
+      "--reporter=list,json"
+    ],
+    "configFile": "C:\\Users\\kjo19\\ai-qa-regression\\playwright.config.ts",
+    "rootDir": "C:/Users/kjo19/ai-qa-regression/tests",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/kjo19/ai-qa-regression/reports/7/selected-20261209-150754/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "C:/Users/kjo19/ai-qa-regression/tests",
+        "testIgnore": [
+          "**/selfcheck/**"
+        ],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Users\\kjo19\\ai-qa-regression\\reports\\7\\selected-20261209-150754\\test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "chromium",
+        "testDir": "C:\\Users\\kjo19\\ai-qa-regression\\tests",
+        "snapshotDir": "C:\\Users\\kjo19\\ai-qa-regression\\tests",
+        "testIgnore": [
+          "**/selfcheck/**"
+        ],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 30000,
+        "use": {
+          "baseURL": "http://localhost:3000",
+          "trace": "retain-on-failure",
+          "screenshot": "only-on-failure",
+          "browserName": "chromium"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "chromium"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list"
+      ],
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.2",
+    "workers": 1,
+    "webServer": {
+      "command": "npm --prefix ../mini-shop start",
+      "url": "http://localhost:3000/api/products",
+      "env": {
+        "TEST_MODE": "1",
+        "PORT": "3000"
+      },
+      "reuseExistingServer": false,
+      "timeout": 30000,
+      "stdout": "ignore",
+      "stderr": "pipe"
+    }
+  },
+  "suites": [
+    {
+      "title": "cancel.spec.ts",
+      "file": "cancel.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC-CNL-001 결제 완료 주문 취소 → 재고·쿠폰 복원",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 49,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-09T06:07:55.380Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "059c3cd168c5793e469b-25e6b031e902d821c048",
+          "file": "cancel.spec.ts",
+          "line": 7,
+          "column": 1
+        },
+        {
+          "title": "TC-CNL-002 포인트 사용 주문 취소 → 포인트 복원",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 24,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-09T06:07:55.444Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "059c3cd168c5793e469b-63b301e547e3902b9595",
+          "file": "cancel.spec.ts",
+          "line": 16,
+          "column": 1
+        },
+        {
+          "title": "TC-CNL-003 재고 1 상품 주문 취소 → 품절 해제",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 19,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-09T06:07:55.472Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "059c3cd168c5793e469b-3f93fdc8a92ac1dd4ad7",
+          "file": "cancel.spec.ts",
+          "line": 24,
+          "column": 1
+        },
+        {
+          "title": "TC-CNL-004 취소 가능 시간 경계 167:59:59 / 168:00:00",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 35,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-09T06:07:55.496Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "059c3cd168c5793e469b-7a41c31f6f70fc8c8941",
+          "file": "cancel.spec.ts",
+          "line": 34,
+          "column": 1
+        },
+        {
+          "title": "TC-CNL-006 취소된 주문 다시 취소",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 358,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-09T06:07:55.538Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "059c3cd168c5793e469b-2d56d16096cf469e80ff",
+          "file": "cancel.spec.ts",
+          "line": 61,
+          "column": 1
+        },
+        {
+          "title": "TC-CNL-007 취소 동시 요청(연타 API)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [
+                {
+                  "type": "rounds",
+                  "description": "겹친 회차 20/20 (필요 20)"
+                },
+                {
+                  "type": "outcomes",
+                  "description": "{\"1건 취소·4건 이미 취소\":20}"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 303,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-09T06:07:56.057Z",
+                  "annotations": [
+                    {
+                      "type": "rounds",
+                      "description": "겹친 회차 20/20 (필요 20)"
+                    },
+                    {
+                      "type": "outcomes",
+                      "description": "{\"1건 취소·4건 이미 취소\":20}"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "059c3cd168c5793e469b-2b43ad661d703d4a90a0",
+          "file": "cancel.spec.ts",
+          "line": 75,
+          "column": 1
+        },
+        {
+          "title": "TC-CNL-008 취소 확인 버튼 연타(화면)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 671,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-09T06:07:56.365Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "059c3cd168c5793e469b-f1fe6728eda0a71ffb66",
+          "file": "cancel.spec.ts",
+          "line": 104,
+          "column": 1
+        },
+        {
+          "title": "TC-CNL-009 취소 전 복원 내용 확인창",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 272,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-09T06:07:57.041Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "059c3cd168c5793e469b-d18fa329ba9374efbb38",
+          "file": "cancel.spec.ts",
+          "line": 147,
+          "column": 1
+        },
+        {
+          "title": "TC-CNL-010 만료된 쿠폰 복원 안내",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 160,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-09T06:07:57.317Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "059c3cd168c5793e469b-0851256df860fbb2765c",
+          "file": "cancel.spec.ts",
+          "line": 169,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "cart.spec.ts",
+      "file": "cart.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC-CART-012 수량 변경 시 상품 합계 즉시 재계산",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 141,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-09T06:07:57.506Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1981448f0b79506fb670-986df8cf0e2e964f428b",
+          "file": "cart.spec.ts",
+          "line": 131,
+          "column": 1
+        },
+        {
+          "title": "TC-CART-016 상품 합계 계산과 무료 배송 안내",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 128,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-09T06:07:57.651Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1981448f0b79506fb670-c399ddcf9b067697e61b",
+          "file": "cart.spec.ts",
+          "line": 185,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "coupon.spec.ts",
+      "file": "coupon.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC-CPN-001 정액 쿠폰 최소 주문 금액 경계 19,000/20,000/21,000",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 25,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-09T06:07:57.802Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6ff94abeb6e6490bd61d-e42556faf23ead437f91",
+          "file": "coupon.spec.ts",
+          "line": 11,
+          "column": 1
+        },
+        {
+          "title": "TC-CPN-002 최소 주문 금액에 배송비를 넣지 않음",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 22,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-09T06:07:57.831Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6ff94abeb6e6490bd61d-25044e276e2381c3295f",
+          "file": "coupon.spec.ts",
+          "line": 24,
+          "column": 1
+        },
+        {
+          "title": "TC-CPN-003 정률 쿠폰 최소 주문 금액 경계 29,000/30,000/31,000",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 22,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-09T06:07:57.857Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6ff94abeb6e6490bd61d-139618a03ed690cd4577",
+          "file": "coupon.spec.ts",
+          "line": 38,
+          "column": 1
+        },
+        {
+          "title": "TC-CPN-004 정률 최대 할인 경계 49,000/50,000/51,000",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 24,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-09T06:07:57.883Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6ff94abeb6e6490bd61d-acfdc33157802b380029",
+          "file": "coupon.spec.ts",
+          "line": 50,
+          "column": 1
+        },
+        {
+          "title": "TC-CPN-005 주문서 쿠폰 목록: 못 쓰는 쿠폰은 흐리게·이유 표시",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 169,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-09T06:07:57.911Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6ff94abeb6e6490bd61d-c6ede9bd0687dd9bd354",
+          "file": "coupon.spec.ts",
+          "line": 60,
+          "column": 1
+        },
+        {
+          "title": "TC-CPN-007 쿠폰은 1장만 선택",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 328,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-09T06:07:58.085Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6ff94abeb6e6490bd61d-2025453724d3ba44e763",
+          "file": "coupon.spec.ts",
+          "line": 93,
+          "column": 1
+        },
+        {
+          "title": "TC-CPN-010 주문서를 연 뒤 만료되면 주문 거절",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 23,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-09T06:07:58.419Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6ff94abeb6e6490bd61d-c24b4b10f7cc8008a296",
+          "file": "coupon.spec.ts",
+          "line": 142,
+          "column": 1
+        },
+        {
+          "title": "TC-CPN-011 사용한 쿠폰은 보유 목록에서 사라짐",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 130,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-09T06:07:58.446Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6ff94abeb6e6490bd61d-7a1d08a7fb583e2953dc",
+          "file": "coupon.spec.ts",
+          "line": 158,
+          "column": 1
+        },
+        {
+          "title": "TC-CPN-012 주문 취소 시 쿠폰 복원(만료 전)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 22,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-09T06:07:58.581Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6ff94abeb6e6490bd61d-740b1a681150b99410a2",
+          "file": "coupon.spec.ts",
+          "line": 173,
+          "column": 1
+        },
+        {
+          "title": "TC-CPN-013 만료일이 지난 뒤 취소하면 \"기간 만료\"로 돌아오고 쓸 수 없음",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 24,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-09T06:07:58.607Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6ff94abeb6e6490bd61d-3a1a55dfca91df47e331",
+          "file": "coupon.spec.ts",
+          "line": 183,
+          "column": 1
+        },
+        {
+          "title": "TC-CPN-016 정액 쿠폰 최소 주문 금액 1원 경계 19,999/20,000/20,001",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 31,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-09T06:07:58.636Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6ff94abeb6e6490bd61d-8ec7a5f2b73109b28d29",
+          "file": "coupon.spec.ts",
+          "line": 228,
+          "column": 1
+        },
+        {
+          "title": "TC-CPN-017 정률 쿠폰 최소 주문 금액 1원 경계 29,999/30,000/30,001",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 30,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-09T06:07:58.671Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6ff94abeb6e6490bd61d-e7770ce1ef8505f273d3",
+          "file": "coupon.spec.ts",
+          "line": 241,
+          "column": 1
+        },
+        {
+          "title": "TC-CPN-018 정률 할인 버림(소수 0.5 이상)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 34,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-09T06:07:58.705Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6ff94abeb6e6490bd61d-8882b6b66054077de358",
+          "file": "coupon.spec.ts",
+          "line": 255,
+          "column": 1
+        },
+        {
+          "title": "TC-CPN-019 정률 최대 할인 1원 경계 49,999/50,000/50,001",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 30,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-09T06:07:58.742Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6ff94abeb6e6490bd61d-63c238ec9663a0177158",
+          "file": "coupon.spec.ts",
+          "line": 271,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "history.spec.ts",
+      "file": "history.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC-HIS-001 주문 목록 최신순·표시 항목",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 186,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-09T06:07:58.781Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "61dfc145f2d790550676-dc9c7909f7b55694961d",
+          "file": "history.spec.ts",
+          "line": 6,
+          "column": 1
+        },
+        {
+          "title": "TC-HIS-005 주문 상세는 주문 당시 값을 유지",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 21,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-09T06:07:58.973Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "61dfc145f2d790550676-46244ef5a0c7130dd213",
+          "file": "history.spec.ts",
+          "line": 62,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "login.spec.ts",
+      "file": "login.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC-LGN-001 직접 로그인하면 상품 목록으로 이동",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 218,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-09T06:07:59.013Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "41d3fd2474a19feb00a1-31a9877439fdee8541be",
+          "file": "login.spec.ts",
+          "line": 12,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "misc.spec.ts",
+      "file": "misc.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC-ME-001 보유 포인트·쿠폰 목록과 상태",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 139,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-09T06:07:59.240Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "cef128c16bb2b5432af5-7ed7d23cc94994ae2b05",
+          "file": "misc.spec.ts",
+          "line": 4,
+          "column": 1
+        },
+        {
+          "title": "TC-COM-001 결제 금액 공식 조합",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 48,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-09T06:07:59.385Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "cef128c16bb2b5432af5-53f66c0fb3c88f394796",
+          "file": "misc.spec.ts",
+          "line": 32,
+          "column": 1
+        },
+        {
+          "title": "TC-COM-002 화면 금액 = API 금액",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 357,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-09T06:07:59.438Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "cef128c16bb2b5432af5-96032ab4ba9dcfb9ad3b",
+          "file": "misc.spec.ts",
+          "line": 56,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "orders.spec.ts",
+      "file": "orders.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC-ORD-001 주문서 금액 항목 표시",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 141,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-09T06:07:59.822Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "de3f15501f825e0a6f88-b8993bcd2ddd79617431",
+          "file": "orders.spec.ts",
+          "line": 10,
+          "column": 1
+        },
+        {
+          "title": "TC-ORD-002 쿠폰·포인트를 바꾸면 모든 항목 재계산",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 310,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-09T06:07:59.969Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "de3f15501f825e0a6f88-dad202b617f7314b873d",
+          "file": "orders.spec.ts",
+          "line": 19,
+          "column": 1
+        },
+        {
+          "title": "TC-ORD-003 주문서를 연 뒤 재고 부족 → 거절, 아무것도 바뀌지 않음",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 22,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-09T06:08:00.285Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "de3f15501f825e0a6f88-df207febaccbc5ba0c93",
+          "file": "orders.spec.ts",
+          "line": 39,
+          "column": 1
+        },
+        {
+          "title": "TC-ORD-007 실패가 겹치면 장바구니 변경이 재고 부족보다 먼저",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 16,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-09T06:08:00.311Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "de3f15501f825e0a6f88-7c277d53c154085528f3",
+          "file": "orders.spec.ts",
+          "line": 97,
+          "column": 1
+        },
+        {
+          "title": "TC-ORD-008 재고 부족이 쿠폰보다 먼저",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 19,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-09T06:08:00.331Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "de3f15501f825e0a6f88-a371dd4958cfe8463ae4",
+          "file": "orders.spec.ts",
+          "line": 108,
+          "column": 1
+        },
+        {
+          "title": "TC-ORD-009 동시 주문: 재고 1, 두 계정 → 하나만 성공",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [
+                {
+                  "type": "rounds",
+                  "description": "겹친 회차 20/20 (필요 20)"
+                },
+                {
+                  "type": "outcomes",
+                  "description": "{\"일반 성공\":10,\"많음 성공\":10}"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 345,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-09T06:08:00.355Z",
+                  "annotations": [
+                    {
+                      "type": "rounds",
+                      "description": "겹친 회차 20/20 (필요 20)"
+                    },
+                    {
+                      "type": "outcomes",
+                      "description": "{\"일반 성공\":10,\"많음 성공\":10}"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "de3f15501f825e0a6f88-19c29ffdef7772dce373",
+          "file": "orders.spec.ts",
+          "line": 129,
+          "column": 1
+        },
+        {
+          "title": "TC-ORD-012 주문 완료 시 재고·쿠폰·포인트·장바구니가 한 번에 처리",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 31,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-09T06:08:00.704Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "de3f15501f825e0a6f88-b40fa2ed6adc2d721a88",
+          "file": "orders.spec.ts",
+          "line": 230,
+          "column": 1
+        },
+        {
+          "title": "TC-ORD-021 같은 토큰 재요청에 다른 쿠폰·포인트 값",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 18,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-09T06:08:00.739Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "de3f15501f825e0a6f88-69a3ff96c85f55363311",
+          "file": "orders.spec.ts",
+          "line": 394,
+          "column": 1
+        },
+        {
+          "title": "TC-ORD-025 구매 확정 경계 167:59:59 / 168:00:00 / 168:00:01",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 26,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-09T06:08:00.761Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "de3f15501f825e0a6f88-596fe9ba3a00476aee91",
+          "file": "orders.spec.ts",
+          "line": 469,
+          "column": 1
+        },
+        {
+          "title": "TC-ORD-028 취소된 주문은 168시간이 지나도 확정·적립 안 됨",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 20,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-09T06:08:00.791Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "de3f15501f825e0a6f88-b61e65f92f02b075e18f",
+          "file": "orders.spec.ts",
+          "line": 517,
+          "column": 1
+        },
+        {
+          "title": "TC-ORD-030 주문 완료 화면 표시",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 247,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-09T06:08:00.816Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "de3f15501f825e0a6f88-20cf3791009d3a97cf03",
+          "file": "orders.spec.ts",
+          "line": 539,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "points.spec.ts",
+      "file": "points.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC-PNT-001 최소 사용 경계 999/1,000/1,001",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 26,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-09T06:08:01.080Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "05fcc5cdfb0f0a6c259c-7153b54f19a6733c9afb",
+          "file": "points.spec.ts",
+          "line": 17,
+          "column": 1
+        },
+        {
+          "title": "TC-PNT-002 보유 포인트 경계 2,999/3,000/3,001(보유 3,000)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 30,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-09T06:08:01.110Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "05fcc5cdfb0f0a6c259c-f8f0c6efba9172ce3669",
+          "file": "points.spec.ts",
+          "line": 35,
+          "column": 1
+        },
+        {
+          "title": "TC-PNT-003 사용 한도 50% 경계 9,999/10,000/10,001",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 33,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-09T06:08:01.144Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "05fcc5cdfb0f0a6c259c-d9aceab7e68b85a365d0",
+          "file": "points.spec.ts",
+          "line": 54,
+          "column": 1
+        },
+        {
+          "title": "TC-PNT-004 전액 사용: 보유 < 한도",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 199,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-09T06:08:01.180Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "05fcc5cdfb0f0a6c259c-916719f30106edeb6399",
+          "file": "points.spec.ts",
+          "line": 87,
+          "column": 1
+        },
+        {
+          "title": "TC-PNT-005 전액 사용: 보유 > 한도",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 210,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-09T06:08:01.384Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "05fcc5cdfb0f0a6c259c-2f3140a4b37d09a14444",
+          "file": "points.spec.ts",
+          "line": 95,
+          "column": 1
+        },
+        {
+          "title": "TC-PNT-007 전액 사용 값이 1,000 미만",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 296,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-09T06:08:01.601Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "05fcc5cdfb0f0a6c259c-db4160b0fd0c870ee7d0",
+          "file": "points.spec.ts",
+          "line": 113,
+          "column": 1
+        },
+        {
+          "title": "TC-PNT-008 한도가 최소값과 같을 때(상품 합계 2,000)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 275,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-09T06:08:01.902Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "05fcc5cdfb0f0a6c259c-009c85a3de569f94c36d",
+          "file": "points.spec.ts",
+          "line": 129,
+          "column": 1
+        },
+        {
+          "title": "TC-PNT-009 범위 밖 입력 시 주문하기 비활성·이유 표시(화면)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 200,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-09T06:08:02.182Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "05fcc5cdfb0f0a6c259c-f9bd6108bdefce22e26d",
+          "file": "points.spec.ts",
+          "line": 142,
+          "column": 1
+        },
+        {
+          "title": "TC-PNT-010 오류가 여러 개면 하나만, 정해진 순서로",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 53,
+                  "error": {
+                    "message": "Error: (b)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"\u001b[7m보유 포인트\u001b[27m 초과\"\u001b[39m\nReceived: \u001b[31m\"\u001b[7m사용 한도\u001b[27m 초과\"\u001b[39m",
+                    "stack": "Error: (b)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"\u001b[7m보유 포인트\u001b[27m 초과\"\u001b[39m\nReceived: \u001b[31m\"\u001b[7m사용 한도\u001b[27m 초과\"\u001b[39m\n    at C:\\Users\\kjo19\\ai-qa-regression\\tests\\points.spec.ts:171:56",
+                    "location": {
+                      "file": "C:\\Users\\kjo19\\ai-qa-regression\\tests\\points.spec.ts",
+                      "column": 56,
+                      "line": 171
+                    },
+                    "snippet": "  169 |   await t.points(RICH, 3000);\n  170 |   await n.fill([[15, 4]]);\n> 171 |   expect((await q(n, '3500')).body.pointsError, '(b)').toBe(E_HELD);\n      |                                                        ^\n  172 | });\n  173 |\n  174 | test('TC-PNT-011 소수·음수·문자 입력', async ({ as }) => {"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\kjo19\\ai-qa-regression\\tests\\points.spec.ts",
+                        "column": 56,
+                        "line": 171
+                      },
+                      "message": "Error: (b)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"\u001b[7m보유 포인트\u001b[27m 초과\"\u001b[39m\nReceived: \u001b[31m\"\u001b[7m사용 한도\u001b[27m 초과\"\u001b[39m\n\n  169 |   await t.points(RICH, 3000);\n  170 |   await n.fill([[15, 4]]);\n> 171 |   expect((await q(n, '3500')).body.pointsError, '(b)').toBe(E_HELD);\n      |                                                        ^\n  172 | });\n  173 |\n  174 | test('TC-PNT-011 소수·음수·문자 입력', async ({ as }) => {\n    at C:\\Users\\kjo19\\ai-qa-regression\\tests\\points.spec.ts:171:56"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-09T06:08:02.389Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\kjo19\\ai-qa-regression\\reports\\7\\selected-20261209-150754\\test-results\\points-TC-PNT-010-오류가-여러-개면-하나만-정해진-순서로-chromium\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\Users\\kjo19\\ai-qa-regression\\reports\\7\\selected-20261209-150754\\test-results\\points-TC-PNT-010-오류가-여러-개면-하나만-정해진-순서로-chromium\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\kjo19\\ai-qa-regression\\tests\\points.spec.ts",
+                    "column": 56,
+                    "line": 171
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "05fcc5cdfb0f0a6c259c-8571f55c9f8c8e2b7472",
+          "file": "points.spec.ts",
+          "line": 164,
+          "column": 1
+        },
+        {
+          "title": "TC-PNT-011 소수·음수·문자 입력",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 44,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-09T06:08:02.856Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "05fcc5cdfb0f0a6c259c-aa5e2528bf3e4bd3b390",
+          "file": "points.spec.ts",
+          "line": 174,
+          "column": 1
+        },
+        {
+          "title": "TC-PNT-012 빈칸·0은 사용 안 함",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 28,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-09T06:08:02.916Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "05fcc5cdfb0f0a6c259c-a53fd3e1fa81bdc3b5ad",
+          "file": "points.spec.ts",
+          "line": 184,
+          "column": 1
+        },
+        {
+          "title": "TC-PNT-013 쉼표·공백·앞자리 0이 들어간 입력",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 23,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-09T06:08:02.949Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "05fcc5cdfb0f0a6c259c-e8217d8ba6a878008185",
+          "file": "points.spec.ts",
+          "line": 199,
+          "column": 1
+        },
+        {
+          "title": "TC-PNT-014 화면에서 쿠폰 선택과 포인트 입력이 서로 비활성화되지 않음(B-06 삭제)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 285,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-09T06:08:02.978Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "05fcc5cdfb0f0a6c259c-69abda8fe9bd5772745e",
+          "file": "points.spec.ts",
+          "line": 215,
+          "column": 1
+        },
+        {
+          "title": "TC-PNT-015 서버: 쿠폰과 포인트를 함께 보내면 둘 다 적용(B-06 삭제)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 39,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-09T06:08:03.334Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "05fcc5cdfb0f0a6c259c-693adb97d1fe4e2c5b4b",
+          "file": "points.spec.ts",
+          "line": 235,
+          "column": 1
+        },
+        {
+          "title": "TC-PNT-016 쿠폰·포인트를 함께 보내도 재확인은 장바구니 변경이 먼저",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 20,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-09T06:08:03.378Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "05fcc5cdfb0f0a6c259c-3585c284abb739d284d2",
+          "file": "points.spec.ts",
+          "line": 265,
+          "column": 1
+        },
+        {
+          "title": "TC-PNT-017 적립 예정 포인트: 포인트 사용분 빼고 1% 버림",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 126,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m289\u001b[39m\nReceived: \u001b[31m290\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m289\u001b[39m\nReceived: \u001b[31m290\u001b[39m\n    at C:\\Users\\kjo19\\ai-qa-regression\\tests\\points.spec.ts:285:24",
+                    "location": {
+                      "file": "C:\\Users\\kjo19\\ai-qa-regression\\tests\\points.spec.ts",
+                      "column": 24,
+                      "line": 285
+                    },
+                    "snippet": "  283 |   expect(o.shippingFee).toBe(3000);\n  284 |   expect(o.total).toBe(31950);\n> 285 |   expect(o.earnPoints).toBe(289);\n      |                        ^\n  286 |   await page.goto(`/#/complete/${o.orderNo}`);\n  287 |   await expect(page.locator('#order-earn')).toHaveText('289P');\n  288 | });"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\kjo19\\ai-qa-regression\\tests\\points.spec.ts",
+                        "column": 24,
+                        "line": 285
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m289\u001b[39m\nReceived: \u001b[31m290\u001b[39m\n\n  283 |   expect(o.shippingFee).toBe(3000);\n  284 |   expect(o.total).toBe(31950);\n> 285 |   expect(o.earnPoints).toBe(289);\n      |                        ^\n  286 |   await page.goto(`/#/complete/${o.orderNo}`);\n  287 |   await expect(page.locator('#order-earn')).toHaveText('289P');\n  288 | });\n    at C:\\Users\\kjo19\\ai-qa-regression\\tests\\points.spec.ts:285:24"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-09T06:08:03.402Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\kjo19\\ai-qa-regression\\reports\\7\\selected-20261209-150754\\test-results\\points-TC-PNT-017-적립-예정-포인트-포인트-사용분-빼고-1-버림-chromium\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\kjo19\\ai-qa-regression\\reports\\7\\selected-20261209-150754\\test-results\\points-TC-PNT-017-적립-예정-포인트-포인트-사용분-빼고-1-버림-chromium\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\Users\\kjo19\\ai-qa-regression\\reports\\7\\selected-20261209-150754\\test-results\\points-TC-PNT-017-적립-예정-포인트-포인트-사용분-빼고-1-버림-chromium\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\kjo19\\ai-qa-regression\\tests\\points.spec.ts",
+                    "column": 24,
+                    "line": 285
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "05fcc5cdfb0f0a6c259c-99e23c3d63273895d166",
+          "file": "points.spec.ts",
+          "line": 279,
+          "column": 1
+        },
+        {
+          "title": "TC-PNT-018 적립 예정 포인트: 쿠폰 할인 빼고, 배송비 제외",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 40,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-09T06:08:03.849Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "05fcc5cdfb0f0a6c259c-bbe8c2ccb2385df01758",
+          "file": "points.spec.ts",
+          "line": 290,
+          "column": 1
+        },
+        {
+          "title": "TC-PNT-019 주문 시에는 적립하지 않음",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 144,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-09T06:08:03.904Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "05fcc5cdfb0f0a6c259c-f5c65eb1b22ddeebf47b",
+          "file": "points.spec.ts",
+          "line": 298,
+          "column": 1
+        },
+        {
+          "title": "TC-PNT-020 주문서를 연 뒤 보유 포인트가 줄면 주문 거절",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 26,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-09T06:08:04.116Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "05fcc5cdfb0f0a6c259c-87636a8249e50f241426",
+          "file": "points.spec.ts",
+          "line": 308,
+          "column": 1
+        },
+        {
+          "title": "TC-PNT-021 포인트 한도 50% 1원 경계·버림 19,999/20,000/20,001",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 43,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-09T06:08:04.147Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "05fcc5cdfb0f0a6c259c-29f03af298920a105ba4",
+          "file": "points.spec.ts",
+          "line": 322,
+          "column": 1
+        },
+        {
+          "title": "TC-PNT-022 전액 사용 1원 경계 19,999/20,000/20,001",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 327,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-09T06:08:04.194Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "05fcc5cdfb0f0a6c259c-ff71cd91281db2534547",
+          "file": "points.spec.ts",
+          "line": 344,
+          "column": 1
+        },
+        {
+          "title": "TC-PNT-023 한도가 최소 1,000P와 만나는 곳 1,999/2,000/2,001",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 514,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-09T06:08:04.527Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "05fcc5cdfb0f0a6c259c-ea41ac3ad7eeb647b673",
+          "file": "points.spec.ts",
+          "line": 357,
+          "column": 1
+        },
+        {
+          "title": "TC-PNT-024 적립 1% 버림 경계 99/100/10,099",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 31,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-09T06:08:05.050Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "05fcc5cdfb0f0a6c259c-88e13b2aec0002bb826c",
+          "file": "points.spec.ts",
+          "line": 385,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "products.spec.ts",
+      "file": "products.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC-PRD-001 상품 20개·카테고리 3개·기본 등록순",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 10,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-09T06:08:05.106Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "000c94276132c4f97581-d44735b5dcf326fd135f",
+          "file": "products.spec.ts",
+          "line": 6,
+          "column": 1
+        },
+        {
+          "title": "TC-PRD-005 이름순(오름차순, 한글 먼저 가나다 → 영문 ABC)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 10,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-09T06:08:05.120Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "000c94276132c4f97581-e7082aa4b7da04feb3f2",
+          "file": "products.spec.ts",
+          "line": 39,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "shipping.spec.ts",
+      "file": "shipping.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC-SHP-001 무료 배송 경계 29,000/30,000/31,000",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 21,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-09T06:08:05.153Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1b75307d9f1aa3513b09-a7540719d0900892a26f",
+          "file": "shipping.spec.ts",
+          "line": 8,
+          "column": 1
+        },
+        {
+          "title": "TC-SHP-002 기준은 할인 전 상품 합계(쿠폰)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 18,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-09T06:08:05.179Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1b75307d9f1aa3513b09-d747aad5c952c937bf79",
+          "file": "shipping.spec.ts",
+          "line": 17,
+          "column": 1
+        },
+        {
+          "title": "TC-SHP-003 기준은 할인 전 상품 합계(포인트)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 14,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-09T06:08:05.203Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1b75307d9f1aa3513b09-d05d10aaeb3ea47b1bc4",
+          "file": "shipping.spec.ts",
+          "line": 28,
+          "column": 1
+        },
+        {
+          "title": "TC-SHP-004 무료 배송까지 남은 금액 안내 경계",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 5185,
+                  "error": {
+                    "message": "Error: (a)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('#app')\nTimeout: 5000ms\nExpected pattern: \u001b[32m/(^|[^\\d,])28,000원 더 담으면 무료 배송/\u001b[39m\nReceived string:  \u001b[31m\"\u001b[39m\n\u001b[31m    주문서\u001b[39m\n\u001b[31m    주문 상품·····\u001b[39m\n\u001b[31m      상품가격수량금액\u001b[39m\n\u001b[31m      베이직 반팔 티셔츠12,000원112,000원··········\u001b[39m\n\u001b[31m      쿠폰\u001b[39m\n\u001b[31m      쿠폰과 포인트를 함께 쓸 수 있습니다. 쿠폰이 먼저 적용되고, 남은 금액에 포인트를 쓸 수 있습니다.\u001b[39m\n\u001b[31m       사용 안 함보유한 쿠폰이 없습니다.·················\u001b[39m\n\u001b[31m      포인트\u001b[39m\n\u001b[31m      보유 0P · 사용 한도 6,000P · 1,000P 이상부터 사용················\u001b[39m\n\u001b[31m        전액 사용························\u001b[39m\n\u001b[31m      결제 금액·······\u001b[39m\n\u001b[31m      상품 합계12,000원\u001b[39m\n\u001b[31m      쿠폰 할인-0원\u001b[39m\n\u001b[31m      포인트 사용-0원\u001b[39m\n\u001b[31m      배송비3,000원\u001b[39m\n\u001b[31m      결제 금액15,000원\u001b[39m\n\u001b[31m      적립 예정 포인트120P\u001b[39m\n\u001b[31m      18,000원 더 담으면 무료 배송··········\u001b[39m\n\u001b[31m    주문하기\"\u001b[39m\n\nCall log:\n\u001b[2m  - (a) locator('#app') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('#app')\u001b[22m\n\u001b[2m    14 × locator resolved to <main id=\"app\" aria-live=\"polite\">…</main>\u001b[22m\n\u001b[2m       - unexpected value \"\u001b[22m\n\u001b[2m    주문서\u001b[22m\n\u001b[2m    주문 상품\u001b[22m\n\u001b[2m    \u001b[22m\n\u001b[2m      상품가격수량금액\u001b[22m\n\u001b[2m      베이직 반팔 티셔츠12,000원112,000원\u001b[22m\n\u001b[2m    \u001b[22m\n\u001b[2m    \u001b[22m\n\u001b[2m      쿠폰\u001b[22m\n\u001b[2m      쿠폰과 포인트를 함께 쓸 수 있습니다. 쿠폰이 먼저 적용되고, 남은 금액에 포인트를 쓸 수 있습니다.\u001b[22m\n\u001b[2m       사용 안 함보유한 쿠폰이 없습니다.\u001b[22m\n\u001b[2m      \u001b[22m\n\u001b[2m    \u001b[22m\n\u001b[2m    \u001b[22m\n\u001b[2m      포인트\u001b[22m\n\u001b[2m      보유 0P · 사용 한도 6,000P · 1,000P 이상부터 사용\u001b[22m\n\u001b[2m      \u001b[22m\n\u001b[2m        \u001b[22m\n\u001b[2m        전액 사용\u001b[22m\n\u001b[2m      \u001b[22m\n\u001b[2m      \u001b[22m\n\u001b[2m    \u001b[22m\n\u001b[2m    \u001b[22m\n\u001b[2m      결제 금액\u001b[22m\n\u001b[2m      \u001b[22m\n\u001b[2m      상품 합계12,000원\u001b[22m\n\u001b[2m      쿠폰 할인-0원\u001b[22m\n\u001b[2m      포인트 사용-0원\u001b[22m\n\u001b[2m      배송비3,000원\u001b[22m\n\u001b[2m      결제 금액15,000원\u001b[22m\n\u001b[2m      적립 예정 포인트120P\u001b[22m\n\u001b[2m      18,000원 더 담으면 무료 배송\u001b[22m\n\u001b[2m    \u001b[22m\n\u001b[2m    \u001b[22m\n\u001b[2m    주문하기\"\u001b[22m\n",
+                    "stack": "Error: (a)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('#app')\nTimeout: 5000ms\nExpected pattern: \u001b[32m/(^|[^\\d,])28,000원 더 담으면 무료 배송/\u001b[39m\nReceived string:  \u001b[31m\"\u001b[39m\n\u001b[31m    주문서\u001b[39m\n\u001b[31m    주문 상품·····\u001b[39m\n\u001b[31m      상품가격수량금액\u001b[39m\n\u001b[31m      베이직 반팔 티셔츠12,000원112,000원··········\u001b[39m\n\u001b[31m      쿠폰\u001b[39m\n\u001b[31m      쿠폰과 포인트를 함께 쓸 수 있습니다. 쿠폰이 먼저 적용되고, 남은 금액에 포인트를 쓸 수 있습니다.\u001b[39m\n\u001b[31m       사용 안 함보유한 쿠폰이 없습니다.·················\u001b[39m\n\u001b[31m      포인트\u001b[39m\n\u001b[31m      보유 0P · 사용 한도 6,000P · 1,000P 이상부터 사용················\u001b[39m\n\u001b[31m        전액 사용························\u001b[39m\n\u001b[31m      결제 금액·······\u001b[39m\n\u001b[31m      상품 합계12,000원\u001b[39m\n\u001b[31m      쿠폰 할인-0원\u001b[39m\n\u001b[31m      포인트 사용-0원\u001b[39m\n\u001b[31m      배송비3,000원\u001b[39m\n\u001b[31m      결제 금액15,000원\u001b[39m\n\u001b[31m      적립 예정 포인트120P\u001b[39m\n\u001b[31m      18,000원 더 담으면 무료 배송··········\u001b[39m\n\u001b[31m    주문하기\"\u001b[39m\n\nCall log:\n\u001b[2m  - (a) locator('#app') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('#app')\u001b[22m\n\u001b[2m    14 × locator resolved to <main id=\"app\" aria-live=\"polite\">…</main>\u001b[22m\n\u001b[2m       - unexpected value \"\u001b[22m\n\u001b[2m    주문서\u001b[22m\n\u001b[2m    주문 상품\u001b[22m\n\u001b[2m    \u001b[22m\n\u001b[2m      상품가격수량금액\u001b[22m\n\u001b[2m      베이직 반팔 티셔츠12,000원112,000원\u001b[22m\n\u001b[2m    \u001b[22m\n\u001b[2m    \u001b[22m\n\u001b[2m      쿠폰\u001b[22m\n\u001b[2m      쿠폰과 포인트를 함께 쓸 수 있습니다. 쿠폰이 먼저 적용되고, 남은 금액에 포인트를 쓸 수 있습니다.\u001b[22m\n\u001b[2m       사용 안 함보유한 쿠폰이 없습니다.\u001b[22m\n\u001b[2m      \u001b[22m\n\u001b[2m    \u001b[22m\n\u001b[2m    \u001b[22m\n\u001b[2m      포인트\u001b[22m\n\u001b[2m      보유 0P · 사용 한도 6,000P · 1,000P 이상부터 사용\u001b[22m\n\u001b[2m      \u001b[22m\n\u001b[2m        \u001b[22m\n\u001b[2m        전액 사용\u001b[22m\n\u001b[2m      \u001b[22m\n\u001b[2m      \u001b[22m\n\u001b[2m    \u001b[22m\n\u001b[2m    \u001b[22m\n\u001b[2m      결제 금액\u001b[22m\n\u001b[2m      \u001b[22m\n\u001b[2m      상품 합계12,000원\u001b[22m\n\u001b[2m      쿠폰 할인-0원\u001b[22m\n\u001b[2m      포인트 사용-0원\u001b[22m\n\u001b[2m      배송비3,000원\u001b[22m\n\u001b[2m      결제 금액15,000원\u001b[22m\n\u001b[2m      적립 예정 포인트120P\u001b[22m\n\u001b[2m      18,000원 더 담으면 무료 배송\u001b[22m\n\u001b[2m    \u001b[22m\n\u001b[2m    \u001b[22m\n\u001b[2m    주문하기\"\u001b[22m\n\n    at C:\\Users\\kjo19\\ai-qa-regression\\tests\\shipping.spec.ts:46:46",
+                    "location": {
+                      "file": "C:\\Users\\kjo19\\ai-qa-regression\\tests\\shipping.spec.ts",
+                      "column": 46,
+                      "line": 46
+                    },
+                    "snippet": "  44 |     await page.goto('/#/checkout');\n  45 |     await expect(page.locator('#amt-total'), name).toBeVisible();\n> 46 |     await expect(page.locator('#app'), name).toContainText(text);\n     |                                              ^\n  47 |   }\n  48 | });\n  49 |"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\kjo19\\ai-qa-regression\\tests\\shipping.spec.ts",
+                        "column": 46,
+                        "line": 46
+                      },
+                      "message": "Error: (a)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('#app')\nTimeout: 5000ms\nExpected pattern: \u001b[32m/(^|[^\\d,])28,000원 더 담으면 무료 배송/\u001b[39m\nReceived string:  \u001b[31m\"\u001b[39m\n\u001b[31m    주문서\u001b[39m\n\u001b[31m    주문 상품·····\u001b[39m\n\u001b[31m      상품가격수량금액\u001b[39m\n\u001b[31m      베이직 반팔 티셔츠12,000원112,000원··········\u001b[39m\n\u001b[31m      쿠폰\u001b[39m\n\u001b[31m      쿠폰과 포인트를 함께 쓸 수 있습니다. 쿠폰이 먼저 적용되고, 남은 금액에 포인트를 쓸 수 있습니다.\u001b[39m\n\u001b[31m       사용 안 함보유한 쿠폰이 없습니다.·················\u001b[39m\n\u001b[31m      포인트\u001b[39m\n\u001b[31m      보유 0P · 사용 한도 6,000P · 1,000P 이상부터 사용················\u001b[39m\n\u001b[31m        전액 사용························\u001b[39m\n\u001b[31m      결제 금액·······\u001b[39m\n\u001b[31m      상품 합계12,000원\u001b[39m\n\u001b[31m      쿠폰 할인-0원\u001b[39m\n\u001b[31m      포인트 사용-0원\u001b[39m\n\u001b[31m      배송비3,000원\u001b[39m\n\u001b[31m      결제 금액15,000원\u001b[39m\n\u001b[31m      적립 예정 포인트120P\u001b[39m\n\u001b[31m      18,000원 더 담으면 무료 배송··········\u001b[39m\n\u001b[31m    주문하기\"\u001b[39m\n\nCall log:\n\u001b[2m  - (a) locator('#app') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('#app')\u001b[22m\n\u001b[2m    14 × locator resolved to <main id=\"app\" aria-live=\"polite\">…</main>\u001b[22m\n\u001b[2m       - unexpected value \"\u001b[22m\n\u001b[2m    주문서\u001b[22m\n\u001b[2m    주문 상품\u001b[22m\n\u001b[2m    \u001b[22m\n\u001b[2m      상품가격수량금액\u001b[22m\n\u001b[2m      베이직 반팔 티셔츠12,000원112,000원\u001b[22m\n\u001b[2m    \u001b[22m\n\u001b[2m    \u001b[22m\n\u001b[2m      쿠폰\u001b[22m\n\u001b[2m      쿠폰과 포인트를 함께 쓸 수 있습니다. 쿠폰이 먼저 적용되고, 남은 금액에 포인트를 쓸 수 있습니다.\u001b[22m\n\u001b[2m       사용 안 함보유한 쿠폰이 없습니다.\u001b[22m\n\u001b[2m      \u001b[22m\n\u001b[2m    \u001b[22m\n\u001b[2m    \u001b[22m\n\u001b[2m      포인트\u001b[22m\n\u001b[2m      보유 0P · 사용 한도 6,000P · 1,000P 이상부터 사용\u001b[22m\n\u001b[2m      \u001b[22m\n\u001b[2m        \u001b[22m\n\u001b[2m        전액 사용\u001b[22m\n\u001b[2m      \u001b[22m\n\u001b[2m      \u001b[22m\n\u001b[2m    \u001b[22m\n\u001b[2m    \u001b[22m\n\u001b[2m      결제 금액\u001b[22m\n\u001b[2m      \u001b[22m\n\u001b[2m      상품 합계12,000원\u001b[22m\n\u001b[2m      쿠폰 할인-0원\u001b[22m\n\u001b[2m      포인트 사용-0원\u001b[22m\n\u001b[2m      배송비3,000원\u001b[22m\n\u001b[2m      결제 금액15,000원\u001b[22m\n\u001b[2m      적립 예정 포인트120P\u001b[22m\n\u001b[2m      18,000원 더 담으면 무료 배송\u001b[22m\n\u001b[2m    \u001b[22m\n\u001b[2m    \u001b[22m\n\u001b[2m    주문하기\"\u001b[22m\n\n\n  44 |     await page.goto('/#/checkout');\n  45 |     await expect(page.locator('#amt-total'), name).toBeVisible();\n> 46 |     await expect(page.locator('#app'), name).toContainText(text);\n     |                                              ^\n  47 |   }\n  48 | });\n  49 |\n    at C:\\Users\\kjo19\\ai-qa-regression\\tests\\shipping.spec.ts:46:46"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-09T06:08:05.223Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\kjo19\\ai-qa-regression\\reports\\7\\selected-20261209-150754\\test-results\\shipping-TC-SHP-004-무료-배송까지-남은-금액-안내-경계-chromium\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\kjo19\\ai-qa-regression\\reports\\7\\selected-20261209-150754\\test-results\\shipping-TC-SHP-004-무료-배송까지-남은-금액-안내-경계-chromium\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\Users\\kjo19\\ai-qa-regression\\reports\\7\\selected-20261209-150754\\test-results\\shipping-TC-SHP-004-무료-배송까지-남은-금액-안내-경계-chromium\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\kjo19\\ai-qa-regression\\tests\\shipping.spec.ts",
+                    "column": 46,
+                    "line": 46
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "1b75307d9f1aa3513b09-a499d8c559a4d1f84970",
+          "file": "shipping.spec.ts",
+          "line": 39,
+          "column": 1
+        },
+        {
+          "title": "TC-SHP-005 쿠폰을 써도 안내는 상품 합계 기준",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 5298,
+                  "error": {
+                    "message": "Error: (a)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('#app')\nTimeout: 5000ms\nExpected pattern: \u001b[32m/(^|[^\\d,])10,000원 더 담으면 무료 배송/\u001b[39m\nReceived string:  \u001b[31m\"\u001b[39m\n\u001b[31m    주문서\u001b[39m\n\u001b[31m    주문 상품·····\u001b[39m\n\u001b[31m      상품가격수량금액\u001b[39m\n\u001b[31m      볼캡15,000원230,000원··········\u001b[39m\n\u001b[31m      쿠폰\u001b[39m\n\u001b[31m      쿠폰과 포인트를 함께 쓸 수 있습니다. 쿠폰이 먼저 적용되고, 남은 금액에 포인트를 쓸 수 있습니다.\u001b[39m\n\u001b[31m       사용 안 함················\u001b[39m\n\u001b[31m        정액 쿠폰 · 3,000원 할인 · 최소 주문 20,000원 · 2027-12-31까지································\u001b[39m\n\u001b[31m        정률 쿠폰 · 10% 할인 (최대 5,000원) · 최소 주문 30,000원 · 2027-12-31까지·································\u001b[39m\n\u001b[31m      포인트\u001b[39m\n\u001b[31m      보유 5,000P · 사용 한도 13,500P · 1,000P 이상부터 사용················\u001b[39m\n\u001b[31m        전액 사용························\u001b[39m\n\u001b[31m      결제 금액·······\u001b[39m\n\u001b[31m      상품 합계30,000원\u001b[39m\n\u001b[31m      쿠폰 할인-3,000원\u001b[39m\n\u001b[31m      포인트 사용-0원\u001b[39m\n\u001b[31m      배송비3,000원\u001b[39m\n\u001b[31m      결제 금액30,000원\u001b[39m\n\u001b[31m      적립 예정 포인트270P·················\u001b[39m\n\u001b[31m    주문하기\"\u001b[39m\n\nCall log:\n\u001b[2m  - (a) locator('#app') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('#app')\u001b[22m\n\u001b[2m    14 × locator resolved to <main id=\"app\" aria-live=\"polite\">…</main>\u001b[22m\n\u001b[2m       - unexpected value \"\u001b[22m\n\u001b[2m    주문서\u001b[22m\n\u001b[2m    주문 상품\u001b[22m\n\u001b[2m    \u001b[22m\n\u001b[2m      상품가격수량금액\u001b[22m\n\u001b[2m      볼캡15,000원230,000원\u001b[22m\n\u001b[2m    \u001b[22m\n\u001b[2m    \u001b[22m\n\u001b[2m      쿠폰\u001b[22m\n\u001b[2m      쿠폰과 포인트를 함께 쓸 수 있습니다. 쿠폰이 먼저 적용되고, 남은 금액에 포인트를 쓸 수 있습니다.\u001b[22m\n\u001b[2m       사용 안 함\u001b[22m\n\u001b[2m      \u001b[22m\n\u001b[2m        \u001b[22m\n\u001b[2m        정액 쿠폰 · 3,000원 할인 · 최소 주문 20,000원 · 2027-12-31까지\u001b[22m\n\u001b[2m        \u001b[22m\n\u001b[2m      \u001b[22m\n\u001b[2m      \u001b[22m\n\u001b[2m        \u001b[22m\n\u001b[2m        정률 쿠폰 · 10% 할인 (최대 5,000원) · 최소 주문 30,000원 · 2027-12-31까지\u001b[22m\n\u001b[2m        \u001b[22m\n\u001b[2m      \u001b[22m\n\u001b[2m      \u001b[22m\n\u001b[2m    \u001b[22m\n\u001b[2m    \u001b[22m\n\u001b[2m      포인트\u001b[22m\n\u001b[2m      보유 5,000P · 사용 한도 13,500P · 1,000P 이상부터 사용\u001b[22m\n\u001b[2m      \u001b[22m\n\u001b[2m        \u001b[22m\n\u001b[2m        전액 사용\u001b[22m\n\u001b[2m      \u001b[22m\n\u001b[2m      \u001b[22m\n\u001b[2m    \u001b[22m\n\u001b[2m    \u001b[22m\n\u001b[2m      결제 금액\u001b[22m\n\u001b[2m      \u001b[22m\n\u001b[2m      상품 합계30,000원\u001b[22m\n\u001b[2m      쿠폰 할인-3,000원\u001b[22m\n\u001b[2m      포인트 사용-0원\u001b[22m\n\u001b[2m      배송비3,000원\u001b[22m\n\u001b[2m      결제 금액30,000원\u001b[22m\n\u001b[2m      적립 예정 포인트270P\u001b[22m\n\u001b[2m      \u001b[22m\n\u001b[2m    \u001b[22m\n\u001b[2m    \u001b[22m\n\u001b[2m    주문하기\"\u001b[22m\n",
+                    "stack": "Error: (a)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('#app')\nTimeout: 5000ms\nExpected pattern: \u001b[32m/(^|[^\\d,])10,000원 더 담으면 무료 배송/\u001b[39m\nReceived string:  \u001b[31m\"\u001b[39m\n\u001b[31m    주문서\u001b[39m\n\u001b[31m    주문 상품·····\u001b[39m\n\u001b[31m      상품가격수량금액\u001b[39m\n\u001b[31m      볼캡15,000원230,000원··········\u001b[39m\n\u001b[31m      쿠폰\u001b[39m\n\u001b[31m      쿠폰과 포인트를 함께 쓸 수 있습니다. 쿠폰이 먼저 적용되고, 남은 금액에 포인트를 쓸 수 있습니다.\u001b[39m\n\u001b[31m       사용 안 함················\u001b[39m\n\u001b[31m        정액 쿠폰 · 3,000원 할인 · 최소 주문 20,000원 · 2027-12-31까지································\u001b[39m\n\u001b[31m        정률 쿠폰 · 10% 할인 (최대 5,000원) · 최소 주문 30,000원 · 2027-12-31까지·································\u001b[39m\n\u001b[31m      포인트\u001b[39m\n\u001b[31m      보유 5,000P · 사용 한도 13,500P · 1,000P 이상부터 사용················\u001b[39m\n\u001b[31m        전액 사용························\u001b[39m\n\u001b[31m      결제 금액·······\u001b[39m\n\u001b[31m      상품 합계30,000원\u001b[39m\n\u001b[31m      쿠폰 할인-3,000원\u001b[39m\n\u001b[31m      포인트 사용-0원\u001b[39m\n\u001b[31m      배송비3,000원\u001b[39m\n\u001b[31m      결제 금액30,000원\u001b[39m\n\u001b[31m      적립 예정 포인트270P·················\u001b[39m\n\u001b[31m    주문하기\"\u001b[39m\n\nCall log:\n\u001b[2m  - (a) locator('#app') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('#app')\u001b[22m\n\u001b[2m    14 × locator resolved to <main id=\"app\" aria-live=\"polite\">…</main>\u001b[22m\n\u001b[2m       - unexpected value \"\u001b[22m\n\u001b[2m    주문서\u001b[22m\n\u001b[2m    주문 상품\u001b[22m\n\u001b[2m    \u001b[22m\n\u001b[2m      상품가격수량금액\u001b[22m\n\u001b[2m      볼캡15,000원230,000원\u001b[22m\n\u001b[2m    \u001b[22m\n\u001b[2m    \u001b[22m\n\u001b[2m      쿠폰\u001b[22m\n\u001b[2m      쿠폰과 포인트를 함께 쓸 수 있습니다. 쿠폰이 먼저 적용되고, 남은 금액에 포인트를 쓸 수 있습니다.\u001b[22m\n\u001b[2m       사용 안 함\u001b[22m\n\u001b[2m      \u001b[22m\n\u001b[2m        \u001b[22m\n\u001b[2m        정액 쿠폰 · 3,000원 할인 · 최소 주문 20,000원 · 2027-12-31까지\u001b[22m\n\u001b[2m        \u001b[22m\n\u001b[2m      \u001b[22m\n\u001b[2m      \u001b[22m\n\u001b[2m        \u001b[22m\n\u001b[2m        정률 쿠폰 · 10% 할인 (최대 5,000원) · 최소 주문 30,000원 · 2027-12-31까지\u001b[22m\n\u001b[2m        \u001b[22m\n\u001b[2m      \u001b[22m\n\u001b[2m      \u001b[22m\n\u001b[2m    \u001b[22m\n\u001b[2m    \u001b[22m\n\u001b[2m      포인트\u001b[22m\n\u001b[2m      보유 5,000P · 사용 한도 13,500P · 1,000P 이상부터 사용\u001b[22m\n\u001b[2m      \u001b[22m\n\u001b[2m        \u001b[22m\n\u001b[2m        전액 사용\u001b[22m\n\u001b[2m      \u001b[22m\n\u001b[2m      \u001b[22m\n\u001b[2m    \u001b[22m\n\u001b[2m    \u001b[22m\n\u001b[2m      결제 금액\u001b[22m\n\u001b[2m      \u001b[22m\n\u001b[2m      상품 합계30,000원\u001b[22m\n\u001b[2m      쿠폰 할인-3,000원\u001b[22m\n\u001b[2m      포인트 사용-0원\u001b[22m\n\u001b[2m      배송비3,000원\u001b[22m\n\u001b[2m      결제 금액30,000원\u001b[22m\n\u001b[2m      적립 예정 포인트270P\u001b[22m\n\u001b[2m      \u001b[22m\n\u001b[2m    \u001b[22m\n\u001b[2m    \u001b[22m\n\u001b[2m    주문하기\"\u001b[22m\n\n    at C:\\Users\\kjo19\\ai-qa-regression\\tests\\shipping.spec.ts:56:45",
+                    "location": {
+                      "file": "C:\\Users\\kjo19\\ai-qa-regression\\tests\\shipping.spec.ts",
+                      "column": 45,
+                      "line": 56
+                    },
+                    "snippet": "  54 |   await page.locator('#coupon-list input[name=coupon][value=\"2\"]').check();\n  55 |   await expect(page.locator('#amt-coupon'), '(a)').toHaveText('-3,000원');\n> 56 |   await expect(page.locator('#app'), '(a)').toContainText(notice('10,000'));\n     |                                             ^\n  57 |   await t.reset();\n  58 |   await ui.fill([[6, 4], [15, 1]]);\n  59 |   await page.goto('/#/products');"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\kjo19\\ai-qa-regression\\tests\\shipping.spec.ts",
+                        "column": 45,
+                        "line": 56
+                      },
+                      "message": "Error: (a)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('#app')\nTimeout: 5000ms\nExpected pattern: \u001b[32m/(^|[^\\d,])10,000원 더 담으면 무료 배송/\u001b[39m\nReceived string:  \u001b[31m\"\u001b[39m\n\u001b[31m    주문서\u001b[39m\n\u001b[31m    주문 상품·····\u001b[39m\n\u001b[31m      상품가격수량금액\u001b[39m\n\u001b[31m      볼캡15,000원230,000원··········\u001b[39m\n\u001b[31m      쿠폰\u001b[39m\n\u001b[31m      쿠폰과 포인트를 함께 쓸 수 있습니다. 쿠폰이 먼저 적용되고, 남은 금액에 포인트를 쓸 수 있습니다.\u001b[39m\n\u001b[31m       사용 안 함················\u001b[39m\n\u001b[31m        정액 쿠폰 · 3,000원 할인 · 최소 주문 20,000원 · 2027-12-31까지································\u001b[39m\n\u001b[31m        정률 쿠폰 · 10% 할인 (최대 5,000원) · 최소 주문 30,000원 · 2027-12-31까지·································\u001b[39m\n\u001b[31m      포인트\u001b[39m\n\u001b[31m      보유 5,000P · 사용 한도 13,500P · 1,000P 이상부터 사용················\u001b[39m\n\u001b[31m        전액 사용························\u001b[39m\n\u001b[31m      결제 금액·······\u001b[39m\n\u001b[31m      상품 합계30,000원\u001b[39m\n\u001b[31m      쿠폰 할인-3,000원\u001b[39m\n\u001b[31m      포인트 사용-0원\u001b[39m\n\u001b[31m      배송비3,000원\u001b[39m\n\u001b[31m      결제 금액30,000원\u001b[39m\n\u001b[31m      적립 예정 포인트270P·················\u001b[39m\n\u001b[31m    주문하기\"\u001b[39m\n\nCall log:\n\u001b[2m  - (a) locator('#app') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('#app')\u001b[22m\n\u001b[2m    14 × locator resolved to <main id=\"app\" aria-live=\"polite\">…</main>\u001b[22m\n\u001b[2m       - unexpected value \"\u001b[22m\n\u001b[2m    주문서\u001b[22m\n\u001b[2m    주문 상품\u001b[22m\n\u001b[2m    \u001b[22m\n\u001b[2m      상품가격수량금액\u001b[22m\n\u001b[2m      볼캡15,000원230,000원\u001b[22m\n\u001b[2m    \u001b[22m\n\u001b[2m    \u001b[22m\n\u001b[2m      쿠폰\u001b[22m\n\u001b[2m      쿠폰과 포인트를 함께 쓸 수 있습니다. 쿠폰이 먼저 적용되고, 남은 금액에 포인트를 쓸 수 있습니다.\u001b[22m\n\u001b[2m       사용 안 함\u001b[22m\n\u001b[2m      \u001b[22m\n\u001b[2m        \u001b[22m\n\u001b[2m        정액 쿠폰 · 3,000원 할인 · 최소 주문 20,000원 · 2027-12-31까지\u001b[22m\n\u001b[2m        \u001b[22m\n\u001b[2m      \u001b[22m\n\u001b[2m      \u001b[22m\n\u001b[2m        \u001b[22m\n\u001b[2m        정률 쿠폰 · 10% 할인 (최대 5,000원) · 최소 주문 30,000원 · 2027-12-31까지\u001b[22m\n\u001b[2m        \u001b[22m\n\u001b[2m      \u001b[22m\n\u001b[2m      \u001b[22m\n\u001b[2m    \u001b[22m\n\u001b[2m    \u001b[22m\n\u001b[2m      포인트\u001b[22m\n\u001b[2m      보유 5,000P · 사용 한도 13,500P · 1,000P 이상부터 사용\u001b[22m\n\u001b[2m      \u001b[22m\n\u001b[2m        \u001b[22m\n\u001b[2m        전액 사용\u001b[22m\n\u001b[2m      \u001b[22m\n\u001b[2m      \u001b[22m\n\u001b[2m    \u001b[22m\n\u001b[2m    \u001b[22m\n\u001b[2m      결제 금액\u001b[22m\n\u001b[2m      \u001b[22m\n\u001b[2m      상품 합계30,000원\u001b[22m\n\u001b[2m      쿠폰 할인-3,000원\u001b[22m\n\u001b[2m      포인트 사용-0원\u001b[22m\n\u001b[2m      배송비3,000원\u001b[22m\n\u001b[2m      결제 금액30,000원\u001b[22m\n\u001b[2m      적립 예정 포인트270P\u001b[22m\n\u001b[2m      \u001b[22m\n\u001b[2m    \u001b[22m\n\u001b[2m    \u001b[22m\n\u001b[2m    주문하기\"\u001b[22m\n\n\n  54 |   await page.locator('#coupon-list input[name=coupon][value=\"2\"]').check();\n  55 |   await expect(page.locator('#amt-coupon'), '(a)').toHaveText('-3,000원');\n> 56 |   await expect(page.locator('#app'), '(a)').toContainText(notice('10,000'));\n     |                                             ^\n  57 |   await t.reset();\n  58 |   await ui.fill([[6, 4], [15, 1]]);\n  59 |   await page.goto('/#/products');\n    at C:\\Users\\kjo19\\ai-qa-regression\\tests\\shipping.spec.ts:56:45"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-09T06:08:10.779Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\kjo19\\ai-qa-regression\\reports\\7\\selected-20261209-150754\\test-results\\shipping-TC-SHP-005-쿠폰을-써도-안내는-상품-합계-기준-chromium\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\kjo19\\ai-qa-regression\\reports\\7\\selected-20261209-150754\\test-results\\shipping-TC-SHP-005-쿠폰을-써도-안내는-상품-합계-기준-chromium\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\Users\\kjo19\\ai-qa-regression\\reports\\7\\selected-20261209-150754\\test-results\\shipping-TC-SHP-005-쿠폰을-써도-안내는-상품-합계-기준-chromium\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\kjo19\\ai-qa-regression\\tests\\shipping.spec.ts",
+                    "column": 45,
+                    "line": 56
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "1b75307d9f1aa3513b09-56705d8ee8ed1f15c834",
+          "file": "shipping.spec.ts",
+          "line": 50,
+          "column": 1
+        },
+        {
+          "title": "TC-SHP-006 무료 배송 1원 경계 29,999/30,000/30,001",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 64,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-09T06:08:16.494Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1b75307d9f1aa3513b09-ba6204032122a029e515",
+          "file": "shipping.spec.ts",
+          "line": 66,
+          "column": 1
+        },
+        {
+          "title": "TC-SHP-007 무료 배송 안내 1원 경계(쿠폰 적용 포함)",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 5192,
+                  "error": {
+                    "message": "Error: (a)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('#app')\nTimeout: 5000ms\nExpected pattern: \u001b[32m/(^|[^\\d,])10,001원 더 담으면 무료 배송/\u001b[39m\nReceived string:  \u001b[31m\"\u001b[39m\n\u001b[31m    주문서\u001b[39m\n\u001b[31m    주문 상품·····\u001b[39m\n\u001b[31m      상품가격수량금액\u001b[39m\n\u001b[31m      극세사 수건29,999원129,999원··········\u001b[39m\n\u001b[31m      쿠폰\u001b[39m\n\u001b[31m      쿠폰과 포인트를 함께 쓸 수 있습니다. 쿠폰이 먼저 적용되고, 남은 금액에 포인트를 쓸 수 있습니다.\u001b[39m\n\u001b[31m       사용 안 함················\u001b[39m\n\u001b[31m        정액 쿠폰 · 3,000원 할인 · 최소 주문 20,000원 · 2027-12-31까지································\u001b[39m\n\u001b[31m        정률 쿠폰 · 10% 할인 (최대 5,000원) · 최소 주문 30,000원 · 2027-12-31까지\u001b[39m\n\u001b[31m        (최소 주문 금액 미달)························\u001b[39m\n\u001b[31m      포인트\u001b[39m\n\u001b[31m      보유 5,000P · 사용 한도 14,999P · 1,000P 이상부터 사용················\u001b[39m\n\u001b[31m        전액 사용························\u001b[39m\n\u001b[31m      결제 금액·······\u001b[39m\n\u001b[31m      상품 합계29,999원\u001b[39m\n\u001b[31m      쿠폰 할인-0원\u001b[39m\n\u001b[31m      포인트 사용-0원\u001b[39m\n\u001b[31m      배송비3,000원\u001b[39m\n\u001b[31m      결제 금액32,999원\u001b[39m\n\u001b[31m      적립 예정 포인트299P\u001b[39m\n\u001b[31m      1원 더 담으면 무료 배송··········\u001b[39m\n\u001b[31m    주문하기\"\u001b[39m\n\nCall log:\n\u001b[2m  - (a) locator('#app') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('#app')\u001b[22m\n\u001b[2m    14 × locator resolved to <main id=\"app\" aria-live=\"polite\">…</main>\u001b[22m\n\u001b[2m       - unexpected value \"\u001b[22m\n\u001b[2m    주문서\u001b[22m\n\u001b[2m    주문 상품\u001b[22m\n\u001b[2m    \u001b[22m\n\u001b[2m      상품가격수량금액\u001b[22m\n\u001b[2m      극세사 수건29,999원129,999원\u001b[22m\n\u001b[2m    \u001b[22m\n\u001b[2m    \u001b[22m\n\u001b[2m      쿠폰\u001b[22m\n\u001b[2m      쿠폰과 포인트를 함께 쓸 수 있습니다. 쿠폰이 먼저 적용되고, 남은 금액에 포인트를 쓸 수 있습니다.\u001b[22m\n\u001b[2m       사용 안 함\u001b[22m\n\u001b[2m      \u001b[22m\n\u001b[2m        \u001b[22m\n\u001b[2m        정액 쿠폰 · 3,000원 할인 · 최소 주문 20,000원 · 2027-12-31까지\u001b[22m\n\u001b[2m        \u001b[22m\n\u001b[2m      \u001b[22m\n\u001b[2m      \u001b[22m\n\u001b[2m        \u001b[22m\n\u001b[2m        정률 쿠폰 · 10% 할인 (최대 5,000원) · 최소 주문 30,000원 · 2027-12-31까지\u001b[22m\n\u001b[2m        (최소 주문 금액 미달)\u001b[22m\n\u001b[2m      \u001b[22m\n\u001b[2m      \u001b[22m\n\u001b[2m    \u001b[22m\n\u001b[2m    \u001b[22m\n\u001b[2m      포인트\u001b[22m\n\u001b[2m      보유 5,000P · 사용 한도 14,999P · 1,000P 이상부터 사용\u001b[22m\n\u001b[2m      \u001b[22m\n\u001b[2m        \u001b[22m\n\u001b[2m        전액 사용\u001b[22m\n\u001b[2m      \u001b[22m\n\u001b[2m      \u001b[22m\n\u001b[2m    \u001b[22m\n\u001b[2m    \u001b[22m\n\u001b[2m      결제 금액\u001b[22m\n\u001b[2m      \u001b[22m\n\u001b[2m      상품 합계29,999원\u001b[22m\n\u001b[2m      쿠폰 할인-0원\u001b[22m\n\u001b[2m      포인트 사용-0원\u001b[22m\n\u001b[2m      배송비3,000원\u001b[22m\n\u001b[2m      결제 금액32,999원\u001b[22m\n\u001b[2m      적립 예정 포인트299P\u001b[22m\n\u001b[2m      1원 더 담으면 무료 배송\u001b[22m\n\u001b[2m    \u001b[22m\n\u001b[2m    \u001b[22m\n\u001b[2m    주문하기\"\u001b[22m\n",
+                    "stack": "Error: (a)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('#app')\nTimeout: 5000ms\nExpected pattern: \u001b[32m/(^|[^\\d,])10,001원 더 담으면 무료 배송/\u001b[39m\nReceived string:  \u001b[31m\"\u001b[39m\n\u001b[31m    주문서\u001b[39m\n\u001b[31m    주문 상품·····\u001b[39m\n\u001b[31m      상품가격수량금액\u001b[39m\n\u001b[31m      극세사 수건29,999원129,999원··········\u001b[39m\n\u001b[31m      쿠폰\u001b[39m\n\u001b[31m      쿠폰과 포인트를 함께 쓸 수 있습니다. 쿠폰이 먼저 적용되고, 남은 금액에 포인트를 쓸 수 있습니다.\u001b[39m\n\u001b[31m       사용 안 함················\u001b[39m\n\u001b[31m        정액 쿠폰 · 3,000원 할인 · 최소 주문 20,000원 · 2027-12-31까지································\u001b[39m\n\u001b[31m        정률 쿠폰 · 10% 할인 (최대 5,000원) · 최소 주문 30,000원 · 2027-12-31까지\u001b[39m\n\u001b[31m        (최소 주문 금액 미달)························\u001b[39m\n\u001b[31m      포인트\u001b[39m\n\u001b[31m      보유 5,000P · 사용 한도 14,999P · 1,000P 이상부터 사용················\u001b[39m\n\u001b[31m        전액 사용························\u001b[39m\n\u001b[31m      결제 금액·······\u001b[39m\n\u001b[31m      상품 합계29,999원\u001b[39m\n\u001b[31m      쿠폰 할인-0원\u001b[39m\n\u001b[31m      포인트 사용-0원\u001b[39m\n\u001b[31m      배송비3,000원\u001b[39m\n\u001b[31m      결제 금액32,999원\u001b[39m\n\u001b[31m      적립 예정 포인트299P\u001b[39m\n\u001b[31m      1원 더 담으면 무료 배송··········\u001b[39m\n\u001b[31m    주문하기\"\u001b[39m\n\nCall log:\n\u001b[2m  - (a) locator('#app') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('#app')\u001b[22m\n\u001b[2m    14 × locator resolved to <main id=\"app\" aria-live=\"polite\">…</main>\u001b[22m\n\u001b[2m       - unexpected value \"\u001b[22m\n\u001b[2m    주문서\u001b[22m\n\u001b[2m    주문 상품\u001b[22m\n\u001b[2m    \u001b[22m\n\u001b[2m      상품가격수량금액\u001b[22m\n\u001b[2m      극세사 수건29,999원129,999원\u001b[22m\n\u001b[2m    \u001b[22m\n\u001b[2m    \u001b[22m\n\u001b[2m      쿠폰\u001b[22m\n\u001b[2m      쿠폰과 포인트를 함께 쓸 수 있습니다. 쿠폰이 먼저 적용되고, 남은 금액에 포인트를 쓸 수 있습니다.\u001b[22m\n\u001b[2m       사용 안 함\u001b[22m\n\u001b[2m      \u001b[22m\n\u001b[2m        \u001b[22m\n\u001b[2m        정액 쿠폰 · 3,000원 할인 · 최소 주문 20,000원 · 2027-12-31까지\u001b[22m\n\u001b[2m        \u001b[22m\n\u001b[2m      \u001b[22m\n\u001b[2m      \u001b[22m\n\u001b[2m        \u001b[22m\n\u001b[2m        정률 쿠폰 · 10% 할인 (최대 5,000원) · 최소 주문 30,000원 · 2027-12-31까지\u001b[22m\n\u001b[2m        (최소 주문 금액 미달)\u001b[22m\n\u001b[2m      \u001b[22m\n\u001b[2m      \u001b[22m\n\u001b[2m    \u001b[22m\n\u001b[2m    \u001b[22m\n\u001b[2m      포인트\u001b[22m\n\u001b[2m      보유 5,000P · 사용 한도 14,999P · 1,000P 이상부터 사용\u001b[22m\n\u001b[2m      \u001b[22m\n\u001b[2m        \u001b[22m\n\u001b[2m        전액 사용\u001b[22m\n\u001b[2m      \u001b[22m\n\u001b[2m      \u001b[22m\n\u001b[2m    \u001b[22m\n\u001b[2m    \u001b[22m\n\u001b[2m      결제 금액\u001b[22m\n\u001b[2m      \u001b[22m\n\u001b[2m      상품 합계29,999원\u001b[22m\n\u001b[2m      쿠폰 할인-0원\u001b[22m\n\u001b[2m      포인트 사용-0원\u001b[22m\n\u001b[2m      배송비3,000원\u001b[22m\n\u001b[2m      결제 금액32,999원\u001b[22m\n\u001b[2m      적립 예정 포인트299P\u001b[22m\n\u001b[2m      1원 더 담으면 무료 배송\u001b[22m\n\u001b[2m    \u001b[22m\n\u001b[2m    \u001b[22m\n\u001b[2m    주문하기\"\u001b[22m\n\n    at C:\\Users\\kjo19\\ai-qa-regression\\tests\\shipping.spec.ts:85:45",
+                    "location": {
+                      "file": "C:\\Users\\kjo19\\ai-qa-regression\\tests\\shipping.spec.ts",
+                      "column": 45,
+                      "line": 85
+                    },
+                    "snippet": "  83 |   await ui.fill([[15, 1]]);\n  84 |   await page.goto('/#/checkout');\n> 85 |   await expect(page.locator('#app'), '(a)').toContainText(notice('10,001'));\n     |                                             ^\n  86 |   await page.locator('#coupon-list input[name=coupon][value=\"1\"]').check();\n  87 |   await expect(page.locator('#amt-coupon'), '(a) 정액').toHaveText('-3,000원');\n  88 |   await expect(page.locator('#app'), '(a) 정액').toContainText(notice('10,001'));"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\kjo19\\ai-qa-regression\\tests\\shipping.spec.ts",
+                        "column": 45,
+                        "line": 85
+                      },
+                      "message": "Error: (a)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('#app')\nTimeout: 5000ms\nExpected pattern: \u001b[32m/(^|[^\\d,])10,001원 더 담으면 무료 배송/\u001b[39m\nReceived string:  \u001b[31m\"\u001b[39m\n\u001b[31m    주문서\u001b[39m\n\u001b[31m    주문 상품·····\u001b[39m\n\u001b[31m      상품가격수량금액\u001b[39m\n\u001b[31m      극세사 수건29,999원129,999원··········\u001b[39m\n\u001b[31m      쿠폰\u001b[39m\n\u001b[31m      쿠폰과 포인트를 함께 쓸 수 있습니다. 쿠폰이 먼저 적용되고, 남은 금액에 포인트를 쓸 수 있습니다.\u001b[39m\n\u001b[31m       사용 안 함················\u001b[39m\n\u001b[31m        정액 쿠폰 · 3,000원 할인 · 최소 주문 20,000원 · 2027-12-31까지································\u001b[39m\n\u001b[31m        정률 쿠폰 · 10% 할인 (최대 5,000원) · 최소 주문 30,000원 · 2027-12-31까지\u001b[39m\n\u001b[31m        (최소 주문 금액 미달)························\u001b[39m\n\u001b[31m      포인트\u001b[39m\n\u001b[31m      보유 5,000P · 사용 한도 14,999P · 1,000P 이상부터 사용················\u001b[39m\n\u001b[31m        전액 사용························\u001b[39m\n\u001b[31m      결제 금액·······\u001b[39m\n\u001b[31m      상품 합계29,999원\u001b[39m\n\u001b[31m      쿠폰 할인-0원\u001b[39m\n\u001b[31m      포인트 사용-0원\u001b[39m\n\u001b[31m      배송비3,000원\u001b[39m\n\u001b[31m      결제 금액32,999원\u001b[39m\n\u001b[31m      적립 예정 포인트299P\u001b[39m\n\u001b[31m      1원 더 담으면 무료 배송··········\u001b[39m\n\u001b[31m    주문하기\"\u001b[39m\n\nCall log:\n\u001b[2m  - (a) locator('#app') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('#app')\u001b[22m\n\u001b[2m    14 × locator resolved to <main id=\"app\" aria-live=\"polite\">…</main>\u001b[22m\n\u001b[2m       - unexpected value \"\u001b[22m\n\u001b[2m    주문서\u001b[22m\n\u001b[2m    주문 상품\u001b[22m\n\u001b[2m    \u001b[22m\n\u001b[2m      상품가격수량금액\u001b[22m\n\u001b[2m      극세사 수건29,999원129,999원\u001b[22m\n\u001b[2m    \u001b[22m\n\u001b[2m    \u001b[22m\n\u001b[2m      쿠폰\u001b[22m\n\u001b[2m      쿠폰과 포인트를 함께 쓸 수 있습니다. 쿠폰이 먼저 적용되고, 남은 금액에 포인트를 쓸 수 있습니다.\u001b[22m\n\u001b[2m       사용 안 함\u001b[22m\n\u001b[2m      \u001b[22m\n\u001b[2m        \u001b[22m\n\u001b[2m        정액 쿠폰 · 3,000원 할인 · 최소 주문 20,000원 · 2027-12-31까지\u001b[22m\n\u001b[2m        \u001b[22m\n\u001b[2m      \u001b[22m\n\u001b[2m      \u001b[22m\n\u001b[2m        \u001b[22m\n\u001b[2m        정률 쿠폰 · 10% 할인 (최대 5,000원) · 최소 주문 30,000원 · 2027-12-31까지\u001b[22m\n\u001b[2m        (최소 주문 금액 미달)\u001b[22m\n\u001b[2m      \u001b[22m\n\u001b[2m      \u001b[22m\n\u001b[2m    \u001b[22m\n\u001b[2m    \u001b[22m\n\u001b[2m      포인트\u001b[22m\n\u001b[2m      보유 5,000P · 사용 한도 14,999P · 1,000P 이상부터 사용\u001b[22m\n\u001b[2m      \u001b[22m\n\u001b[2m        \u001b[22m\n\u001b[2m        전액 사용\u001b[22m\n\u001b[2m      \u001b[22m\n\u001b[2m      \u001b[22m\n\u001b[2m    \u001b[22m\n\u001b[2m    \u001b[22m\n\u001b[2m      결제 금액\u001b[22m\n\u001b[2m      \u001b[22m\n\u001b[2m      상품 합계29,999원\u001b[22m\n\u001b[2m      쿠폰 할인-0원\u001b[22m\n\u001b[2m      포인트 사용-0원\u001b[22m\n\u001b[2m      배송비3,000원\u001b[22m\n\u001b[2m      결제 금액32,999원\u001b[22m\n\u001b[2m      적립 예정 포인트299P\u001b[22m\n\u001b[2m      1원 더 담으면 무료 배송\u001b[22m\n\u001b[2m    \u001b[22m\n\u001b[2m    \u001b[22m\n\u001b[2m    주문하기\"\u001b[22m\n\n\n  83 |   await ui.fill([[15, 1]]);\n  84 |   await page.goto('/#/checkout');\n> 85 |   await expect(page.locator('#app'), '(a)').toContainText(notice('10,001'));\n     |                                             ^\n  86 |   await page.locator('#coupon-list input[name=coupon][value=\"1\"]').check();\n  87 |   await expect(page.locator('#amt-coupon'), '(a) 정액').toHaveText('-3,000원');\n  88 |   await expect(page.locator('#app'), '(a) 정액').toContainText(notice('10,001'));\n    at C:\\Users\\kjo19\\ai-qa-regression\\tests\\shipping.spec.ts:85:45"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-09T06:08:16.575Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\kjo19\\ai-qa-regression\\reports\\7\\selected-20261209-150754\\test-results\\shipping-TC-SHP-007-무료-배송-안내-1원-경계-쿠폰-적용-포함--chromium\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\kjo19\\ai-qa-regression\\reports\\7\\selected-20261209-150754\\test-results\\shipping-TC-SHP-007-무료-배송-안내-1원-경계-쿠폰-적용-포함--chromium\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\Users\\kjo19\\ai-qa-regression\\reports\\7\\selected-20261209-150754\\test-results\\shipping-TC-SHP-007-무료-배송-안내-1원-경계-쿠폰-적용-포함--chromium\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\kjo19\\ai-qa-regression\\tests\\shipping.spec.ts",
+                    "column": 45,
+                    "line": 85
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "1b75307d9f1aa3513b09-0136fd04b740f8e01586",
+          "file": "shipping.spec.ts",
+          "line": 80,
+          "column": 1
+        },
+        {
+          "title": "TC-SHP-008 할인 뒤 금액이 기준선을 넘나들어도 배송비는 할인 전 상품 합계 기준",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 91,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-09T06:08:22.184Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1b75307d9f1aa3513b09-c992951d6a586043ba96",
+          "file": "shipping.spec.ts",
+          "line": 101,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "v2.spec.ts",
+      "file": "v2.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC-CART-023 장바구니를 돌려주는 API의 무료 배송 안내 문구",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 19,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-09T06:08:22.306Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9f5cea1cd63f4d778102-eb458a51c3c0dc55d902",
+          "file": "v2.spec.ts",
+          "line": 41,
+          "column": 1
+        },
+        {
+          "title": "TC-CPN-020 쿠폰 최소 주문 금액 1원 경계와 포인트 동시 사용",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 61,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-09T06:08:22.331Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9f5cea1cd63f4d778102-c454c160347b034b2627",
+          "file": "v2.spec.ts",
+          "line": 59,
+          "column": 1
+        },
+        {
+          "title": "TC-PNT-025 쿠폰 할인 후 포인트 한도 1원 경계·버림(정액)",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 51,
+                  "error": {
+                    "message": "Error: (a) 18,501 주문\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: >= \u001b[32m400\u001b[39m\nReceived:    \u001b[31m201\u001b[39m",
+                    "stack": "Error: (a) 18,501 주문\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: >= \u001b[32m400\u001b[39m\nReceived:    \u001b[31m201\u001b[39m\n    at C:\\Users\\kjo19\\ai-qa-regression\\tests\\v2.spec.ts:99:38",
+                    "location": {
+                      "file": "C:\\Users\\kjo19\\ai-qa-regression\\tests\\v2.spec.ts",
+                      "column": 38,
+                      "line": 99
+                    },
+                    "snippet": "   97 |   expect(r.q.pointsError, '(a) 18,501').toBe(E_LIMIT);\n   98 |   const ng = await n.order(r.co.token, 1, '18501');\n>  99 |   expect(ng.status, '(a) 18,501 주문').toBeGreaterThanOrEqual(400);\n      |                                      ^\n  100 |   expect(ng.body.error, '(a) 18,501 주문').toBe(O_PT_LIMIT);\n  101 |   // (b) 40,001 + 정액: 37,001 × 50% = 18,500.5 → 18,500\n  102 |   await t.reset();"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\kjo19\\ai-qa-regression\\tests\\v2.spec.ts",
+                        "column": 38,
+                        "line": 99
+                      },
+                      "message": "Error: (a) 18,501 주문\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: >= \u001b[32m400\u001b[39m\nReceived:    \u001b[31m201\u001b[39m\n\n   97 |   expect(r.q.pointsError, '(a) 18,501').toBe(E_LIMIT);\n   98 |   const ng = await n.order(r.co.token, 1, '18501');\n>  99 |   expect(ng.status, '(a) 18,501 주문').toBeGreaterThanOrEqual(400);\n      |                                      ^\n  100 |   expect(ng.body.error, '(a) 18,501 주문').toBe(O_PT_LIMIT);\n  101 |   // (b) 40,001 + 정액: 37,001 × 50% = 18,500.5 → 18,500\n  102 |   await t.reset();\n    at C:\\Users\\kjo19\\ai-qa-regression\\tests\\v2.spec.ts:99:38"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-09T06:08:22.397Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\kjo19\\ai-qa-regression\\reports\\7\\selected-20261209-150754\\test-results\\v2-TC-PNT-025-쿠폰-할인-후-포인트-한도-1원-경계·버림-정액--chromium\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\Users\\kjo19\\ai-qa-regression\\reports\\7\\selected-20261209-150754\\test-results\\v2-TC-PNT-025-쿠폰-할인-후-포인트-한도-1원-경계·버림-정액--chromium\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\kjo19\\ai-qa-regression\\tests\\v2.spec.ts",
+                    "column": 38,
+                    "line": 99
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "9f5cea1cd63f4d778102-1d2f01fc5d147da6d60f",
+          "file": "v2.spec.ts",
+          "line": 87,
+          "column": 1
+        },
+        {
+          "title": "TC-PNT-026 정률 쿠폰 할인 버림과 포인트 한도",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 67,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-09T06:08:22.767Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9f5cea1cd63f4d778102-ae6d78b37efb5bf8c329",
+          "file": "v2.spec.ts",
+          "line": 116,
+          "column": 1
+        },
+        {
+          "title": "TC-PNT-027 포인트 최소 1,000P 경계 999/1,000/1,001과 쿠폰 동시 사용",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 67,
+                  "error": {
+                    "message": "Error: 1001\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 1\u001b[39m\n\n\u001b[2m  Object {\u001b[22m\n\u001b[2m    \"d\": 3000,\u001b[22m\n\u001b[32m-   \"earn\": 159,\u001b[39m\n\u001b[31m+   \"earn\": 160,\u001b[39m\n\u001b[2m    \"fee\": 3000,\u001b[22m\n\u001b[2m    \"p\": 1001,\u001b[22m\n\u001b[2m    \"total\": 18999,\u001b[22m\n\u001b[2m  }\u001b[22m",
+                    "stack": "Error: 1001\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 1\u001b[39m\n\n\u001b[2m  Object {\u001b[22m\n\u001b[2m    \"d\": 3000,\u001b[22m\n\u001b[32m-   \"earn\": 159,\u001b[39m\n\u001b[31m+   \"earn\": 160,\u001b[39m\n\u001b[2m    \"fee\": 3000,\u001b[22m\n\u001b[2m    \"p\": 1001,\u001b[22m\n\u001b[2m    \"total\": 18999,\u001b[22m\n\u001b[2m  }\u001b[22m\n    at C:\\Users\\kjo19\\ai-qa-regression\\tests\\v2.spec.ts:152:34",
+                    "location": {
+                      "file": "C:\\Users\\kjo19\\ai-qa-regression\\tests\\v2.spec.ts",
+                      "column": 34,
+                      "line": 152
+                    },
+                    "snippet": "  150 |     const o = await n.buy([[6, 4]], { couponId: 1, points: p });\n  151 |     expect(o.status, `${p}: ${JSON.stringify(o.body)}`).toBe(201);\n> 152 |     expect(amt(o.body.order), p).toEqual({ d: 3000, p: Number(p), fee: 3000, total, earn });\n      |                                  ^\n  153 |     expect((await n.me()).points, `${p} 보유`).toBe(held);\n  154 |   }\n  155 | });"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\kjo19\\ai-qa-regression\\tests\\v2.spec.ts",
+                        "column": 34,
+                        "line": 152
+                      },
+                      "message": "Error: 1001\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 1\u001b[39m\n\n\u001b[2m  Object {\u001b[22m\n\u001b[2m    \"d\": 3000,\u001b[22m\n\u001b[32m-   \"earn\": 159,\u001b[39m\n\u001b[31m+   \"earn\": 160,\u001b[39m\n\u001b[2m    \"fee\": 3000,\u001b[22m\n\u001b[2m    \"p\": 1001,\u001b[22m\n\u001b[2m    \"total\": 18999,\u001b[22m\n\u001b[2m  }\u001b[22m\n\n  150 |     const o = await n.buy([[6, 4]], { couponId: 1, points: p });\n  151 |     expect(o.status, `${p}: ${JSON.stringify(o.body)}`).toBe(201);\n> 152 |     expect(amt(o.body.order), p).toEqual({ d: 3000, p: Number(p), fee: 3000, total, earn });\n      |                                  ^\n  153 |     expect((await n.me()).points, `${p} 보유`).toBe(held);\n  154 |   }\n  155 | });\n    at C:\\Users\\kjo19\\ai-qa-regression\\tests\\v2.spec.ts:152:34"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-09T06:08:22.850Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\kjo19\\ai-qa-regression\\reports\\7\\selected-20261209-150754\\test-results\\v2-TC-PNT-027-포인트-최소-1-000P-경계-999-1-000-1-001과-쿠폰-동시-사용-chromium\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\Users\\kjo19\\ai-qa-regression\\reports\\7\\selected-20261209-150754\\test-results\\v2-TC-PNT-027-포인트-최소-1-000P-경계-999-1-000-1-001과-쿠폰-동시-사용-chromium\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\kjo19\\ai-qa-regression\\tests\\v2.spec.ts",
+                    "column": 34,
+                    "line": 152
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "9f5cea1cd63f4d778102-c00097bf76a9a8b2be71",
+          "file": "v2.spec.ts",
+          "line": 138,
+          "column": 1
+        },
+        {
+          "title": "TC-PNT-028 쿠폰을 고른 뒤 전액 사용(화면)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 7,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 308,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-09T06:08:23.232Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9f5cea1cd63f4d778102-77fea3d8024b96e307ca",
+          "file": "v2.spec.ts",
+          "line": 159,
+          "column": 1
+        },
+        {
+          "title": "TC-PNT-029 포인트 입력 뒤 쿠폰 선택·변경 시 한도 재계산(화면)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 7,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 575,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-09T06:08:23.620Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9f5cea1cd63f4d778102-2bdaf48b3e56d199ed66",
+          "file": "v2.spec.ts",
+          "line": 174,
+          "column": 1
+        },
+        {
+          "title": "TC-PNT-030 적립 예정 포인트: 쿠폰·포인트를 함께 빼고 1% 버림, 구매 확정 때 적립",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 7,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 25,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-09T06:08:24.201Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9f5cea1cd63f4d778102-6f9203e45bcad0d0eee3",
+          "file": "v2.spec.ts",
+          "line": 221,
+          "column": 1
+        },
+        {
+          "title": "TC-SHP-009 무료 배송 40,000 1원 경계 39,999/40,000/40,001",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 7,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 31,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-09T06:08:24.230Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9f5cea1cd63f4d778102-a3e6ee68f569a5ae376c",
+          "file": "v2.spec.ts",
+          "line": 235,
+          "column": 1
+        },
+        {
+          "title": "TC-SHP-010 무료 배송 안내 40,000 1원 경계(화면)",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 7,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 5190,
+                  "error": {
+                    "message": "Error: 39999\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('#app')\nTimeout: 5000ms\nExpected pattern: \u001b[32m/(^|[^\\d,])1원 더 담으면 무료 배송/\u001b[39m\nReceived string:  \u001b[31m\"\u001b[39m\n\u001b[31m    주문서\u001b[39m\n\u001b[31m    주문 상품·····\u001b[39m\n\u001b[31m      상품가격수량금액\u001b[39m\n\u001b[31m      극세사 수건39,999원139,999원··········\u001b[39m\n\u001b[31m      쿠폰\u001b[39m\n\u001b[31m      쿠폰과 포인트를 함께 쓸 수 있습니다. 쿠폰이 먼저 적용되고, 남은 금액에 포인트를 쓸 수 있습니다.\u001b[39m\n\u001b[31m       사용 안 함보유한 쿠폰이 없습니다.·················\u001b[39m\n\u001b[31m      포인트\u001b[39m\n\u001b[31m      보유 0P · 사용 한도 19,999P · 1,000P 이상부터 사용················\u001b[39m\n\u001b[31m        전액 사용························\u001b[39m\n\u001b[31m      결제 금액·······\u001b[39m\n\u001b[31m      상품 합계39,999원\u001b[39m\n\u001b[31m      쿠폰 할인-0원\u001b[39m\n\u001b[31m      포인트 사용-0원\u001b[39m\n\u001b[31m      배송비3,000원\u001b[39m\n\u001b[31m      결제 금액42,999원\u001b[39m\n\u001b[31m      적립 예정 포인트399P·················\u001b[39m\n\u001b[31m    주문하기\"\u001b[39m\n\nCall log:\n\u001b[2m  - 39999 locator('#app') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('#app')\u001b[22m\n\u001b[2m    14 × locator resolved to <main id=\"app\" aria-live=\"polite\">…</main>\u001b[22m\n\u001b[2m       - unexpected value \"\u001b[22m\n\u001b[2m    주문서\u001b[22m\n\u001b[2m    주문 상품\u001b[22m\n\u001b[2m    \u001b[22m\n\u001b[2m      상품가격수량금액\u001b[22m\n\u001b[2m      극세사 수건39,999원139,999원\u001b[22m\n\u001b[2m    \u001b[22m\n\u001b[2m    \u001b[22m\n\u001b[2m      쿠폰\u001b[22m\n\u001b[2m      쿠폰과 포인트를 함께 쓸 수 있습니다. 쿠폰이 먼저 적용되고, 남은 금액에 포인트를 쓸 수 있습니다.\u001b[22m\n\u001b[2m       사용 안 함보유한 쿠폰이 없습니다.\u001b[22m\n\u001b[2m      \u001b[22m\n\u001b[2m    \u001b[22m\n\u001b[2m    \u001b[22m\n\u001b[2m      포인트\u001b[22m\n\u001b[2m      보유 0P · 사용 한도 19,999P · 1,000P 이상부터 사용\u001b[22m\n\u001b[2m      \u001b[22m\n\u001b[2m        \u001b[22m\n\u001b[2m        전액 사용\u001b[22m\n\u001b[2m      \u001b[22m\n\u001b[2m      \u001b[22m\n\u001b[2m    \u001b[22m\n\u001b[2m    \u001b[22m\n\u001b[2m      결제 금액\u001b[22m\n\u001b[2m      \u001b[22m\n\u001b[2m      상품 합계39,999원\u001b[22m\n\u001b[2m      쿠폰 할인-0원\u001b[22m\n\u001b[2m      포인트 사용-0원\u001b[22m\n\u001b[2m      배송비3,000원\u001b[22m\n\u001b[2m      결제 금액42,999원\u001b[22m\n\u001b[2m      적립 예정 포인트399P\u001b[22m\n\u001b[2m      \u001b[22m\n\u001b[2m    \u001b[22m\n\u001b[2m    \u001b[22m\n\u001b[2m    주문하기\"\u001b[22m\n",
+                    "stack": "Error: 39999\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('#app')\nTimeout: 5000ms\nExpected pattern: \u001b[32m/(^|[^\\d,])1원 더 담으면 무료 배송/\u001b[39m\nReceived string:  \u001b[31m\"\u001b[39m\n\u001b[31m    주문서\u001b[39m\n\u001b[31m    주문 상품·····\u001b[39m\n\u001b[31m      상품가격수량금액\u001b[39m\n\u001b[31m      극세사 수건39,999원139,999원··········\u001b[39m\n\u001b[31m      쿠폰\u001b[39m\n\u001b[31m      쿠폰과 포인트를 함께 쓸 수 있습니다. 쿠폰이 먼저 적용되고, 남은 금액에 포인트를 쓸 수 있습니다.\u001b[39m\n\u001b[31m       사용 안 함보유한 쿠폰이 없습니다.·················\u001b[39m\n\u001b[31m      포인트\u001b[39m\n\u001b[31m      보유 0P · 사용 한도 19,999P · 1,000P 이상부터 사용················\u001b[39m\n\u001b[31m        전액 사용························\u001b[39m\n\u001b[31m      결제 금액·······\u001b[39m\n\u001b[31m      상품 합계39,999원\u001b[39m\n\u001b[31m      쿠폰 할인-0원\u001b[39m\n\u001b[31m      포인트 사용-0원\u001b[39m\n\u001b[31m      배송비3,000원\u001b[39m\n\u001b[31m      결제 금액42,999원\u001b[39m\n\u001b[31m      적립 예정 포인트399P·················\u001b[39m\n\u001b[31m    주문하기\"\u001b[39m\n\nCall log:\n\u001b[2m  - 39999 locator('#app') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('#app')\u001b[22m\n\u001b[2m    14 × locator resolved to <main id=\"app\" aria-live=\"polite\">…</main>\u001b[22m\n\u001b[2m       - unexpected value \"\u001b[22m\n\u001b[2m    주문서\u001b[22m\n\u001b[2m    주문 상품\u001b[22m\n\u001b[2m    \u001b[22m\n\u001b[2m      상품가격수량금액\u001b[22m\n\u001b[2m      극세사 수건39,999원139,999원\u001b[22m\n\u001b[2m    \u001b[22m\n\u001b[2m    \u001b[22m\n\u001b[2m      쿠폰\u001b[22m\n\u001b[2m      쿠폰과 포인트를 함께 쓸 수 있습니다. 쿠폰이 먼저 적용되고, 남은 금액에 포인트를 쓸 수 있습니다.\u001b[22m\n\u001b[2m       사용 안 함보유한 쿠폰이 없습니다.\u001b[22m\n\u001b[2m      \u001b[22m\n\u001b[2m    \u001b[22m\n\u001b[2m    \u001b[22m\n\u001b[2m      포인트\u001b[22m\n\u001b[2m      보유 0P · 사용 한도 19,999P · 1,000P 이상부터 사용\u001b[22m\n\u001b[2m      \u001b[22m\n\u001b[2m        \u001b[22m\n\u001b[2m        전액 사용\u001b[22m\n\u001b[2m      \u001b[22m\n\u001b[2m      \u001b[22m\n\u001b[2m    \u001b[22m\n\u001b[2m    \u001b[22m\n\u001b[2m      결제 금액\u001b[22m\n\u001b[2m      \u001b[22m\n\u001b[2m      상품 합계39,999원\u001b[22m\n\u001b[2m      쿠폰 할인-0원\u001b[22m\n\u001b[2m      포인트 사용-0원\u001b[22m\n\u001b[2m      배송비3,000원\u001b[22m\n\u001b[2m      결제 금액42,999원\u001b[22m\n\u001b[2m      적립 예정 포인트399P\u001b[22m\n\u001b[2m      \u001b[22m\n\u001b[2m    \u001b[22m\n\u001b[2m    \u001b[22m\n\u001b[2m    주문하기\"\u001b[22m\n\n    at C:\\Users\\kjo19\\ai-qa-regression\\tests\\v2.spec.ts:258:65",
+                    "location": {
+                      "file": "C:\\Users\\kjo19\\ai-qa-regression\\tests\\v2.spec.ts",
+                      "column": 65,
+                      "line": 258
+                    },
+                    "snippet": "  256 |     await page.goto('/#/checkout');\n  257 |     await expect(page.locator('#amt-shipping'), String(price)).toHaveText(fee);\n> 258 |     if (text) await expect(page.locator('#app'), String(price)).toContainText(text);\n      |                                                                 ^\n  259 |     else await expect(page.locator('#app'), String(price)).not.toContainText('더 담으면 무료 배송');\n  260 |   }\n  261 | });"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\kjo19\\ai-qa-regression\\tests\\v2.spec.ts",
+                        "column": 65,
+                        "line": 258
+                      },
+                      "message": "Error: 39999\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('#app')\nTimeout: 5000ms\nExpected pattern: \u001b[32m/(^|[^\\d,])1원 더 담으면 무료 배송/\u001b[39m\nReceived string:  \u001b[31m\"\u001b[39m\n\u001b[31m    주문서\u001b[39m\n\u001b[31m    주문 상품·····\u001b[39m\n\u001b[31m      상품가격수량금액\u001b[39m\n\u001b[31m      극세사 수건39,999원139,999원··········\u001b[39m\n\u001b[31m      쿠폰\u001b[39m\n\u001b[31m      쿠폰과 포인트를 함께 쓸 수 있습니다. 쿠폰이 먼저 적용되고, 남은 금액에 포인트를 쓸 수 있습니다.\u001b[39m\n\u001b[31m       사용 안 함보유한 쿠폰이 없습니다.·················\u001b[39m\n\u001b[31m      포인트\u001b[39m\n\u001b[31m      보유 0P · 사용 한도 19,999P · 1,000P 이상부터 사용················\u001b[39m\n\u001b[31m        전액 사용························\u001b[39m\n\u001b[31m      결제 금액·······\u001b[39m\n\u001b[31m      상품 합계39,999원\u001b[39m\n\u001b[31m      쿠폰 할인-0원\u001b[39m\n\u001b[31m      포인트 사용-0원\u001b[39m\n\u001b[31m      배송비3,000원\u001b[39m\n\u001b[31m      결제 금액42,999원\u001b[39m\n\u001b[31m      적립 예정 포인트399P·················\u001b[39m\n\u001b[31m    주문하기\"\u001b[39m\n\nCall log:\n\u001b[2m  - 39999 locator('#app') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('#app')\u001b[22m\n\u001b[2m    14 × locator resolved to <main id=\"app\" aria-live=\"polite\">…</main>\u001b[22m\n\u001b[2m       - unexpected value \"\u001b[22m\n\u001b[2m    주문서\u001b[22m\n\u001b[2m    주문 상품\u001b[22m\n\u001b[2m    \u001b[22m\n\u001b[2m      상품가격수량금액\u001b[22m\n\u001b[2m      극세사 수건39,999원139,999원\u001b[22m\n\u001b[2m    \u001b[22m\n\u001b[2m    \u001b[22m\n\u001b[2m      쿠폰\u001b[22m\n\u001b[2m      쿠폰과 포인트를 함께 쓸 수 있습니다. 쿠폰이 먼저 적용되고, 남은 금액에 포인트를 쓸 수 있습니다.\u001b[22m\n\u001b[2m       사용 안 함보유한 쿠폰이 없습니다.\u001b[22m\n\u001b[2m      \u001b[22m\n\u001b[2m    \u001b[22m\n\u001b[2m    \u001b[22m\n\u001b[2m      포인트\u001b[22m\n\u001b[2m      보유 0P · 사용 한도 19,999P · 1,000P 이상부터 사용\u001b[22m\n\u001b[2m      \u001b[22m\n\u001b[2m        \u001b[22m\n\u001b[2m        전액 사용\u001b[22m\n\u001b[2m      \u001b[22m\n\u001b[2m      \u001b[22m\n\u001b[2m    \u001b[22m\n\u001b[2m    \u001b[22m\n\u001b[2m      결제 금액\u001b[22m\n\u001b[2m      \u001b[22m\n\u001b[2m      상품 합계39,999원\u001b[22m\n\u001b[2m      쿠폰 할인-0원\u001b[22m\n\u001b[2m      포인트 사용-0원\u001b[22m\n\u001b[2m      배송비3,000원\u001b[22m\n\u001b[2m      결제 금액42,999원\u001b[22m\n\u001b[2m      적립 예정 포인트399P\u001b[22m\n\u001b[2m      \u001b[22m\n\u001b[2m    \u001b[22m\n\u001b[2m    \u001b[22m\n\u001b[2m    주문하기\"\u001b[22m\n\n\n  256 |     await page.goto('/#/checkout');\n  257 |     await expect(page.locator('#amt-shipping'), String(price)).toHaveText(fee);\n> 258 |     if (text) await expect(page.locator('#app'), String(price)).toContainText(text);\n      |                                                                 ^\n  259 |     else await expect(page.locator('#app'), String(price)).not.toContainText('더 담으면 무료 배송');\n  260 |   }\n  261 | });\n    at C:\\Users\\kjo19\\ai-qa-regression\\tests\\v2.spec.ts:258:65"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-09T06:08:24.265Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\kjo19\\ai-qa-regression\\reports\\7\\selected-20261209-150754\\test-results\\v2-TC-SHP-010-무료-배송-안내-40-000-1원-경계-화면--chromium\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\kjo19\\ai-qa-regression\\reports\\7\\selected-20261209-150754\\test-results\\v2-TC-SHP-010-무료-배송-안내-40-000-1원-경계-화면--chromium\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\Users\\kjo19\\ai-qa-regression\\reports\\7\\selected-20261209-150754\\test-results\\v2-TC-SHP-010-무료-배송-안내-40-000-1원-경계-화면--chromium\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\kjo19\\ai-qa-regression\\tests\\v2.spec.ts",
+                    "column": 65,
+                    "line": 258
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "9f5cea1cd63f4d778102-89733d869ee511528399",
+          "file": "v2.spec.ts",
+          "line": 249,
+          "column": 1
+        },
+        {
+          "title": "TC-SHP-011 쿠폰·포인트를 함께 써서 할인 뒤 금액이 40,000 아래여도 배송비는 할인 전 상품 합계 기준",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 8,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 53,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-09T06:08:29.829Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9f5cea1cd63f4d778102-d9f71b79839105b5b135",
+          "file": "v2.spec.ts",
+          "line": 263,
+          "column": 1
+        },
+        {
+          "title": "TC-ORD-031 재확인에서 쿠폰이 실패하면 쿠폰 오류만 표시",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 8,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 56,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-09T06:08:29.897Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9f5cea1cd63f4d778102-cb81beeda2fcd584d1c5",
+          "file": "v2.spec.ts",
+          "line": 279,
+          "column": 1
+        },
+        {
+          "title": "TC-ORD-032 주문서 계산(quote)에서 쿠폰 오류와 포인트 오류가 겹칠 때 표시",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 8,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 41,
+                  "error": {
+                    "message": "Error: (a) 15000\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 1\u001b[39m\n\n\u001b[2m  Object {\u001b[22m\n\u001b[2m    \"canOrder\": false,\u001b[22m\n\u001b[2m    \"cpnMin\": true,\u001b[22m\n\u001b[32m-   \"err\": \"보유 포인트 초과\",\u001b[39m\n\u001b[31m+   \"err\": \"사용 한도 초과\",\u001b[39m\n\u001b[2m    \"limit\": 9999,\u001b[22m\n\u001b[2m  }\u001b[22m",
+                    "stack": "Error: (a) 15000\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 1\u001b[39m\n\n\u001b[2m  Object {\u001b[22m\n\u001b[2m    \"canOrder\": false,\u001b[22m\n\u001b[2m    \"cpnMin\": true,\u001b[22m\n\u001b[32m-   \"err\": \"보유 포인트 초과\",\u001b[39m\n\u001b[31m+   \"err\": \"사용 한도 초과\",\u001b[39m\n\u001b[2m    \"limit\": 9999,\u001b[22m\n\u001b[2m  }\u001b[22m\n    at C:\\Users\\kjo19\\ai-qa-regression\\tests\\v2.spec.ts:323:34",
+                    "location": {
+                      "file": "C:\\Users\\kjo19\\ai-qa-regression\\tests\\v2.spec.ts",
+                      "column": 34,
+                      "line": 323
+                    },
+                    "snippet": "  321 |   await n.fill([[15, 1]]);\n  322 |   const a = await openQuote(n, 1, '15000');\n> 323 |   expect(pick(a.q), '(a) 15000').toEqual({ cpnMin: true, err: '보유 포인트 초과', limit: 9999, canOrder: false });\n      |                                  ^\n  324 |   // (b)(c) 보유 20,000P: 한도 9,999(쿠폰 할인 0 기준) 경계\n  325 |   await t.reset();\n  326 |   await t.price(15, 19999);"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\kjo19\\ai-qa-regression\\tests\\v2.spec.ts",
+                        "column": 34,
+                        "line": 323
+                      },
+                      "message": "Error: (a) 15000\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 1\u001b[39m\n\n\u001b[2m  Object {\u001b[22m\n\u001b[2m    \"canOrder\": false,\u001b[22m\n\u001b[2m    \"cpnMin\": true,\u001b[22m\n\u001b[32m-   \"err\": \"보유 포인트 초과\",\u001b[39m\n\u001b[31m+   \"err\": \"사용 한도 초과\",\u001b[39m\n\u001b[2m    \"limit\": 9999,\u001b[22m\n\u001b[2m  }\u001b[22m\n\n  321 |   await n.fill([[15, 1]]);\n  322 |   const a = await openQuote(n, 1, '15000');\n> 323 |   expect(pick(a.q), '(a) 15000').toEqual({ cpnMin: true, err: '보유 포인트 초과', limit: 9999, canOrder: false });\n      |                                  ^\n  324 |   // (b)(c) 보유 20,000P: 한도 9,999(쿠폰 할인 0 기준) 경계\n  325 |   await t.reset();\n  326 |   await t.price(15, 19999);\n    at C:\\Users\\kjo19\\ai-qa-regression\\tests\\v2.spec.ts:323:34"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-09T06:08:29.962Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\kjo19\\ai-qa-regression\\reports\\7\\selected-20261209-150754\\test-results\\v2-TC-ORD-032-주문서-계산-quote-에서-쿠폰-오류와-포인트-오류가-겹칠-때-표시-chromium\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\Users\\kjo19\\ai-qa-regression\\reports\\7\\selected-20261209-150754\\test-results\\v2-TC-ORD-032-주문서-계산-quote-에서-쿠폰-오류와-포인트-오류가-겹칠-때-표시-chromium\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\kjo19\\ai-qa-regression\\tests\\v2.spec.ts",
+                    "column": 34,
+                    "line": 323
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "9f5cea1cd63f4d778102-5a331d8e46862383a716",
+          "file": "v2.spec.ts",
+          "line": 315,
+          "column": 1
+        },
+        {
+          "title": "TC-CNL-013 쿠폰·포인트를 함께 쓴 주문 취소 → 둘 다 복원",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 9,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 86,
+                  "error": {
+                    "message": "Error: (a) 취소 뒤 보유\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m5000\u001b[39m\nReceived: \u001b[31m0\u001b[39m",
+                    "stack": "Error: (a) 취소 뒤 보유\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m5000\u001b[39m\nReceived: \u001b[31m0\u001b[39m\n    at C:\\Users\\kjo19\\ai-qa-regression\\tests\\v2.spec.ts:352:36",
+                    "location": {
+                      "file": "C:\\Users\\kjo19\\ai-qa-regression\\tests\\v2.spec.ts",
+                      "column": 36,
+                      "line": 352
+                    },
+                    "snippet": "  350 |   expect((await detail(n, o.orderNo)).statusLabel, '(a) 상태').toBe('취소됨');\n  351 |   me = await n.me();\n> 352 |   expect(me.points, '(a) 취소 뒤 보유').toBe(5000);\n      |                                    ^\n  353 |   expect(me.coupons.find((c: any) => c.id === 1)?.statusLabel, '(a) 취소 뒤 쿠폰').toBe('사용 가능');\n  354 |   expect((await n.product(6)).body.stock, '(a) 취소 뒤 재고').toBe(100);\n  355 |   const again = await n.buy([[6, 4]], { couponId: 1, points: '5000' });"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\kjo19\\ai-qa-regression\\tests\\v2.spec.ts",
+                        "column": 36,
+                        "line": 352
+                      },
+                      "message": "Error: (a) 취소 뒤 보유\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m5000\u001b[39m\nReceived: \u001b[31m0\u001b[39m\n\n  350 |   expect((await detail(n, o.orderNo)).statusLabel, '(a) 상태').toBe('취소됨');\n  351 |   me = await n.me();\n> 352 |   expect(me.points, '(a) 취소 뒤 보유').toBe(5000);\n      |                                    ^\n  353 |   expect(me.coupons.find((c: any) => c.id === 1)?.statusLabel, '(a) 취소 뒤 쿠폰').toBe('사용 가능');\n  354 |   expect((await n.product(6)).body.stock, '(a) 취소 뒤 재고').toBe(100);\n  355 |   const again = await n.buy([[6, 4]], { couponId: 1, points: '5000' });\n    at C:\\Users\\kjo19\\ai-qa-regression\\tests\\v2.spec.ts:352:36"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-09T06:08:30.297Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\kjo19\\ai-qa-regression\\reports\\7\\selected-20261209-150754\\test-results\\v2-TC-CNL-013-쿠폰·포인트를-함께-쓴-주문-취소-→-둘-다-복원-chromium\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\Users\\kjo19\\ai-qa-regression\\reports\\7\\selected-20261209-150754\\test-results\\v2-TC-CNL-013-쿠폰·포인트를-함께-쓴-주문-취소-→-둘-다-복원-chromium\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\kjo19\\ai-qa-regression\\tests\\v2.spec.ts",
+                    "column": 36,
+                    "line": 352
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "9f5cea1cd63f4d778102-d63dd318406bd41a698a",
+          "file": "v2.spec.ts",
+          "line": 340,
+          "column": 1
+        },
+        {
+          "title": "TC-CNL-014 쿠폰·포인트를 함께 쓴 주문의 완료·상세·취소 확인창·내 정보 표시(화면)",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 10,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 5347,
+                  "error": {
+                    "message": "Error: 4) 보유 포인트\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('#my-points')\nExpected: \u001b[32m\"\u001b[7m5,00\u001b[27m0P\"\u001b[39m\nReceived: \u001b[31m\"0P\"\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - 4) 보유 포인트 locator('#my-points') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('#my-points')\u001b[22m\n\u001b[2m    14 × locator resolved to <strong id=\"my-points\">0P</strong>\u001b[22m\n\u001b[2m       - unexpected value \"0P\"\u001b[22m\n",
+                    "stack": "Error: 4) 보유 포인트\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('#my-points')\nExpected: \u001b[32m\"\u001b[7m5,00\u001b[27m0P\"\u001b[39m\nReceived: \u001b[31m\"0P\"\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - 4) 보유 포인트 locator('#my-points') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('#my-points')\u001b[22m\n\u001b[2m    14 × locator resolved to <strong id=\"my-points\">0P</strong>\u001b[22m\n\u001b[2m       - unexpected value \"0P\"\u001b[22m\n\n    at C:\\Users\\kjo19\\ai-qa-regression\\tests\\v2.spec.ts:398:57",
+                    "location": {
+                      "file": "C:\\Users\\kjo19\\ai-qa-regression\\tests\\v2.spec.ts",
+                      "column": 57,
+                      "line": 398
+                    },
+                    "snippet": "  396 |   await expect.poll(async () => (await detail(ui, o.orderNo)).statusLabel, { message: '4) 상태' }).toBe('취소됨');\n  397 |   await page.goto('/#/me');\n> 398 |   await expect(page.locator('#my-points'), '4) 보유 포인트').toHaveText('5,000P');\n      |                                                         ^\n  399 |   const me = await ui.me();\n  400 |   const idx = me.coupons.findIndex((c: any) => c.id === 1);\n  401 |   expect(idx, '4) 정액 쿠폰 보유').toBeGreaterThanOrEqual(0);"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\kjo19\\ai-qa-regression\\tests\\v2.spec.ts",
+                        "column": 57,
+                        "line": 398
+                      },
+                      "message": "Error: 4) 보유 포인트\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('#my-points')\nExpected: \u001b[32m\"\u001b[7m5,00\u001b[27m0P\"\u001b[39m\nReceived: \u001b[31m\"0P\"\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - 4) 보유 포인트 locator('#my-points') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('#my-points')\u001b[22m\n\u001b[2m    14 × locator resolved to <strong id=\"my-points\">0P</strong>\u001b[22m\n\u001b[2m       - unexpected value \"0P\"\u001b[22m\n\n\n  396 |   await expect.poll(async () => (await detail(ui, o.orderNo)).statusLabel, { message: '4) 상태' }).toBe('취소됨');\n  397 |   await page.goto('/#/me');\n> 398 |   await expect(page.locator('#my-points'), '4) 보유 포인트').toHaveText('5,000P');\n      |                                                         ^\n  399 |   const me = await ui.me();\n  400 |   const idx = me.coupons.findIndex((c: any) => c.id === 1);\n  401 |   expect(idx, '4) 정액 쿠폰 보유').toBeGreaterThanOrEqual(0);\n    at C:\\Users\\kjo19\\ai-qa-regression\\tests\\v2.spec.ts:398:57"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-09T06:08:30.736Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\kjo19\\ai-qa-regression\\reports\\7\\selected-20261209-150754\\test-results\\v2-TC-CNL-014-쿠폰·포인트를-함께-쓴-주문의-완료·상세·취소-확인창·내-정보-표시-화면--chromium\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\kjo19\\ai-qa-regression\\reports\\7\\selected-20261209-150754\\test-results\\v2-TC-CNL-014-쿠폰·포인트를-함께-쓴-주문의-완료·상세·취소-확인창·내-정보-표시-화면--chromium\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\Users\\kjo19\\ai-qa-regression\\reports\\7\\selected-20261209-150754\\test-results\\v2-TC-CNL-014-쿠폰·포인트를-함께-쓴-주문의-완료·상세·취소-확인창·내-정보-표시-화면--chromium\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\kjo19\\ai-qa-regression\\tests\\v2.spec.ts",
+                    "column": 57,
+                    "line": 398
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "9f5cea1cd63f4d778102-89d5a58bc0ebc5b1751a",
+          "file": "v2.spec.ts",
+          "line": 371,
+          "column": 1
+        },
+        {
+          "title": "TC-CNL-015 쿠폰·포인트를 함께 쓴 주문을 다시 취소해도 한 번만 복원",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 11,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 69,
+                  "error": {
+                    "message": "Error: 2) 보유\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m5000\u001b[39m\nReceived: \u001b[31m0\u001b[39m",
+                    "stack": "Error: 2) 보유\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m5000\u001b[39m\nReceived: \u001b[31m0\u001b[39m\n    at C:\\Users\\kjo19\\ai-qa-regression\\tests\\v2.spec.ts:415:30",
+                    "location": {
+                      "file": "C:\\Users\\kjo19\\ai-qa-regression\\tests\\v2.spec.ts",
+                      "column": 30,
+                      "line": 415
+                    },
+                    "snippet": "  413 |   expect(x.body.error, '1)').toBe(E_DONE);\n  414 |   const me = await n.me();\n> 415 |   expect(me.points, '2) 보유').toBe(5000);\n      |                              ^\n  416 |   const fixed = me.coupons.filter((c: any) => c.id === 1);\n  417 |   expect(fixed.length, '2) 정액 쿠폰 1장').toBe(1);\n  418 |   expect(fixed[0].statusLabel, '2) 정액 쿠폰 상태').toBe('사용 가능');"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\kjo19\\ai-qa-regression\\tests\\v2.spec.ts",
+                        "column": 30,
+                        "line": 415
+                      },
+                      "message": "Error: 2) 보유\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m5000\u001b[39m\nReceived: \u001b[31m0\u001b[39m\n\n  413 |   expect(x.body.error, '1)').toBe(E_DONE);\n  414 |   const me = await n.me();\n> 415 |   expect(me.points, '2) 보유').toBe(5000);\n      |                              ^\n  416 |   const fixed = me.coupons.filter((c: any) => c.id === 1);\n  417 |   expect(fixed.length, '2) 정액 쿠폰 1장').toBe(1);\n  418 |   expect(fixed[0].statusLabel, '2) 정액 쿠폰 상태').toBe('사용 가능');\n    at C:\\Users\\kjo19\\ai-qa-regression\\tests\\v2.spec.ts:415:30"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-09T06:08:36.536Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\kjo19\\ai-qa-regression\\reports\\7\\selected-20261209-150754\\test-results\\v2-TC-CNL-015-쿠폰·포인트를-함께-쓴-주문을-다시-취소해도-한-번만-복원-chromium\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\Users\\kjo19\\ai-qa-regression\\reports\\7\\selected-20261209-150754\\test-results\\v2-TC-CNL-015-쿠폰·포인트를-함께-쓴-주문을-다시-취소해도-한-번만-복원-chromium\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\kjo19\\ai-qa-regression\\tests\\v2.spec.ts",
+                    "column": 30,
+                    "line": 415
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "9f5cea1cd63f4d778102-3446fd0099888b0de753",
+          "file": "v2.spec.ts",
+          "line": 407,
+          "column": 1
+        },
+        {
+          "title": "TC-COM-003 계산 예시 1: 합계 40,000 + 정액 쿠폰 + 포인트 전액",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 12,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 47,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-09T06:08:36.895Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9f5cea1cd63f4d778102-2a5d2e99b65d9d15da5b",
+          "file": "v2.spec.ts",
+          "line": 438,
+          "column": 1
+        },
+        {
+          "title": "TC-COM-004 계산 예시 2: 합계 39,999 + 정률 쿠폰 + 포인트 전액",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 12,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 26,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-09T06:08:36.957Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9f5cea1cd63f4d778102-c7afb95f1c22b05a849c",
+          "file": "v2.spec.ts",
+          "line": 445,
+          "column": 1
+        },
+        {
+          "title": "TC-COM-005 계산 예시 3: 합계 35,000 + 포인트 1,000(v1.1에서는 무료 배송)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 12,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 18,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-09T06:08:36.986Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9f5cea1cd63f4d778102-3c3d068a1415418a863b",
+          "file": "v2.spec.ts",
+          "line": 453,
+          "column": 1
+        },
+        {
+          "title": "TC-COM-006 계산 예시 4: 합계 60,000 + 정률 쿠폰(최대 할인) + 포인트 전액",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 12,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 21,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-09T06:08:37.009Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9f5cea1cd63f4d778102-67b625da2086a63ae1c4",
+          "file": "v2.spec.ts",
+          "line": 464,
+          "column": 1
+        },
+        {
+          "title": "TC-COM-007 계산 예시 5: 합계 20,000, 포인트 10,000 입력 후 정액 쿠폰 선택",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 12,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 42,
+                  "error": {
+                    "message": "Error: 3) 주문\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: >= \u001b[32m400\u001b[39m\nReceived:    \u001b[31m201\u001b[39m",
+                    "stack": "Error: 3) 주문\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: >= \u001b[32m400\u001b[39m\nReceived:    \u001b[31m201\u001b[39m\n    at C:\\Users\\kjo19\\ai-qa-regression\\tests\\v2.spec.ts:483:29",
+                    "location": {
+                      "file": "C:\\Users\\kjo19\\ai-qa-regression\\tests\\v2.spec.ts",
+                      "column": 29,
+                      "line": 483
+                    },
+                    "snippet": "  481 |     .toEqual({ d: 3000, limit: 8500, err: E_LIMIT, canOrder: false, p: 0, total: 20000 });\n  482 |   const o = await n.order(co.token, 1, '10000');\n> 483 |   expect(o.status, '3) 주문').toBeGreaterThanOrEqual(400);\n      |                             ^\n  484 |   expect(o.body.error, '3) 주문').toBe(O_PT_LIMIT);\n  485 |   await unchanged(n, '3)', 50000, 1, null);\n  486 | });"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\kjo19\\ai-qa-regression\\tests\\v2.spec.ts",
+                        "column": 29,
+                        "line": 483
+                      },
+                      "message": "Error: 3) 주문\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: >= \u001b[32m400\u001b[39m\nReceived:    \u001b[31m201\u001b[39m\n\n  481 |     .toEqual({ d: 3000, limit: 8500, err: E_LIMIT, canOrder: false, p: 0, total: 20000 });\n  482 |   const o = await n.order(co.token, 1, '10000');\n> 483 |   expect(o.status, '3) 주문').toBeGreaterThanOrEqual(400);\n      |                             ^\n  484 |   expect(o.body.error, '3) 주문').toBe(O_PT_LIMIT);\n  485 |   await unchanged(n, '3)', 50000, 1, null);\n  486 | });\n    at C:\\Users\\kjo19\\ai-qa-regression\\tests\\v2.spec.ts:483:29"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-09T06:08:37.038Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\kjo19\\ai-qa-regression\\reports\\7\\selected-20261209-150754\\test-results\\v2-TC-COM-007-계산-예시-5-합계-20-000-포인트-10-000-입력-후-정액-쿠폰-선택-chromium\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\Users\\kjo19\\ai-qa-regression\\reports\\7\\selected-20261209-150754\\test-results\\v2-TC-COM-007-계산-예시-5-합계-20-000-포인트-10-000-입력-후-정액-쿠폰-선택-chromium\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\kjo19\\ai-qa-regression\\tests\\v2.spec.ts",
+                    "column": 29,
+                    "line": 483
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "9f5cea1cd63f4d778102-fcca8bd591332b016de3",
+          "file": "v2.spec.ts",
+          "line": 471,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-09T06:07:54.540Z",
+    "duration": 42741.825,
+    "expected": 83,
+    "skipped": 0,
+    "unexpected": 13,
+    "flaky": 0
+  }
+}

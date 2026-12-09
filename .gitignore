@@ -3,6 +3,8 @@ node_modules/
 
 # Playwright 실행 결과 (정리 문서는 docs/에 둔다)
 test-results/
+# 보관한 실행 기록의 실패 증거(스크린샷·trace)는 커밋한다
+!docs/runs/*/test-results/
 playwright-report/
 reports/
 

@@ -1,0 +1,17 @@
+# 7단계 탐색 테스트 출력 발췌 (2026-12-09 15:23, mini-shop v2 태그 v2 = 26b81b8, TEST_MODE=1, 포트 3000)
+# 원본: docs/runs/7-explore/explore7-out.txt (스크립트 docs/runs/7-explore/explore7.mjs). 선정 회귀 결과와 별개
+## X1 적립 예정 포인트(earnPoints)
+- 많음 50,000P, id10×2(30,000), 쿠폰 없음
+  - points "": {"d":0,"p":0,"fee":3000,"total":33000,"earn":300,"limit":15000,"cErr":null,"pErr":null,"canOrder":true,"remain":0}
+  - points "1000": {"d":0,"p":1000,"fee":3000,"total":32000,"earn":290,"limit":15000,"cErr":null,"pErr":null,"canOrder":true,"remain":0}
+  - points "1001": {"d":0,"p":1001,"fee":3000,"total":31999,"earn":290,"limit":15000,"cErr":null,"pErr":null,"canOrder":true,"remain":0}
+  - points "1050": {"d":0,"p":1050,"fee":3000,"total":31950,"earn":290,"limit":15000,"cErr":null,"pErr":null,"canOrder":true,"remain":0}
+  - points "1500": {"d":0,"p":1500,"fee":3000,"total":31500,"earn":285,"limit":15000,"cErr":null,"pErr":null,"canOrder":true,"remain":0}
+  - points "1999": {"d":0,"p":1999,"fee":3000,"total":31001,"earn":281,"limit":15000,"cErr":null,"pErr":null,"canOrder":true,"remain":0}
+  - points "2000": {"d":0,"p":2000,"fee":3000,"total":31000,"earn":280,"limit":15000,"cErr":null,"pErr":null,"canOrder":true,"remain":0}
+  - points "2001": {"d":0,"p":2001,"fee":3000,"total":30999,"earn":280,"limit":15000,"cErr":null,"pErr":null,"canOrder":true,"remain":0}
+- 일반 50,000P, id6×4(20,000), 정액 쿠폰
+  - points "1000": {"d":3000,"p":1000,"fee":3000,"total":19000,"earn":160,"limit":8500,"cErr":null,"pErr":null,"canOrder":true,"remain":10000}
+  - points "1001": {"d":3000,"p":1001,"fee":3000,"total":18999,"earn":160,"limit":8500,"cErr":null,"pErr":null,"canOrder":true,"remain":10000}
+  - points "1500": {"d":3000,"p":1500,"fee":3000,"total":18500,"earn":155,"limit":8500,"cErr":null,"pErr":null,"canOrder":true,"remain":10000}
+  - points "1999": {"d":3000,"p":1999,"fee":3000,"total":18001,"earn":151,"limit":8500,"cErr":null,"pErr":null,"canOrder":true,"remain":10000}

@@ -1,0 +1,6 @@
+# 7단계 탐색 테스트 출력 발췌 (2026-12-09 15:23, mini-shop v2 태그 v2 = 26b81b8, TEST_MODE=1, 포트 3000)
+# 원본: docs/runs/7-explore/explore7-out.txt (스크립트 docs/runs/7-explore/explore7.mjs). 선정 회귀 결과와 별개
+## X5 QV-01 (b)(c)
+- 합계 19,999 + 정액(미달), 보유 20,000, points 9999: {"d":0,"p":9999,"fee":3000,"total":13000,"earn":100,"limit":9999,"cErr":"최소 주문 금액 미달","pErr":null,"canOrder":false,"remain":10001}
+- 합계 19,999 + 정액(미달), 보유 20,000, points 10000: {"d":0,"p":0,"fee":3000,"total":22999,"earn":199,"limit":9999,"cErr":"최소 주문 금액 미달","pErr":"사용 한도 초과","canOrder":false,"remain":10001}
+- 같은 값 10000으로 주문: 400 쿠폰을 사용할 수 없습니다 (최소 주문 금액 미달)

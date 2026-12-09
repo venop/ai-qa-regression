@@ -1,0 +1,7 @@
+# 7단계 탐색 테스트 출력 발췌 (2026-12-09 15:23, mini-shop v2 태그 v2 = 26b81b8, TEST_MODE=1, 포트 3000)
+# 원본: docs/runs/7-explore/explore7-out.txt (스크립트 docs/runs/7-explore/explore7.mjs). 선정 회귀 결과와 별개
+## X2 주문 API 포인트 한도(쿠폰 사용)
+- 합계 40,000 + 정액, points 18501: quote {"limit":18500,"pErr":"사용 한도 초과","canOrder":false} → 주문 201 {"p":18501,"total":18499}
+- 합계 40,000 + 정액, points 20000: quote {"limit":18500,"pErr":"사용 한도 초과","canOrder":false} → 주문 201 {"p":20000,"total":17000}
+- 합계 40,000 + 정액, points 20001: quote {"limit":18500,"pErr":"사용 한도 초과","canOrder":false} → 주문 400 포인트를 사용할 수 없습니다 (사용 한도 초과)
+- 합계 40,000, 쿠폰 없음, points 20001 → 주문 400 포인트를 사용할 수 없습니다 (사용 한도 초과)

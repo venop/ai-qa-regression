@@ -1,0 +1,799 @@
+
+Running 96 tests using 1 worker
+
+  ✓   1 [chromium] › tests\cancel.spec.ts:7:1 › TC-CNL-001 결제 완료 주문 취소 → 재고·쿠폰 복원 (49ms)
+  ✓   2 [chromium] › tests\cancel.spec.ts:16:1 › TC-CNL-002 포인트 사용 주문 취소 → 포인트 복원 (24ms)
+  ✓   3 [chromium] › tests\cancel.spec.ts:24:1 › TC-CNL-003 재고 1 상품 주문 취소 → 품절 해제 (19ms)
+  ✓   4 [chromium] › tests\cancel.spec.ts:34:1 › TC-CNL-004 취소 가능 시간 경계 167:59:59 / 168:00:00 (35ms)
+  ✓   5 [chromium] › tests\cancel.spec.ts:61:1 › TC-CNL-006 취소된 주문 다시 취소 (358ms)
+  ✓   6 [chromium] › tests\cancel.spec.ts:75:1 › TC-CNL-007 취소 동시 요청(연타 API) (303ms)
+  ✓   7 [chromium] › tests\cancel.spec.ts:104:1 › TC-CNL-008 취소 확인 버튼 연타(화면) (671ms)
+  ✓   8 [chromium] › tests\cancel.spec.ts:147:1 › TC-CNL-009 취소 전 복원 내용 확인창 (272ms)
+  ✓   9 [chromium] › tests\cancel.spec.ts:169:1 › TC-CNL-010 만료된 쿠폰 복원 안내 (160ms)
+  ✓  10 [chromium] › tests\cart.spec.ts:131:1 › TC-CART-012 수량 변경 시 상품 합계 즉시 재계산 (141ms)
+  ✓  11 [chromium] › tests\cart.spec.ts:185:1 › TC-CART-016 상품 합계 계산과 무료 배송 안내 (128ms)
+  ✓  12 [chromium] › tests\coupon.spec.ts:11:1 › TC-CPN-001 정액 쿠폰 최소 주문 금액 경계 19,000/20,000/21,000 (25ms)
+  ✓  13 [chromium] › tests\coupon.spec.ts:24:1 › TC-CPN-002 최소 주문 금액에 배송비를 넣지 않음 (22ms)
+  ✓  14 [chromium] › tests\coupon.spec.ts:38:1 › TC-CPN-003 정률 쿠폰 최소 주문 금액 경계 29,000/30,000/31,000 (22ms)
+  ✓  15 [chromium] › tests\coupon.spec.ts:50:1 › TC-CPN-004 정률 최대 할인 경계 49,000/50,000/51,000 (24ms)
+  ✓  16 [chromium] › tests\coupon.spec.ts:60:1 › TC-CPN-005 주문서 쿠폰 목록: 못 쓰는 쿠폰은 흐리게·이유 표시 (169ms)
+  ✓  17 [chromium] › tests\coupon.spec.ts:93:1 › TC-CPN-007 쿠폰은 1장만 선택 (328ms)
+  ✓  18 [chromium] › tests\coupon.spec.ts:142:1 › TC-CPN-010 주문서를 연 뒤 만료되면 주문 거절 (23ms)
+  ✓  19 [chromium] › tests\coupon.spec.ts:158:1 › TC-CPN-011 사용한 쿠폰은 보유 목록에서 사라짐 (130ms)
+  ✓  20 [chromium] › tests\coupon.spec.ts:173:1 › TC-CPN-012 주문 취소 시 쿠폰 복원(만료 전) (22ms)
+  ✓  21 [chromium] › tests\coupon.spec.ts:183:1 › TC-CPN-013 만료일이 지난 뒤 취소하면 "기간 만료"로 돌아오고 쓸 수 없음 (24ms)
+  ✓  22 [chromium] › tests\coupon.spec.ts:228:1 › TC-CPN-016 정액 쿠폰 최소 주문 금액 1원 경계 19,999/20,000/20,001 (31ms)
+  ✓  23 [chromium] › tests\coupon.spec.ts:241:1 › TC-CPN-017 정률 쿠폰 최소 주문 금액 1원 경계 29,999/30,000/30,001 (30ms)
+  ✓  24 [chromium] › tests\coupon.spec.ts:255:1 › TC-CPN-018 정률 할인 버림(소수 0.5 이상) (34ms)
+  ✓  25 [chromium] › tests\coupon.spec.ts:271:1 › TC-CPN-019 정률 최대 할인 1원 경계 49,999/50,000/50,001 (30ms)
+  ✓  26 [chromium] › tests\history.spec.ts:6:1 › TC-HIS-001 주문 목록 최신순·표시 항목 (186ms)
+  ✓  27 [chromium] › tests\history.spec.ts:62:1 › TC-HIS-005 주문 상세는 주문 당시 값을 유지 (21ms)
+  ✓  28 [chromium] › tests\login.spec.ts:12:1 › TC-LGN-001 직접 로그인하면 상품 목록으로 이동 (218ms)
+  ✓  29 [chromium] › tests\misc.spec.ts:4:1 › TC-ME-001 보유 포인트·쿠폰 목록과 상태 (139ms)
+  ✓  30 [chromium] › tests\misc.spec.ts:32:1 › TC-COM-001 결제 금액 공식 조합 (48ms)
+  ✓  31 [chromium] › tests\misc.spec.ts:56:1 › TC-COM-002 화면 금액 = API 금액 (357ms)
+  ✓  32 [chromium] › tests\orders.spec.ts:10:1 › TC-ORD-001 주문서 금액 항목 표시 (141ms)
+  ✓  33 [chromium] › tests\orders.spec.ts:19:1 › TC-ORD-002 쿠폰·포인트를 바꾸면 모든 항목 재계산 (310ms)
+  ✓  34 [chromium] › tests\orders.spec.ts:39:1 › TC-ORD-003 주문서를 연 뒤 재고 부족 → 거절, 아무것도 바뀌지 않음 (22ms)
+  ✓  35 [chromium] › tests\orders.spec.ts:97:1 › TC-ORD-007 실패가 겹치면 장바구니 변경이 재고 부족보다 먼저 (16ms)
+  ✓  36 [chromium] › tests\orders.spec.ts:108:1 › TC-ORD-008 재고 부족이 쿠폰보다 먼저 (19ms)
+  ✓  37 [chromium] › tests\orders.spec.ts:129:1 › TC-ORD-009 동시 주문: 재고 1, 두 계정 → 하나만 성공 (345ms)
+  ✓  38 [chromium] › tests\orders.spec.ts:230:1 › TC-ORD-012 주문 완료 시 재고·쿠폰·포인트·장바구니가 한 번에 처리 (31ms)
+  ✓  39 [chromium] › tests\orders.spec.ts:394:1 › TC-ORD-021 같은 토큰 재요청에 다른 쿠폰·포인트 값 (18ms)
+  ✓  40 [chromium] › tests\orders.spec.ts:469:1 › TC-ORD-025 구매 확정 경계 167:59:59 / 168:00:00 / 168:00:01 (26ms)
+  ✓  41 [chromium] › tests\orders.spec.ts:517:1 › TC-ORD-028 취소된 주문은 168시간이 지나도 확정·적립 안 됨 (20ms)
+  ✓  42 [chromium] › tests\orders.spec.ts:539:1 › TC-ORD-030 주문 완료 화면 표시 (247ms)
+  ✓  43 [chromium] › tests\points.spec.ts:17:1 › TC-PNT-001 최소 사용 경계 999/1,000/1,001 (26ms)
+  ✓  44 [chromium] › tests\points.spec.ts:35:1 › TC-PNT-002 보유 포인트 경계 2,999/3,000/3,001(보유 3,000) (30ms)
+  ✓  45 [chromium] › tests\points.spec.ts:54:1 › TC-PNT-003 사용 한도 50% 경계 9,999/10,000/10,001 (33ms)
+  ✓  46 [chromium] › tests\points.spec.ts:87:1 › TC-PNT-004 전액 사용: 보유 < 한도 (199ms)
+  ✓  47 [chromium] › tests\points.spec.ts:95:1 › TC-PNT-005 전액 사용: 보유 > 한도 (210ms)
+  ✓  48 [chromium] › tests\points.spec.ts:113:1 › TC-PNT-007 전액 사용 값이 1,000 미만 (296ms)
+  ✓  49 [chromium] › tests\points.spec.ts:129:1 › TC-PNT-008 한도가 최소값과 같을 때(상품 합계 2,000) (275ms)
+  ✓  50 [chromium] › tests\points.spec.ts:142:1 › TC-PNT-009 범위 밖 입력 시 주문하기 비활성·이유 표시(화면) (200ms)
+  ✘  51 [chromium] › tests\points.spec.ts:164:1 › TC-PNT-010 오류가 여러 개면 하나만, 정해진 순서로 (53ms)
+  ✓  52 [chromium] › tests\points.spec.ts:174:1 › TC-PNT-011 소수·음수·문자 입력 (44ms)
+  ✓  53 [chromium] › tests\points.spec.ts:184:1 › TC-PNT-012 빈칸·0은 사용 안 함 (28ms)
+  ✓  54 [chromium] › tests\points.spec.ts:199:1 › TC-PNT-013 쉼표·공백·앞자리 0이 들어간 입력 (23ms)
+  ✓  55 [chromium] › tests\points.spec.ts:215:1 › TC-PNT-014 화면에서 쿠폰 선택과 포인트 입력이 서로 비활성화되지 않음(B-06 삭제) (285ms)
+  ✓  56 [chromium] › tests\points.spec.ts:235:1 › TC-PNT-015 서버: 쿠폰과 포인트를 함께 보내면 둘 다 적용(B-06 삭제) (39ms)
+  ✓  57 [chromium] › tests\points.spec.ts:265:1 › TC-PNT-016 쿠폰·포인트를 함께 보내도 재확인은 장바구니 변경이 먼저 (20ms)
+  ✘  58 [chromium] › tests\points.spec.ts:279:1 › TC-PNT-017 적립 예정 포인트: 포인트 사용분 빼고 1% 버림 (126ms)
+  ✓  59 [chromium] › tests\points.spec.ts:290:1 › TC-PNT-018 적립 예정 포인트: 쿠폰 할인 빼고, 배송비 제외 (40ms)
+  ✓  60 [chromium] › tests\points.spec.ts:298:1 › TC-PNT-019 주문 시에는 적립하지 않음 (144ms)
+  ✓  61 [chromium] › tests\points.spec.ts:308:1 › TC-PNT-020 주문서를 연 뒤 보유 포인트가 줄면 주문 거절 (26ms)
+  ✓  62 [chromium] › tests\points.spec.ts:322:1 › TC-PNT-021 포인트 한도 50% 1원 경계·버림 19,999/20,000/20,001 (43ms)
+  ✓  63 [chromium] › tests\points.spec.ts:344:1 › TC-PNT-022 전액 사용 1원 경계 19,999/20,000/20,001 (327ms)
+  ✓  64 [chromium] › tests\points.spec.ts:357:1 › TC-PNT-023 한도가 최소 1,000P와 만나는 곳 1,999/2,000/2,001 (514ms)
+  ✓  65 [chromium] › tests\points.spec.ts:385:1 › TC-PNT-024 적립 1% 버림 경계 99/100/10,099 (31ms)
+  ✓  66 [chromium] › tests\products.spec.ts:6:1 › TC-PRD-001 상품 20개·카테고리 3개·기본 등록순 (10ms)
+  ✓  67 [chromium] › tests\products.spec.ts:39:1 › TC-PRD-005 이름순(오름차순, 한글 먼저 가나다 → 영문 ABC) (10ms)
+  ✓  68 [chromium] › tests\shipping.spec.ts:8:1 › TC-SHP-001 무료 배송 경계 29,000/30,000/31,000 (21ms)
+  ✓  69 [chromium] › tests\shipping.spec.ts:17:1 › TC-SHP-002 기준은 할인 전 상품 합계(쿠폰) (18ms)
+  ✓  70 [chromium] › tests\shipping.spec.ts:28:1 › TC-SHP-003 기준은 할인 전 상품 합계(포인트) (14ms)
+  ✘  71 [chromium] › tests\shipping.spec.ts:39:1 › TC-SHP-004 무료 배송까지 남은 금액 안내 경계 (5.2s)
+  ✘  72 [chromium] › tests\shipping.spec.ts:50:1 › TC-SHP-005 쿠폰을 써도 안내는 상품 합계 기준 (5.3s)
+  ✓  73 [chromium] › tests\shipping.spec.ts:66:1 › TC-SHP-006 무료 배송 1원 경계 29,999/30,000/30,001 (64ms)
+  ✘  74 [chromium] › tests\shipping.spec.ts:80:1 › TC-SHP-007 무료 배송 안내 1원 경계(쿠폰 적용 포함) (5.2s)
+  ✓  75 [chromium] › tests\shipping.spec.ts:101:1 › TC-SHP-008 할인 뒤 금액이 기준선을 넘나들어도 배송비는 할인 전 상품 합계 기준 (91ms)
+  ✓  76 [chromium] › tests\v2.spec.ts:41:1 › TC-CART-023 장바구니를 돌려주는 API의 무료 배송 안내 문구 (19ms)
+  ✓  77 [chromium] › tests\v2.spec.ts:59:1 › TC-CPN-020 쿠폰 최소 주문 금액 1원 경계와 포인트 동시 사용 (61ms)
+  ✘  78 [chromium] › tests\v2.spec.ts:87:1 › TC-PNT-025 쿠폰 할인 후 포인트 한도 1원 경계·버림(정액) (51ms)
+  ✓  79 [chromium] › tests\v2.spec.ts:116:1 › TC-PNT-026 정률 쿠폰 할인 버림과 포인트 한도 (67ms)
+  ✘  80 [chromium] › tests\v2.spec.ts:138:1 › TC-PNT-027 포인트 최소 1,000P 경계 999/1,000/1,001과 쿠폰 동시 사용 (67ms)
+  ✓  81 [chromium] › tests\v2.spec.ts:159:1 › TC-PNT-028 쿠폰을 고른 뒤 전액 사용(화면) (308ms)
+  ✓  82 [chromium] › tests\v2.spec.ts:174:1 › TC-PNT-029 포인트 입력 뒤 쿠폰 선택·변경 시 한도 재계산(화면) (575ms)
+  ✓  83 [chromium] › tests\v2.spec.ts:221:1 › TC-PNT-030 적립 예정 포인트: 쿠폰·포인트를 함께 빼고 1% 버림, 구매 확정 때 적립 (25ms)
+  ✓  84 [chromium] › tests\v2.spec.ts:235:1 › TC-SHP-009 무료 배송 40,000 1원 경계 39,999/40,000/40,001 (31ms)
+  ✘  85 [chromium] › tests\v2.spec.ts:249:1 › TC-SHP-010 무료 배송 안내 40,000 1원 경계(화면) (5.2s)
+  ✓  86 [chromium] › tests\v2.spec.ts:263:1 › TC-SHP-011 쿠폰·포인트를 함께 써서 할인 뒤 금액이 40,000 아래여도 배송비는 할인 전 상품 합계 기준 (53ms)
+  ✓  87 [chromium] › tests\v2.spec.ts:279:1 › TC-ORD-031 재확인에서 쿠폰이 실패하면 쿠폰 오류만 표시 (56ms)
+  ✘  88 [chromium] › tests\v2.spec.ts:315:1 › TC-ORD-032 주문서 계산(quote)에서 쿠폰 오류와 포인트 오류가 겹칠 때 표시 (41ms)
+  ✘  89 [chromium] › tests\v2.spec.ts:340:1 › TC-CNL-013 쿠폰·포인트를 함께 쓴 주문 취소 → 둘 다 복원 (86ms)
+  ✘  90 [chromium] › tests\v2.spec.ts:371:1 › TC-CNL-014 쿠폰·포인트를 함께 쓴 주문의 완료·상세·취소 확인창·내 정보 표시(화면) (5.3s)
+  ✘  91 [chromium] › tests\v2.spec.ts:407:1 › TC-CNL-015 쿠폰·포인트를 함께 쓴 주문을 다시 취소해도 한 번만 복원 (69ms)
+  ✓  92 [chromium] › tests\v2.spec.ts:438:1 › TC-COM-003 계산 예시 1: 합계 40,000 + 정액 쿠폰 + 포인트 전액 (47ms)
+  ✓  93 [chromium] › tests\v2.spec.ts:445:1 › TC-COM-004 계산 예시 2: 합계 39,999 + 정률 쿠폰 + 포인트 전액 (26ms)
+  ✓  94 [chromium] › tests\v2.spec.ts:453:1 › TC-COM-005 계산 예시 3: 합계 35,000 + 포인트 1,000(v1.1에서는 무료 배송) (18ms)
+  ✓  95 [chromium] › tests\v2.spec.ts:464:1 › TC-COM-006 계산 예시 4: 합계 60,000 + 정률 쿠폰(최대 할인) + 포인트 전액 (21ms)
+  ✘  96 [chromium] › tests\v2.spec.ts:471:1 › TC-COM-007 계산 예시 5: 합계 20,000, 포인트 10,000 입력 후 정액 쿠폰 선택 (42ms)
+
+
+  1) [chromium] › tests\points.spec.ts:164:1 › TC-PNT-010 오류가 여러 개면 하나만, 정해진 순서로 ───────────────────
+
+    Error: (b)
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "보유 포인트 초과"
+    Received: "사용 한도 초과"
+
+      169 |   await t.points(RICH, 3000);
+      170 |   await n.fill([[15, 4]]);
+    > 171 |   expect((await q(n, '3500')).body.pointsError, '(b)').toBe(E_HELD);
+          |                                                        ^
+      172 | });
+      173 |
+      174 | test('TC-PNT-011 소수·음수·문자 입력', async ({ as }) => {
+        at C:\Users\kjo19\ai-qa-regression\tests\points.spec.ts:171:56
+
+    Error Context: reports\7\selected-20261209-150754\test-results\points-TC-PNT-010-오류가-여러-개면-하나만-정해진-순서로-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    reports\7\selected-20261209-150754\test-results\points-TC-PNT-010-오류가-여러-개면-하나만-정해진-순서로-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace reports\7\selected-20261209-150754\test-results\points-TC-PNT-010-오류가-여러-개면-하나만-정해진-순서로-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [chromium] › tests\points.spec.ts:279:1 › TC-PNT-017 적립 예정 포인트: 포인트 사용분 빼고 1% 버림 ──────────────
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 289
+    Received: 290
+
+      283 |   expect(o.shippingFee).toBe(3000);
+      284 |   expect(o.total).toBe(31950);
+    > 285 |   expect(o.earnPoints).toBe(289);
+          |                        ^
+      286 |   await page.goto(`/#/complete/${o.orderNo}`);
+      287 |   await expect(page.locator('#order-earn')).toHaveText('289P');
+      288 | });
+        at C:\Users\kjo19\ai-qa-regression\tests\points.spec.ts:285:24
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    reports\7\selected-20261209-150754\test-results\points-TC-PNT-017-적립-예정-포인트-포인트-사용분-빼고-1-버림-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: reports\7\selected-20261209-150754\test-results\points-TC-PNT-017-적립-예정-포인트-포인트-사용분-빼고-1-버림-chromium\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    reports\7\selected-20261209-150754\test-results\points-TC-PNT-017-적립-예정-포인트-포인트-사용분-빼고-1-버림-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace reports\7\selected-20261209-150754\test-results\points-TC-PNT-017-적립-예정-포인트-포인트-사용분-빼고-1-버림-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [chromium] › tests\shipping.spec.ts:39:1 › TC-SHP-004 무료 배송까지 남은 금액 안내 경계 ─────────────────────
+
+    Error: (a)
+
+    expect(locator).toContainText(expected) failed
+
+    Locator: locator('#app')
+    Timeout: 5000ms
+    Expected pattern: /(^|[^\d,])28,000원 더 담으면 무료 배송/
+    Received string:  "
+        주문서
+        주문 상품·····
+          상품가격수량금액
+          베이직 반팔 티셔츠12,000원112,000원··········
+          쿠폰
+          쿠폰과 포인트를 함께 쓸 수 있습니다. 쿠폰이 먼저 적용되고, 남은 금액에 포인트를 쓸 수 있습니다.
+           사용 안 함보유한 쿠폰이 없습니다.·················
+          포인트
+          보유 0P · 사용 한도 6,000P · 1,000P 이상부터 사용················
+            전액 사용························
+          결제 금액·······
+          상품 합계12,000원
+          쿠폰 할인-0원
+          포인트 사용-0원
+          배송비3,000원
+          결제 금액15,000원
+          적립 예정 포인트120P
+          18,000원 더 담으면 무료 배송··········
+        주문하기"
+
+    Call log:
+      - (a) locator('#app') with timeout 5000ms
+      - waiting for locator('#app')
+        14 × locator resolved to <main id="app" aria-live="polite">…</main>
+           - unexpected value "
+        주문서
+        주문 상품
+        
+          상품가격수량금액
+          베이직 반팔 티셔츠12,000원112,000원
+        
+        
+          쿠폰
+          쿠폰과 포인트를 함께 쓸 수 있습니다. 쿠폰이 먼저 적용되고, 남은 금액에 포인트를 쓸 수 있습니다.
+           사용 안 함보유한 쿠폰이 없습니다.
+          
+        
+        
+          포인트
+          보유 0P · 사용 한도 6,000P · 1,000P 이상부터 사용
+          
+            
+            전액 사용
+          
+          
+        
+        
+          결제 금액
+          
+          상품 합계12,000원
+          쿠폰 할인-0원
+          포인트 사용-0원
+          배송비3,000원
+          결제 금액15,000원
+          적립 예정 포인트120P
+          18,000원 더 담으면 무료 배송
+        
+        
+        주문하기"
+
+
+      44 |     await page.goto('/#/checkout');
+      45 |     await expect(page.locator('#amt-total'), name).toBeVisible();
+    > 46 |     await expect(page.locator('#app'), name).toContainText(text);
+         |                                              ^
+      47 |   }
+      48 | });
+      49 |
+        at C:\Users\kjo19\ai-qa-regression\tests\shipping.spec.ts:46:46
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    reports\7\selected-20261209-150754\test-results\shipping-TC-SHP-004-무료-배송까지-남은-금액-안내-경계-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: reports\7\selected-20261209-150754\test-results\shipping-TC-SHP-004-무료-배송까지-남은-금액-안내-경계-chromium\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    reports\7\selected-20261209-150754\test-results\shipping-TC-SHP-004-무료-배송까지-남은-금액-안내-경계-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace reports\7\selected-20261209-150754\test-results\shipping-TC-SHP-004-무료-배송까지-남은-금액-안내-경계-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) [chromium] › tests\shipping.spec.ts:50:1 › TC-SHP-005 쿠폰을 써도 안내는 상품 합계 기준 ─────────────────────
+
+    Error: (a)
+
+    expect(locator).toContainText(expected) failed
+
+    Locator: locator('#app')
+    Timeout: 5000ms
+    Expected pattern: /(^|[^\d,])10,000원 더 담으면 무료 배송/
+    Received string:  "
+        주문서
+        주문 상품·····
+          상품가격수량금액
+          볼캡15,000원230,000원··········
+          쿠폰
+          쿠폰과 포인트를 함께 쓸 수 있습니다. 쿠폰이 먼저 적용되고, 남은 금액에 포인트를 쓸 수 있습니다.
+           사용 안 함················
+            정액 쿠폰 · 3,000원 할인 · 최소 주문 20,000원 · 2027-12-31까지································
+            정률 쿠폰 · 10% 할인 (최대 5,000원) · 최소 주문 30,000원 · 2027-12-31까지·································
+          포인트
+          보유 5,000P · 사용 한도 13,500P · 1,000P 이상부터 사용················
+            전액 사용························
+          결제 금액·······
+          상품 합계30,000원
+          쿠폰 할인-3,000원
+          포인트 사용-0원
+          배송비3,000원
+          결제 금액30,000원
+          적립 예정 포인트270P·················
+        주문하기"
+
+    Call log:
+      - (a) locator('#app') with timeout 5000ms
+      - waiting for locator('#app')
+        14 × locator resolved to <main id="app" aria-live="polite">…</main>
+           - unexpected value "
+        주문서
+        주문 상품
+        
+          상품가격수량금액
+          볼캡15,000원230,000원
+        
+        
+          쿠폰
+          쿠폰과 포인트를 함께 쓸 수 있습니다. 쿠폰이 먼저 적용되고, 남은 금액에 포인트를 쓸 수 있습니다.
+           사용 안 함
+          
+            
+            정액 쿠폰 · 3,000원 할인 · 최소 주문 20,000원 · 2027-12-31까지
+            
+          
+          
+            
+            정률 쿠폰 · 10% 할인 (최대 5,000원) · 최소 주문 30,000원 · 2027-12-31까지
+            
+          
+          
+        
+        
+          포인트
+          보유 5,000P · 사용 한도 13,500P · 1,000P 이상부터 사용
+          
+            
+            전액 사용
+          
+          
+        
+        
+          결제 금액
+          
+          상품 합계30,000원
+          쿠폰 할인-3,000원
+          포인트 사용-0원
+          배송비3,000원
+          결제 금액30,000원
+          적립 예정 포인트270P
+          
+        
+        
+        주문하기"
+
+
+      54 |   await page.locator('#coupon-list input[name=coupon][value="2"]').check();
+      55 |   await expect(page.locator('#amt-coupon'), '(a)').toHaveText('-3,000원');
+    > 56 |   await expect(page.locator('#app'), '(a)').toContainText(notice('10,000'));
+         |                                             ^
+      57 |   await t.reset();
+      58 |   await ui.fill([[6, 4], [15, 1]]);
+      59 |   await page.goto('/#/products');
+        at C:\Users\kjo19\ai-qa-regression\tests\shipping.spec.ts:56:45
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    reports\7\selected-20261209-150754\test-results\shipping-TC-SHP-005-쿠폰을-써도-안내는-상품-합계-기준-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: reports\7\selected-20261209-150754\test-results\shipping-TC-SHP-005-쿠폰을-써도-안내는-상품-합계-기준-chromium\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    reports\7\selected-20261209-150754\test-results\shipping-TC-SHP-005-쿠폰을-써도-안내는-상품-합계-기준-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace reports\7\selected-20261209-150754\test-results\shipping-TC-SHP-005-쿠폰을-써도-안내는-상품-합계-기준-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  5) [chromium] › tests\shipping.spec.ts:80:1 › TC-SHP-007 무료 배송 안내 1원 경계(쿠폰 적용 포함) ────────────────
+
+    Error: (a)
+
+    expect(locator).toContainText(expected) failed
+
+    Locator: locator('#app')
+    Timeout: 5000ms
+    Expected pattern: /(^|[^\d,])10,001원 더 담으면 무료 배송/
+    Received string:  "
+        주문서
+        주문 상품·····
+          상품가격수량금액
+          극세사 수건29,999원129,999원··········
+          쿠폰
+          쿠폰과 포인트를 함께 쓸 수 있습니다. 쿠폰이 먼저 적용되고, 남은 금액에 포인트를 쓸 수 있습니다.
+           사용 안 함················
+            정액 쿠폰 · 3,000원 할인 · 최소 주문 20,000원 · 2027-12-31까지································
+            정률 쿠폰 · 10% 할인 (최대 5,000원) · 최소 주문 30,000원 · 2027-12-31까지
+            (최소 주문 금액 미달)························
+          포인트
+          보유 5,000P · 사용 한도 14,999P · 1,000P 이상부터 사용················
+            전액 사용························
+          결제 금액·······
+          상품 합계29,999원
+          쿠폰 할인-0원
+          포인트 사용-0원
+          배송비3,000원
+          결제 금액32,999원
+          적립 예정 포인트299P
+          1원 더 담으면 무료 배송··········
+        주문하기"
+
+    Call log:
+      - (a) locator('#app') with timeout 5000ms
+      - waiting for locator('#app')
+        14 × locator resolved to <main id="app" aria-live="polite">…</main>
+           - unexpected value "
+        주문서
+        주문 상품
+        
+          상품가격수량금액
+          극세사 수건29,999원129,999원
+        
+        
+          쿠폰
+          쿠폰과 포인트를 함께 쓸 수 있습니다. 쿠폰이 먼저 적용되고, 남은 금액에 포인트를 쓸 수 있습니다.
+           사용 안 함
+          
+            
+            정액 쿠폰 · 3,000원 할인 · 최소 주문 20,000원 · 2027-12-31까지
+            
+          
+          
+            
+            정률 쿠폰 · 10% 할인 (최대 5,000원) · 최소 주문 30,000원 · 2027-12-31까지
+            (최소 주문 금액 미달)
+          
+          
+        
+        
+          포인트
+          보유 5,000P · 사용 한도 14,999P · 1,000P 이상부터 사용
+          
+            
+            전액 사용
+          
+          
+        
+        
+          결제 금액
+          
+          상품 합계29,999원
+          쿠폰 할인-0원
+          포인트 사용-0원
+          배송비3,000원
+          결제 금액32,999원
+          적립 예정 포인트299P
+          1원 더 담으면 무료 배송
+        
+        
+        주문하기"
+
+
+      83 |   await ui.fill([[15, 1]]);
+      84 |   await page.goto('/#/checkout');
+    > 85 |   await expect(page.locator('#app'), '(a)').toContainText(notice('10,001'));
+         |                                             ^
+      86 |   await page.locator('#coupon-list input[name=coupon][value="1"]').check();
+      87 |   await expect(page.locator('#amt-coupon'), '(a) 정액').toHaveText('-3,000원');
+      88 |   await expect(page.locator('#app'), '(a) 정액').toContainText(notice('10,001'));
+        at C:\Users\kjo19\ai-qa-regression\tests\shipping.spec.ts:85:45
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    reports\7\selected-20261209-150754\test-results\shipping-TC-SHP-007-무료-배송-안내-1원-경계-쿠폰-적용-포함--chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: reports\7\selected-20261209-150754\test-results\shipping-TC-SHP-007-무료-배송-안내-1원-경계-쿠폰-적용-포함--chromium\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    reports\7\selected-20261209-150754\test-results\shipping-TC-SHP-007-무료-배송-안내-1원-경계-쿠폰-적용-포함--chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace reports\7\selected-20261209-150754\test-results\shipping-TC-SHP-007-무료-배송-안내-1원-경계-쿠폰-적용-포함--chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  6) [chromium] › tests\v2.spec.ts:87:1 › TC-PNT-025 쿠폰 할인 후 포인트 한도 1원 경계·버림(정액) ───────────────────
+
+    Error: (a) 18,501 주문
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 400
+    Received:    201
+
+       97 |   expect(r.q.pointsError, '(a) 18,501').toBe(E_LIMIT);
+       98 |   const ng = await n.order(r.co.token, 1, '18501');
+    >  99 |   expect(ng.status, '(a) 18,501 주문').toBeGreaterThanOrEqual(400);
+          |                                      ^
+      100 |   expect(ng.body.error, '(a) 18,501 주문').toBe(O_PT_LIMIT);
+      101 |   // (b) 40,001 + 정액: 37,001 × 50% = 18,500.5 → 18,500
+      102 |   await t.reset();
+        at C:\Users\kjo19\ai-qa-regression\tests\v2.spec.ts:99:38
+
+    Error Context: reports\7\selected-20261209-150754\test-results\v2-TC-PNT-025-쿠폰-할인-후-포인트-한도-1원-경계·버림-정액--chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    reports\7\selected-20261209-150754\test-results\v2-TC-PNT-025-쿠폰-할인-후-포인트-한도-1원-경계·버림-정액--chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace reports\7\selected-20261209-150754\test-results\v2-TC-PNT-025-쿠폰-할인-후-포인트-한도-1원-경계·버림-정액--chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  7) [chromium] › tests\v2.spec.ts:138:1 › TC-PNT-027 포인트 최소 1,000P 경계 999/1,000/1,001과 쿠폰 동시 사용 ───
+
+    Error: 1001
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 1
+
+      Object {
+        "d": 3000,
+    -   "earn": 159,
+    +   "earn": 160,
+        "fee": 3000,
+        "p": 1001,
+        "total": 18999,
+      }
+
+      150 |     const o = await n.buy([[6, 4]], { couponId: 1, points: p });
+      151 |     expect(o.status, `${p}: ${JSON.stringify(o.body)}`).toBe(201);
+    > 152 |     expect(amt(o.body.order), p).toEqual({ d: 3000, p: Number(p), fee: 3000, total, earn });
+          |                                  ^
+      153 |     expect((await n.me()).points, `${p} 보유`).toBe(held);
+      154 |   }
+      155 | });
+        at C:\Users\kjo19\ai-qa-regression\tests\v2.spec.ts:152:34
+
+    Error Context: reports\7\selected-20261209-150754\test-results\v2-TC-PNT-027-포인트-최소-1-000P-경계-999-1-000-1-001과-쿠폰-동시-사용-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    reports\7\selected-20261209-150754\test-results\v2-TC-PNT-027-포인트-최소-1-000P-경계-999-1-000-1-001과-쿠폰-동시-사용-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace reports\7\selected-20261209-150754\test-results\v2-TC-PNT-027-포인트-최소-1-000P-경계-999-1-000-1-001과-쿠폰-동시-사용-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  8) [chromium] › tests\v2.spec.ts:249:1 › TC-SHP-010 무료 배송 안내 40,000 1원 경계(화면) ────────────────────
+
+    Error: 39999
+
+    expect(locator).toContainText(expected) failed
+
+    Locator: locator('#app')
+    Timeout: 5000ms
+    Expected pattern: /(^|[^\d,])1원 더 담으면 무료 배송/
+    Received string:  "
+        주문서
+        주문 상품·····
+          상품가격수량금액
+          극세사 수건39,999원139,999원··········
+          쿠폰
+          쿠폰과 포인트를 함께 쓸 수 있습니다. 쿠폰이 먼저 적용되고, 남은 금액에 포인트를 쓸 수 있습니다.
+           사용 안 함보유한 쿠폰이 없습니다.·················
+          포인트
+          보유 0P · 사용 한도 19,999P · 1,000P 이상부터 사용················
+            전액 사용························
+          결제 금액·······
+          상품 합계39,999원
+          쿠폰 할인-0원
+          포인트 사용-0원
+          배송비3,000원
+          결제 금액42,999원
+          적립 예정 포인트399P·················
+        주문하기"
+
+    Call log:
+      - 39999 locator('#app') with timeout 5000ms
+      - waiting for locator('#app')
+        14 × locator resolved to <main id="app" aria-live="polite">…</main>
+           - unexpected value "
+        주문서
+        주문 상품
+        
+          상품가격수량금액
+          극세사 수건39,999원139,999원
+        
+        
+          쿠폰
+          쿠폰과 포인트를 함께 쓸 수 있습니다. 쿠폰이 먼저 적용되고, 남은 금액에 포인트를 쓸 수 있습니다.
+           사용 안 함보유한 쿠폰이 없습니다.
+          
+        
+        
+          포인트
+          보유 0P · 사용 한도 19,999P · 1,000P 이상부터 사용
+          
+            
+            전액 사용
+          
+          
+        
+        
+          결제 금액
+          
+          상품 합계39,999원
+          쿠폰 할인-0원
+          포인트 사용-0원
+          배송비3,000원
+          결제 금액42,999원
+          적립 예정 포인트399P
+          
+        
+        
+        주문하기"
+
+
+      256 |     await page.goto('/#/checkout');
+      257 |     await expect(page.locator('#amt-shipping'), String(price)).toHaveText(fee);
+    > 258 |     if (text) await expect(page.locator('#app'), String(price)).toContainText(text);
+          |                                                                 ^
+      259 |     else await expect(page.locator('#app'), String(price)).not.toContainText('더 담으면 무료 배송');
+      260 |   }
+      261 | });
+        at C:\Users\kjo19\ai-qa-regression\tests\v2.spec.ts:258:65
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    reports\7\selected-20261209-150754\test-results\v2-TC-SHP-010-무료-배송-안내-40-000-1원-경계-화면--chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: reports\7\selected-20261209-150754\test-results\v2-TC-SHP-010-무료-배송-안내-40-000-1원-경계-화면--chromium\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    reports\7\selected-20261209-150754\test-results\v2-TC-SHP-010-무료-배송-안내-40-000-1원-경계-화면--chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace reports\7\selected-20261209-150754\test-results\v2-TC-SHP-010-무료-배송-안내-40-000-1원-경계-화면--chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  9) [chromium] › tests\v2.spec.ts:315:1 › TC-ORD-032 주문서 계산(quote)에서 쿠폰 오류와 포인트 오류가 겹칠 때 표시 ───────
+
+    Error: (a) 15000
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 1
+
+      Object {
+        "canOrder": false,
+        "cpnMin": true,
+    -   "err": "보유 포인트 초과",
+    +   "err": "사용 한도 초과",
+        "limit": 9999,
+      }
+
+      321 |   await n.fill([[15, 1]]);
+      322 |   const a = await openQuote(n, 1, '15000');
+    > 323 |   expect(pick(a.q), '(a) 15000').toEqual({ cpnMin: true, err: '보유 포인트 초과', limit: 9999, canOrder: false });
+          |                                  ^
+      324 |   // (b)(c) 보유 20,000P: 한도 9,999(쿠폰 할인 0 기준) 경계
+      325 |   await t.reset();
+      326 |   await t.price(15, 19999);
+        at C:\Users\kjo19\ai-qa-regression\tests\v2.spec.ts:323:34
+
+    Error Context: reports\7\selected-20261209-150754\test-results\v2-TC-ORD-032-주문서-계산-quote-에서-쿠폰-오류와-포인트-오류가-겹칠-때-표시-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    reports\7\selected-20261209-150754\test-results\v2-TC-ORD-032-주문서-계산-quote-에서-쿠폰-오류와-포인트-오류가-겹칠-때-표시-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace reports\7\selected-20261209-150754\test-results\v2-TC-ORD-032-주문서-계산-quote-에서-쿠폰-오류와-포인트-오류가-겹칠-때-표시-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  10) [chromium] › tests\v2.spec.ts:340:1 › TC-CNL-013 쿠폰·포인트를 함께 쓴 주문 취소 → 둘 다 복원 ─────────────────
+
+    Error: (a) 취소 뒤 보유
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 5000
+    Received: 0
+
+      350 |   expect((await detail(n, o.orderNo)).statusLabel, '(a) 상태').toBe('취소됨');
+      351 |   me = await n.me();
+    > 352 |   expect(me.points, '(a) 취소 뒤 보유').toBe(5000);
+          |                                    ^
+      353 |   expect(me.coupons.find((c: any) => c.id === 1)?.statusLabel, '(a) 취소 뒤 쿠폰').toBe('사용 가능');
+      354 |   expect((await n.product(6)).body.stock, '(a) 취소 뒤 재고').toBe(100);
+      355 |   const again = await n.buy([[6, 4]], { couponId: 1, points: '5000' });
+        at C:\Users\kjo19\ai-qa-regression\tests\v2.spec.ts:352:36
+
+    Error Context: reports\7\selected-20261209-150754\test-results\v2-TC-CNL-013-쿠폰·포인트를-함께-쓴-주문-취소-→-둘-다-복원-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    reports\7\selected-20261209-150754\test-results\v2-TC-CNL-013-쿠폰·포인트를-함께-쓴-주문-취소-→-둘-다-복원-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace reports\7\selected-20261209-150754\test-results\v2-TC-CNL-013-쿠폰·포인트를-함께-쓴-주문-취소-→-둘-다-복원-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  11) [chromium] › tests\v2.spec.ts:371:1 › TC-CNL-014 쿠폰·포인트를 함께 쓴 주문의 완료·상세·취소 확인창·내 정보 표시(화면) ───
+
+    Error: 4) 보유 포인트
+
+    expect(locator).toHaveText(expected) failed
+
+    Locator:  locator('#my-points')
+    Expected: "5,000P"
+    Received: "0P"
+    Timeout:  5000ms
+
+    Call log:
+      - 4) 보유 포인트 locator('#my-points') with timeout 5000ms
+      - waiting for locator('#my-points')
+        14 × locator resolved to <strong id="my-points">0P</strong>
+           - unexpected value "0P"
+
+
+      396 |   await expect.poll(async () => (await detail(ui, o.orderNo)).statusLabel, { message: '4) 상태' }).toBe('취소됨');
+      397 |   await page.goto('/#/me');
+    > 398 |   await expect(page.locator('#my-points'), '4) 보유 포인트').toHaveText('5,000P');
+          |                                                         ^
+      399 |   const me = await ui.me();
+      400 |   const idx = me.coupons.findIndex((c: any) => c.id === 1);
+      401 |   expect(idx, '4) 정액 쿠폰 보유').toBeGreaterThanOrEqual(0);
+        at C:\Users\kjo19\ai-qa-regression\tests\v2.spec.ts:398:57
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    reports\7\selected-20261209-150754\test-results\v2-TC-CNL-014-쿠폰·포인트를-함께-쓴-주문의-완료·상세·취소-확인창·내-정보-표시-화면--chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: reports\7\selected-20261209-150754\test-results\v2-TC-CNL-014-쿠폰·포인트를-함께-쓴-주문의-완료·상세·취소-확인창·내-정보-표시-화면--chromium\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    reports\7\selected-20261209-150754\test-results\v2-TC-CNL-014-쿠폰·포인트를-함께-쓴-주문의-완료·상세·취소-확인창·내-정보-표시-화면--chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace reports\7\selected-20261209-150754\test-results\v2-TC-CNL-014-쿠폰·포인트를-함께-쓴-주문의-완료·상세·취소-확인창·내-정보-표시-화면--chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  12) [chromium] › tests\v2.spec.ts:407:1 › TC-CNL-015 쿠폰·포인트를 함께 쓴 주문을 다시 취소해도 한 번만 복원 ────────────
+
+    Error: 2) 보유
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 5000
+    Received: 0
+
+      413 |   expect(x.body.error, '1)').toBe(E_DONE);
+      414 |   const me = await n.me();
+    > 415 |   expect(me.points, '2) 보유').toBe(5000);
+          |                              ^
+      416 |   const fixed = me.coupons.filter((c: any) => c.id === 1);
+      417 |   expect(fixed.length, '2) 정액 쿠폰 1장').toBe(1);
+      418 |   expect(fixed[0].statusLabel, '2) 정액 쿠폰 상태').toBe('사용 가능');
+        at C:\Users\kjo19\ai-qa-regression\tests\v2.spec.ts:415:30
+
+    Error Context: reports\7\selected-20261209-150754\test-results\v2-TC-CNL-015-쿠폰·포인트를-함께-쓴-주문을-다시-취소해도-한-번만-복원-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    reports\7\selected-20261209-150754\test-results\v2-TC-CNL-015-쿠폰·포인트를-함께-쓴-주문을-다시-취소해도-한-번만-복원-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace reports\7\selected-20261209-150754\test-results\v2-TC-CNL-015-쿠폰·포인트를-함께-쓴-주문을-다시-취소해도-한-번만-복원-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  13) [chromium] › tests\v2.spec.ts:471:1 › TC-COM-007 계산 예시 5: 합계 20,000, 포인트 10,000 입력 후 정액 쿠폰 선택 
+
+    Error: 3) 주문
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 400
+    Received:    201
+
+      481 |     .toEqual({ d: 3000, limit: 8500, err: E_LIMIT, canOrder: false, p: 0, total: 20000 });
+      482 |   const o = await n.order(co.token, 1, '10000');
+    > 483 |   expect(o.status, '3) 주문').toBeGreaterThanOrEqual(400);
+          |                             ^
+      484 |   expect(o.body.error, '3) 주문').toBe(O_PT_LIMIT);
+      485 |   await unchanged(n, '3)', 50000, 1, null);
+      486 | });
+        at C:\Users\kjo19\ai-qa-regression\tests\v2.spec.ts:483:29
+
+    Error Context: reports\7\selected-20261209-150754\test-results\v2-TC-COM-007-계산-예시-5-합계-20-000-포인트-10-000-입력-후-정액-쿠폰-선택-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    reports\7\selected-20261209-150754\test-results\v2-TC-COM-007-계산-예시-5-합계-20-000-포인트-10-000-입력-후-정액-쿠폰-선택-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace reports\7\selected-20261209-150754\test-results\v2-TC-COM-007-계산-예시-5-합계-20-000-포인트-10-000-입력-후-정액-쿠폰-선택-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  13 failed
+    [chromium] › tests\points.spec.ts:164:1 › TC-PNT-010 오류가 여러 개면 하나만, 정해진 순서로 ────────────────────
+    [chromium] › tests\points.spec.ts:279:1 › TC-PNT-017 적립 예정 포인트: 포인트 사용분 빼고 1% 버림 ───────────────
+    [chromium] › tests\shipping.spec.ts:39:1 › TC-SHP-004 무료 배송까지 남은 금액 안내 경계 ──────────────────────
+    [chromium] › tests\shipping.spec.ts:50:1 › TC-SHP-005 쿠폰을 써도 안내는 상품 합계 기준 ──────────────────────
+    [chromium] › tests\shipping.spec.ts:80:1 › TC-SHP-007 무료 배송 안내 1원 경계(쿠폰 적용 포함) ─────────────────
+    [chromium] › tests\v2.spec.ts:87:1 › TC-PNT-025 쿠폰 할인 후 포인트 한도 1원 경계·버림(정액) ────────────────────
+    [chromium] › tests\v2.spec.ts:138:1 › TC-PNT-027 포인트 최소 1,000P 경계 999/1,000/1,001과 쿠폰 동시 사용 ────
+    [chromium] › tests\v2.spec.ts:249:1 › TC-SHP-010 무료 배송 안내 40,000 1원 경계(화면) ─────────────────────
+    [chromium] › tests\v2.spec.ts:315:1 › TC-ORD-032 주문서 계산(quote)에서 쿠폰 오류와 포인트 오류가 겹칠 때 표시 ────────
+    [chromium] › tests\v2.spec.ts:340:1 › TC-CNL-013 쿠폰·포인트를 함께 쓴 주문 취소 → 둘 다 복원 ───────────────────
+    [chromium] › tests\v2.spec.ts:371:1 › TC-CNL-014 쿠폰·포인트를 함께 쓴 주문의 완료·상세·취소 확인창·내 정보 표시(화면) ─────
+    [chromium] › tests\v2.spec.ts:407:1 › TC-CNL-015 쿠폰·포인트를 함께 쓴 주문을 다시 취소해도 한 번만 복원 ──────────────
+    [chromium] › tests\v2.spec.ts:471:1 › TC-COM-007 계산 예시 5: 합계 20,000, 포인트 10,000 입력 후 정액 쿠폰 선택 ──
+  83 passed (42.7s)

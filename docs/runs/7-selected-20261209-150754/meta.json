@@ -1,0 +1,15 @@
+{
+  "stage": "7",
+  "label": "selected",
+  "selected": 96,
+  "toRun": 96,
+  "manual": [],
+  "reuse": false,
+  "note": "7: v2 선정 회귀",
+  "startedAt": "2026-12-09T06:07:54.208Z",
+  "command": "node C:\\Users\\kjo19\\ai-qa-regression\\node_modules\\@playwright\\test\\cli.js test --grep <grep 96개> --reporter=list,json",
+  "endedAt": "2026-12-09T06:08:37.298Z",
+  "elapsedSec": 43.0895863,
+  "exitCode": 1,
+  "interrupted": false
+}
