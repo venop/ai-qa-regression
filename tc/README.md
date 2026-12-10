@@ -53,6 +53,7 @@
 - 로컬 서버 확인(포트·응답 코드)에는 curl 대신 `node -e`와 `fetch`를 쓴다(예: `node -e "fetch('http://localhost:3000/').then(r=>console.log(r.status))"`). curl -o 확인 규칙은 다운로드를 막는 용도라서 그대로 둔다.
 - 읽기만 하는 확인(`git status`·`git log`·`git diff`, `sha256sum -c`)은 커밋 명령과 섞지 않고 따로 실행한다. 커밋 명령에는 `git add`, `git commit`, `git tag`만 묶는다.
 - 커밋 전에 SHA256SUMS에 적힌 파일이 모두 `git add` 대상에 들어가는지(.gitignore에 막히지 않는지 포함) 먼저 대조한다(예: `git check-ignore`). 7단계에서 `test-results/` 규칙 때문에 증거 폴더가 빠진 일이 있었다(docs/decision-log.md "태그 `qa-v2-selected-run` 이동").
+- 해시는 손으로 옮겨 적지 않는다. 문서에 해시가 필요하면 스크립트로 SHA256SUMS에서 넣거나, 해시 없이 SHA256SUMS 경로만 적는다(9-1에서 버그 리포트 해시 5개가 실제와 달랐음).
 
 ## 실행 규칙
 
