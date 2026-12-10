@@ -1,0 +1,31 @@
+| 입력 | 기대 판정 | 실제 판정 | 일치 |
+|---|---|---|---|
+| cmp: 같은 값 | Pass | Pass | O |
+| cmp: 다른 값 | Fail | Fail | O |
+| cmp: 0 = 0 | Pass | Pass | O |
+| cmp: 0 vs null | Fail | Fail | O |
+| cmp: 값 없음 | Blocked | Blocked | O |
+| cmp: 응답 없음(null) | Blocked | Blocked | O |
+| cmp: 음수 | Fail | Fail | O |
+| cmp: 소수 | Fail | Fail | O |
+| cmp: 빈 문자열 = 빈 문자열 | Pass | Pass | O |
+| cmp: 빈 문자열 vs null | Fail | Fail | O |
+| cmp: 숫자 vs 문자열 | Fail | Fail | O |
+| cmp: 쉼표 문자열 같음 | Pass | Pass | O |
+| cmp: 큰 수 | Pass | Pass | O |
+| cmp: 큰 수 1 차이 | Fail | Fail | O |
+| cmp: 배열 같음 | Pass | Pass | O |
+| cmp: 배열 순서 다름 | Fail | Fail | O |
+| cmp: oneOf 0 | Pass | Pass | O |
+| cmp: oneOf null | Pass | Pass | O |
+| cmp: oneOf 밖 | Fail | Fail | O |
+| cmp: Fail과 값 없음 함께 | Fail | Fail | O |
+| cmp: Pass와 값 없음 함께 | Blocked | Blocked | O |
+| combine: [Pass, Pass] | Pass | Pass | O |
+| combine: [Pass, Fail, Blocked] | Fail | Fail | O |
+| combine: [Pass, Blocked] | Blocked | Blocked | O |
+| combine: [] | Blocked | Blocked | O |
+| run: 요청 예외 | Blocked | Blocked | O |
+| run: 타임아웃 | Blocked | Blocked | O |
+
+불일치 0 / 27

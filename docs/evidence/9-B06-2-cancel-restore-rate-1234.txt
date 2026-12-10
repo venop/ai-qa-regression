@@ -1,0 +1,19 @@
+# 9-2 봉인 전 보완 실행 출력 발췌 (2026-12-10, mini-shop v2, TEST_MODE=1, 포트 3000, API만)
+# 원본: docs/runs/9-supplement/supp9-out.txt (스크립트 docs/runs/9-supplement/supp9.mjs). 7·8단계 판정과 별개. 앞의 숫자는 원본 줄 번호
+## 주장: 정률 쿠폰 + 1,234P(상품 2종) 주문을 취소하면 만료 전(23:59:59)·만료 뒤(00:00:00) 모두 보유 포인트가 3,766 그대로다(복원 안 됨). 재취소 뒤에도 같다
+94: ### 3-A 23:59:59 취소
+95:   quote {"d":3000,"p":1234,"fee":3000,"total":28766,"earn":258,"limit":13500,"cErr":null,"pErr":null,"canOrder":true}
+96:   주문 {"status":201,"err":null,"d":3000,"p":1234,"fee":3000,"total":28766,"earn":258,"orderNo":"ORD-20271231-0001"}
+97:   주문 뒤 보유 3766 쿠폰 ["1:사용 가능"] id8 {"stock":0,"soldOut":true} id15 {"stock":195,"soldOut":false}
+100:   취소 200  상태 취소됨 cancel 응답 {"orderNo":"ORD-20271231-0001","orderedAt":"2027-12-31 10:00:00","status":"cancelled","statusLabel":"취소됨","items":[{"productId":8,"name":"가죽 카드지갑","price":25000,"qty":1,"lineTotal":25000},{"productId":15,"name":"극세사 수건","price":1000,"qty":5,"lineTotal":5000}],"coupon":{"id":2,"type":"rate","name":"정률 쿠폰"},"subtotal":30000,"couponDiscount":3000,"pointsUsed":1234,"shippingFee":3000,"total":28766,"earnPoints":258,"confirmedAt":null,"cancelledAt":"2027-12-31 23:59:59","canCancel":false,"cancelPreview":null}
+102:   취소 뒤 → 보유 3766 쿠폰 ["1:사용 가능","2:사용 가능"] id8 {"stock":1,"soldOut":false} id15 {"stock":200,"soldOut":false}
+106:   재취소 409 이미 취소된 주문입니다
+108:   재취소 뒤 → 보유 3766 쿠폰 ["1:사용 가능","2:사용 가능"] id8 {"stock":1,"soldOut":false} id15 {"stock":200,"soldOut":false}
+112: ### 3-B 00:00:00 취소
+113:   quote {"d":3000,"p":1234,"fee":3000,"total":28766,"earn":258,"limit":13500,"cErr":null,"pErr":null,"canOrder":true}
+114:   주문 {"status":201,"err":null,"d":3000,"p":1234,"fee":3000,"total":28766,"earn":258,"orderNo":"ORD-20271231-0001"}
+115:   주문 뒤 보유 3766 쿠폰 ["1:사용 가능"] id8 {"stock":0,"soldOut":true} id15 {"stock":195,"soldOut":false}
+118:   취소 200  상태 취소됨 cancel 응답 {"orderNo":"ORD-20271231-0001","orderedAt":"2027-12-31 10:00:00","status":"cancelled","statusLabel":"취소됨","items":[{"productId":8,"name":"가죽 카드지갑","price":25000,"qty":1,"lineTotal":25000},{"productId":15,"name":"극세사 수건","price":1000,"qty":5,"lineTotal":5000}],"coupon":{"id":2,"type":"rate","name":"정률 쿠폰"},"subtotal":30000,"couponDiscount":3000,"pointsUsed":1234,"shippingFee":3000,"total":28766,"earnPoints":258,"confirmedAt":null,"cancelledAt":"2028-01-01 00:00:00","canCancel":false,"cancelPreview":null}
+120:   취소 뒤 → 보유 3766 쿠폰 ["1:기간 만료","2:기간 만료"] id8 {"stock":1,"soldOut":false} id15 {"stock":200,"soldOut":false}
+124:   재취소 409 이미 취소된 주문입니다
+126:   재취소 뒤 → 보유 3766 쿠폰 ["1:기간 만료","2:기간 만료"] id8 {"stock":1,"soldOut":false} id15 {"stock":200,"soldOut":false}

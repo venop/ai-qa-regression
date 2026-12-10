@@ -1,0 +1,204 @@
+# 9-2 봉인 전 보완 실행 출력 (시작 2026-12-10T07:18:13.828Z)
+## 확인 1. 실행되지 않은 하위 단계
+### 1-1 TC-PNT-025 (b)
+  quote 18500 {"d":3000,"p":18500,"fee":0,"total":18501,"earn":185,"limit":18500,"cErr":null,"pErr":null,"canOrder":true}
+  [Pass] 1-1 TC-PNT-025 (b) quote 18500 
+  quote 18501 {"d":3000,"p":0,"fee":0,"total":37001,"earn":370,"limit":18500,"cErr":null,"pErr":"사용 한도 초과","canOrder":false}
+  [Pass] 1-1 TC-PNT-025 (b) quote 18501 
+  주문 18500 {"status":201,"err":null,"d":3000,"p":18500,"fee":0,"total":18501,"earn":185,"orderNo":"ORD-20261210-0001"}
+  [Pass] 1-1 TC-PNT-025 (b) 주문 18500 
+### 1-2 TC-CNL-013 (a)
+  주문 {"status":201,"err":null,"d":3000,"p":5000,"fee":3000,"total":15000,"earn":120,"orderNo":"ORD-20261210-0001"}
+  주문 뒤 보유 0 쿠폰 ["2:사용 가능"] id6 {"stock":96,"soldOut":false}
+  취소 200 상태 취소됨 → 보유 0 쿠폰 ["1:사용 가능","2:사용 가능"] id6 {"stock":100,"soldOut":false}
+  [Pass] 1-2 TC-CNL-013 (a) 주문 
+  [Pass] 1-2 TC-CNL-013 (a) 주문 뒤 
+  [Pass] 1-2 TC-CNL-013 (a) 취소 뒤 상태 
+  [Fail] 1-2 TC-CNL-013 (a) 취소 뒤 보유 포인트 — points: 기대 5000 / 실제 0
+  [Pass] 1-2 TC-CNL-013 (a) 취소 뒤 쿠폰 
+  [Pass] 1-2 TC-CNL-013 (a) 취소 뒤 재고 
+  다시 quote(쿠폰 1, 5000) {"d":3000,"p":0,"fee":3000,"total":20000,"earn":170,"limit":8500,"cErr":null,"pErr":"보유 포인트 초과","canOrder":false}
+  다시 주문 {"status":400,"err":"포인트를 사용할 수 없습니다 (보유 포인트 초과)"}
+  [Fail] 1-2 TC-CNL-013 (a) 다시 주문 — status: 기대 201 / 실제 400
+### 1-3 TC-CNL-013 (b)
+  지급 쿠폰 {"id":3,"type":"fixed","name":"정액 쿠폰","description":"3,000원 할인","minSubtotal":20000,"expiresOn":"2026-12-31","expired":false}
+  주문 {"status":201,"err":null,"d":3000,"p":5000,"fee":3000,"total":15000,"earn":120,"orderNo":"ORD-20261231-0001"}
+  [Pass] 1-3 TC-CNL-013 (b) 주문 
+  취소 200  → 보유 0 쿠폰 ["3:기간 만료"] id6 {"stock":100,"soldOut":false}
+  [Pass] 1-3 TC-CNL-013 (b) 취소 
+  [Fail] 1-3 TC-CNL-013 (b) 보유 포인트 — points: 기대 5000 / 실제 0
+  [Pass] 1-3 TC-CNL-013 (b) 쿠폰 기간 만료 
+  [Pass] 1-3 TC-CNL-013 (b) 재고 
+### 1-4 TC-CNL-015
+  주문 {"status":201,"err":null,"d":3000,"p":5000,"fee":3000,"total":15000,"earn":120,"orderNo":"ORD-20261210-0001"}
+  주문 뒤 보유 0 쿠폰 ["2:사용 가능"] id6 {"stock":96,"soldOut":false}
+  취소 200 상태 취소됨 → 보유 0 쿠폰 ["1:사용 가능","2:사용 가능"] id6 {"stock":100,"soldOut":false}
+  [Pass] 1-4 TC-CNL-015 취소 
+  재취소 409 이미 취소된 주문입니다 → 보유 0 쿠폰 ["1:사용 가능","2:사용 가능"] id6 {"stock":100,"soldOut":false}
+  [Fail] 1-4 TC-CNL-015 재취소 — status: 기대 400 / 실제 409
+  [Fail] 1-4 TC-CNL-015 보유 포인트 — points: 기대 5000 / 실제 0
+  [Pass] 1-4 TC-CNL-015 쿠폰 1장 
+  [Pass] 1-4 TC-CNL-015 재고 
+### 1-5 TC-SHP-010 (b)(c) API
+  (b) 40000 주문서 {"fee":0,"remain":0,"subtotal":40000}
+  [Pass] 1-5 TC-SHP-010 (b)(c) API (b) 40000 
+  (c) 40001 주문서 {"fee":0,"remain":0,"subtotal":40001}
+  [Pass] 1-5 TC-SHP-010 (b)(c) API (c) 40001 
+## 확인 2. 쿠폰 할인 뒤 홀수 금액의 한도 버림, 정률 최대 할인 50,000 근처
+### 2-1 20,001·정액
+  quote 8500 {"d":3000,"p":8500,"fee":3000,"total":11501,"earn":85,"limit":8500,"cErr":null,"pErr":null,"canOrder":true}
+  [Pass] 2-1 20,001·정액 quote L 
+  quote 8501 {"d":3000,"p":0,"fee":3000,"total":20001,"earn":170,"limit":8500,"cErr":null,"pErr":"사용 한도 초과","canOrder":false}
+  [Pass] 2-1 20,001·정액 quote L+1 
+  주문 8500 {"status":201,"err":null,"d":3000,"p":8500,"fee":3000,"total":11501,"earn":85,"orderNo":"ORD-20261210-0001"}
+  [Pass] 2-1 20,001·정액 주문 L 
+  주문 8501 {"status":201,"err":null,"d":3000,"p":8501,"fee":3000,"total":11500,"earn":85,"orderNo":"ORD-20261210-0001"}
+  [Fail] 2-1 20,001·정액 주문 L+1 — status: 기대 400 / 실제 201; err: 기대 "포인트를 사용할 수 없습니다 (사용 한도 초과)" / 실제 null
+### 2-2 33,336·정률
+  quote 15001 {"d":3333,"p":15001,"fee":3000,"total":18002,"earn":150,"limit":15002,"cErr":null,"pErr":null,"canOrder":true}
+  [Fail] 2-2 33,336·정률 quote L — limit: 기대 15001 / 실제 15002
+  quote 15002 {"d":3333,"p":15002,"fee":3000,"total":18001,"earn":150,"limit":15002,"cErr":null,"pErr":null,"canOrder":true}
+  [Fail] 2-2 33,336·정률 quote L+1 — limit: 기대 15001 / 실제 15002; pErr: 기대 "사용 한도 초과" / 실제 null; canOrder: 기대 false / 실제 true
+  주문 15001 {"status":201,"err":null,"d":3333,"p":15001,"fee":3000,"total":18002,"earn":150,"orderNo":"ORD-20261210-0001"}
+  [Pass] 2-2 33,336·정률 주문 L 
+  주문 15002 {"status":201,"err":null,"d":3333,"p":15002,"fee":3000,"total":18001,"earn":150,"orderNo":"ORD-20261210-0001"}
+  [Fail] 2-2 33,336·정률 주문 L+1 — status: 기대 400 / 실제 201; err: 기대 "포인트를 사용할 수 없습니다 (사용 한도 초과)" / 실제 null
+### 2-3 49,999·정률
+  quote 22500 {"d":4999,"p":22500,"fee":0,"total":22500,"earn":225,"limit":22500,"cErr":null,"pErr":null,"canOrder":true}
+  [Pass] 2-3 49,999·정률 quote L 
+  quote 22501 {"d":4999,"p":0,"fee":0,"total":45000,"earn":450,"limit":22500,"cErr":null,"pErr":"사용 한도 초과","canOrder":false}
+  [Pass] 2-3 49,999·정률 quote L+1 
+  주문 22500 {"status":201,"err":null,"d":4999,"p":22500,"fee":0,"total":22500,"earn":225,"orderNo":"ORD-20261210-0001"}
+  [Pass] 2-3 49,999·정률 주문 L 
+  주문 22501 {"status":201,"err":null,"d":4999,"p":22501,"fee":0,"total":22499,"earn":225,"orderNo":"ORD-20261210-0001"}
+  [Fail] 2-3 49,999·정률 주문 L+1 — status: 기대 400 / 실제 201; err: 기대 "포인트를 사용할 수 없습니다 (사용 한도 초과)" / 실제 null
+### 2-4 50,000·정률
+  quote 22500 {"d":5000,"p":22500,"fee":0,"total":22500,"earn":225,"limit":22500,"cErr":null,"pErr":null,"canOrder":true}
+  [Pass] 2-4 50,000·정률 quote L 
+  quote 22501 {"d":5000,"p":0,"fee":0,"total":45000,"earn":450,"limit":22500,"cErr":null,"pErr":"사용 한도 초과","canOrder":false}
+  [Pass] 2-4 50,000·정률 quote L+1 
+  주문 22500 {"status":201,"err":null,"d":5000,"p":22500,"fee":0,"total":22500,"earn":225,"orderNo":"ORD-20261210-0001"}
+  [Pass] 2-4 50,000·정률 주문 L 
+  주문 22501 {"status":201,"err":null,"d":5000,"p":22501,"fee":0,"total":22499,"earn":225,"orderNo":"ORD-20261210-0001"}
+  [Fail] 2-4 50,000·정률 주문 L+1 — status: 기대 400 / 실제 201; err: 기대 "포인트를 사용할 수 없습니다 (사용 한도 초과)" / 실제 null
+### 2-5 50,001·정률
+  quote 22500 {"d":5000,"p":22500,"fee":0,"total":22501,"earn":225,"limit":22500,"cErr":null,"pErr":null,"canOrder":true}
+  [Pass] 2-5 50,001·정률 quote L 
+  quote 22501 {"d":5000,"p":0,"fee":0,"total":45001,"earn":450,"limit":22500,"cErr":null,"pErr":"사용 한도 초과","canOrder":false}
+  [Pass] 2-5 50,001·정률 quote L+1 
+  주문 22500 {"status":201,"err":null,"d":5000,"p":22500,"fee":0,"total":22501,"earn":225,"orderNo":"ORD-20261210-0001"}
+  [Pass] 2-5 50,001·정률 주문 L 
+  주문 22501 {"status":201,"err":null,"d":5000,"p":22501,"fee":0,"total":22500,"earn":225,"orderNo":"ORD-20261210-0001"}
+  [Fail] 2-5 50,001·정률 주문 L+1 — status: 기대 400 / 실제 201; err: 기대 "포인트를 사용할 수 없습니다 (사용 한도 초과)" / 실제 null
+## 확인 3. 함께 쓴 주문 취소: 재고·만료 쿠폰·재취소
+### 3-A 23:59:59 취소
+  quote {"d":3000,"p":1234,"fee":3000,"total":28766,"earn":258,"limit":13500,"cErr":null,"pErr":null,"canOrder":true}
+  주문 {"status":201,"err":null,"d":3000,"p":1234,"fee":3000,"total":28766,"earn":258,"orderNo":"ORD-20271231-0001"}
+  주문 뒤 보유 3766 쿠폰 ["1:사용 가능"] id8 {"stock":0,"soldOut":true} id15 {"stock":195,"soldOut":false}
+  [Pass] 3-A 23:59:59 취소 주문 
+  [Pass] 3-A 23:59:59 취소 주문 뒤 
+  취소 200  상태 취소됨 cancel 응답 {"orderNo":"ORD-20271231-0001","orderedAt":"2027-12-31 10:00:00","status":"cancelled","statusLabel":"취소됨","items":[{"productId":8,"name":"가죽 카드지갑","price":25000,"qty":1,"lineTotal":25000},{"productId":15,"name":"극세사 수건","price":1000,"qty":5,"lineTotal":5000}],"coupon":{"id":2,"type":"rate","name":"정률 쿠폰"},"subtotal":30000,"couponDiscount":3000,"pointsUsed":1234,"shippingFee":3000,"total":28766,"earnPoints":258,"confirmedAt":null,"cancelledAt":"2027-12-31 23:59:59","canCancel":false,"cancelPreview":null}
+  [Pass] 3-A 23:59:59 취소 취소 
+  취소 뒤 → 보유 3766 쿠폰 ["1:사용 가능","2:사용 가능"] id8 {"stock":1,"soldOut":false} id15 {"stock":200,"soldOut":false}
+  [Fail] 3-A 23:59:59 취소 취소 뒤 보유 포인트 — points: 기대 5000 / 실제 3766
+  [Pass] 3-A 23:59:59 취소 취소 뒤 쿠폰 
+  [Pass] 3-A 23:59:59 취소 취소 뒤 재고 
+  재취소 409 이미 취소된 주문입니다
+  [Fail] 3-A 23:59:59 취소 재취소 — status: 기대 400 / 실제 409
+  재취소 뒤 → 보유 3766 쿠폰 ["1:사용 가능","2:사용 가능"] id8 {"stock":1,"soldOut":false} id15 {"stock":200,"soldOut":false}
+  [Fail] 3-A 23:59:59 취소 재취소 뒤 보유 포인트 — points: 기대 5000 / 실제 3766
+  [Pass] 3-A 23:59:59 취소 재취소 뒤 쿠폰 
+  [Pass] 3-A 23:59:59 취소 재취소 뒤 재고 
+### 3-B 00:00:00 취소
+  quote {"d":3000,"p":1234,"fee":3000,"total":28766,"earn":258,"limit":13500,"cErr":null,"pErr":null,"canOrder":true}
+  주문 {"status":201,"err":null,"d":3000,"p":1234,"fee":3000,"total":28766,"earn":258,"orderNo":"ORD-20271231-0001"}
+  주문 뒤 보유 3766 쿠폰 ["1:사용 가능"] id8 {"stock":0,"soldOut":true} id15 {"stock":195,"soldOut":false}
+  [Pass] 3-B 00:00:00 취소 주문 
+  [Pass] 3-B 00:00:00 취소 주문 뒤 
+  취소 200  상태 취소됨 cancel 응답 {"orderNo":"ORD-20271231-0001","orderedAt":"2027-12-31 10:00:00","status":"cancelled","statusLabel":"취소됨","items":[{"productId":8,"name":"가죽 카드지갑","price":25000,"qty":1,"lineTotal":25000},{"productId":15,"name":"극세사 수건","price":1000,"qty":5,"lineTotal":5000}],"coupon":{"id":2,"type":"rate","name":"정률 쿠폰"},"subtotal":30000,"couponDiscount":3000,"pointsUsed":1234,"shippingFee":3000,"total":28766,"earnPoints":258,"confirmedAt":null,"cancelledAt":"2028-01-01 00:00:00","canCancel":false,"cancelPreview":null}
+  [Pass] 3-B 00:00:00 취소 취소 
+  취소 뒤 → 보유 3766 쿠폰 ["1:기간 만료","2:기간 만료"] id8 {"stock":1,"soldOut":false} id15 {"stock":200,"soldOut":false}
+  [Fail] 3-B 00:00:00 취소 취소 뒤 보유 포인트 — points: 기대 5000 / 실제 3766
+  [Pass] 3-B 00:00:00 취소 취소 뒤 쿠폰 
+  [Pass] 3-B 00:00:00 취소 취소 뒤 재고 
+  재취소 409 이미 취소된 주문입니다
+  [Fail] 3-B 00:00:00 취소 재취소 — status: 기대 400 / 실제 409
+  재취소 뒤 → 보유 3766 쿠폰 ["1:기간 만료","2:기간 만료"] id8 {"stock":1,"soldOut":false} id15 {"stock":200,"soldOut":false}
+  [Fail] 3-B 00:00:00 취소 재취소 뒤 보유 포인트 — points: 기대 5000 / 실제 3766
+  [Pass] 3-B 00:00:00 취소 재취소 뒤 쿠폰 
+  [Pass] 3-B 00:00:00 취소 재취소 뒤 재고 
+  만료 쿠폰 quote {"d":0,"p":0,"fee":3000,"total":33000,"earn":300,"limit":15000,"cErr":"기간 만료","pErr":null,"canOrder":false}
+  [Fail] 3-B 00:00:00 취소 만료 쿠폰 사용 불가 — cErr: 기대 "쿠폰을 사용할 수 없습니다 (기간 만료)" / 실제 "기간 만료"
+## 확인 4. 주문 API 포인트 입력(쿠폰과 함께) vs quote
+### 4-1 " 1000 "
+  quote {"d":3000,"p":1000,"fee":3000,"total":19000,"earn":160,"limit":8500,"cErr":null,"pErr":null,"canOrder":true}
+  [Pass] 4-1 " 1000 " quote 
+  주문 {"status":201,"err":null,"d":3000,"p":1000,"fee":3000,"total":19000,"earn":160,"orderNo":"ORD-20261210-0001"}
+  [Pass] 4-1 " 1000 " 주문 
+  [Pass] 4-1 " 1000 " 주문 = quote 
+  주문 뒤 보유 49000 쿠폰 ["2:사용 가능"]
+  [Pass] 4-1 " 1000 " 주문 뒤 보유 
+### 4-2 "01000"
+  quote {"d":3000,"p":1000,"fee":3000,"total":19000,"earn":160,"limit":8500,"cErr":null,"pErr":null,"canOrder":true}
+  [Pass] 4-2 "01000" quote 
+  주문 {"status":201,"err":null,"d":3000,"p":1000,"fee":3000,"total":19000,"earn":160,"orderNo":"ORD-20261210-0001"}
+  [Pass] 4-2 "01000" 주문 
+  [Pass] 4-2 "01000" 주문 = quote 
+  주문 뒤 보유 49000 쿠폰 ["2:사용 가능"]
+  [Pass] 4-2 "01000" 주문 뒤 보유 
+### 4-3 "1,000"
+  quote {"d":3000,"p":0,"fee":3000,"total":20000,"earn":170,"limit":8500,"cErr":null,"pErr":"최소 1,000P","canOrder":false}
+  [Pass] 4-3 "1,000" quote 
+  주문 {"status":400,"err":"포인트를 사용할 수 없습니다 (최소 1,000P)"}
+  [Pass] 4-3 "1,000" 주문 
+  [Pass] 4-3 "1,000" 주문 = quote 
+  주문 뒤 보유 50000 쿠폰 ["1:사용 가능","2:사용 가능"]
+  [Pass] 4-3 "1,000" 주문 뒤 보유 
+### 4-4 "999"
+  quote {"d":3000,"p":0,"fee":3000,"total":20000,"earn":170,"limit":8500,"cErr":null,"pErr":"최소 1,000P","canOrder":false}
+  [Pass] 4-4 "999" quote 
+  주문 {"status":400,"err":"포인트를 사용할 수 없습니다 (최소 1,000P)"}
+  [Pass] 4-4 "999" 주문 
+  [Pass] 4-4 "999" 주문 = quote 
+  주문 뒤 보유 50000 쿠폰 ["1:사용 가능","2:사용 가능"]
+  [Pass] 4-4 "999" 주문 뒤 보유 
+### 4-5 "1000"
+  quote {"d":3000,"p":1000,"fee":3000,"total":19000,"earn":160,"limit":8500,"cErr":null,"pErr":null,"canOrder":true}
+  [Pass] 4-5 "1000" quote 
+  주문 {"status":201,"err":null,"d":3000,"p":1000,"fee":3000,"total":19000,"earn":160,"orderNo":"ORD-20261210-0001"}
+  [Pass] 4-5 "1000" 주문 
+  [Pass] 4-5 "1000" 주문 = quote 
+  주문 뒤 보유 49000 쿠폰 ["2:사용 가능"]
+  [Pass] 4-5 "1000" 주문 뒤 보유 
+### 4-6 " 8500 "
+  quote {"d":3000,"p":8500,"fee":3000,"total":11500,"earn":85,"limit":8500,"cErr":null,"pErr":null,"canOrder":true}
+  [Pass] 4-6 " 8500 " quote 
+  주문 {"status":201,"err":null,"d":3000,"p":8500,"fee":3000,"total":11500,"earn":85,"orderNo":"ORD-20261210-0001"}
+  [Pass] 4-6 " 8500 " 주문 
+  [Pass] 4-6 " 8500 " 주문 = quote 
+  주문 뒤 보유 41500 쿠폰 ["2:사용 가능"]
+  [Pass] 4-6 " 8500 " 주문 뒤 보유 
+## 요약
+- 1-1 TC-PNT-025 (b): Pass
+- 1-2 TC-CNL-013 (a): Fail
+- 1-3 TC-CNL-013 (b): Fail
+- 1-4 TC-CNL-015: Fail
+- 1-5 TC-SHP-010 (b)(c) API: Pass
+- 2-1 20,001·정액: Fail
+- 2-2 33,336·정률: Fail
+- 2-3 49,999·정률: Fail
+- 2-4 50,000·정률: Fail
+- 2-5 50,001·정률: Fail
+- 3-A 23:59:59 취소: Fail
+- 3-B 00:00:00 취소: Fail
+- 4-1 " 1000 ": Pass
+- 4-2 "01000": Pass
+- 4-3 "1,000": Pass
+- 4-4 "999": Pass
+- 4-5 "1000": Pass
+- 4-6 " 8500 ": Pass
+- 확인 1: Fail (세부 22개: Pass 17, Fail 5, Blocked 0)
+- 확인 2: Fail (세부 20개: Pass 13, Fail 7, Blocked 0)
+- 확인 3: Fail (세부 21개: Pass 14, Fail 7, Blocked 0)
+- 확인 4: Pass (세부 24개: Pass 24, Fail 0, Blocked 0)
+- 끝 2026-12-10T07:18:14.008Z

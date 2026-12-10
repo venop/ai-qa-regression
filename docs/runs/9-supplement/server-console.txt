@@ -1,0 +1,6 @@
+
+> mini-shop@1.0.0 start
+> node --env-file-if-exists=.env src/index.js
+
+mini-shop v1 실행 중: http://localhost:3000
+테스트 지원 API(/test/*): 켜짐
