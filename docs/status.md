@@ -2,9 +2,9 @@
 
 새 세션은 이 파일만 읽고 이어서 시작한다. 단계가 끝날 때마다 Claude Code가 갱신한다.
 
-- 마지막 갱신: 2026-12-10 16:23
-- 현재 단계: 9-2 봉인 전 보완 실행 커밋 완료. 다음 9단계 채점(사용자 지시 대기)
-- 마지막 커밋: 9-1: 독립 검토 지적 반영(기록 수정) (2f073c2)
+- 마지막 갱신: 2026-12-11 11:05
+- 현재 단계: 10-1 마무리(지표·회고·README) 커밋 완료. 다음 10단계 나머지(사용자 지시 대기)
+- 마지막 커밋: 채점: 봉인 해제, 심은 버그 6/6 (c7199bc, 태그 qa-v2-scored). 이 파일을 담은 커밋은 "10-1: 지표·회고·README 정리"(git log로 확인)
 
 ## 끝난 것
 - 0단계 준비 (2026-12-07 15:31~15:41, 커밋 c439e76)
@@ -102,16 +102,22 @@
   - B-07(Minor): 정률 홀수 할인 + 할인 뒤 홀수 금액에서 quote 한도 1P 큼(33,336 → 15,002, 기대 15,001). B-04·B-06에 관련 확인 추가. 증거 docs/evidence/9-*.txt 3개(make-evidence.mjs로 자동 발췌, SHA256SUMS 추가, 중복 0)
   - metrics.md: 9-2 절, "결함 수(실행별)" 세 줄(선정 5 / 전체 5 / 보완 3, 누적 6). supp9-stderr.txt는 빈 파일이지만 실행 기록으로 보관(사용자 지시)
 
+- 9 채점 (2026-12-10, Claude 대화. 준영 + Claude, QA·빌더 세션 불참): docs/scoring/v2-score.md. 심은 버그 6개, B-02~B-07과 1:1, 오탐 0. 선정 5/6, 전체 5/6, 9-2 뒤 6/6. 봉인 해제됨: docs/scoring/v2-planted-bugs.md는 읽어도 된다(../mini-shop 소스·../mini-shop-secret은 여전히 안 읽음)
+- 10-1 마무리 (2026-12-11 10:58~11:05, 승인 뒤 README 보완, 커밋 "10-1: 지표·회고·README 정리")
+  - 채점 커밋 c7199bc + 태그 qa-v2-scored: v2-planted-bugs.md SHA-256을 v2-seal.md 값과 스크립트로 비교해 일치(커밋 전·커밋된 파일 둘 다)
+  - docs/metrics.md "v2 최종" 절: 재현율 3단계, 오탐 0·TC 결함 4, 선정 비율, 실행 시간, 독립 검토 적중, 단계별 소요(합 322분/17행, 기록 안 된 단계 명시), 참고 AI 제안 89개만이어도 5/6(목록 대조), 외부 표현
+  - scripts/sum-time-log.mjs(시간 합산, 전체(분)↔시작~종료 대조) + scripts/selfcheck-sum-time-log.mjs 자가 검증 16건 불일치 0 → docs/selfcheck/10-1-sum-time-log.md
+  - docs/retrospective.md(5절), docs/kit-lessons.md(규칙 10개), README.md(사용자 지정 순서 + 결함·한계 절, mini-shop 링크 자리표시). README 구조 결정은 decision-log "10-1"
+
 ## 진행 중 (멈춘 지점)
-- 작업: 9-2를 "9-2: 봉인 전 보완 실행"으로 커밋하고 멈춤(git log로 해시 확인). 푸시 안 함. .codex/, AGENTS.md는 커밋하지 않는다. 다음 단계(채점)는 사용자 지시를 받고 시작
+- 작업: 10-1 커밋 후 멈춤. 푸시 안 함. .codex/, AGENTS.md는 커밋하지 않는다
 - 아직 화면으로 보지 않은 것: TC-SHP-010 (b)(c)·SHP-004·005·007 나머지 화면 문구, CNL-014 4)(9-supplement.md 3-4)
 - 3-3 독립 검토는 생략(2026-12-08 준영 결정). 사유: 3-3은 실행과 기록만 한 단계이고, 기준선 2회 실행 결과가 TC 164개 모두 같았으며, 실행한 테스트 코드는 3-2 독립 검토(docs/reviews/3-2.md)와 반영(4b5de34)에서 이미 확인했다. 3-3에서 바뀐 코드는 `regress.mjs --note`(실행 메타 기록용, 판정 로직 아님)뿐이다
 - TC를 고칠 때는 tc/README.md "TC를 고치는 방법"을 따른다 (testcases.csv가 원본. 행마다 고치고 `node scripts/check-traceability.mjs`)
 
 ## 다음에 할 것 (순서대로)
 - 실습 전체 계획·단계별 완료 기준·결정 사항은 docs/plan.md에 있다. 새 세션은 status.md 다음으로 plan.md를 읽는다.
-1. 9단계 채점(plan.md): 봉인 해제 전 후보 전체 독립 검토 → 해제(docs/seal/v2-seal.md 해시 대조) → 심은 버그별 분류, 놓친 버그마다 원인 기록. 해제 때 처음 ../mini-shop-secret을 읽는다(그 전까지 금지)
-- 주의: 선정 회귀에서 v2 테스트(신규 21·E 16)를 처음 v2 서버에서 실행했다. Fail 13개는 모두 제품 동작으로 확인(TC 결함 0)
+1. 10단계 나머지(plan.md, checklists/05-practice-wrap-up.md): 마지막 독립 검토(README·metrics·CSV 수치 일치), 키트 원본 docs/lessons.md·각 파일에 kit-lessons.md 반영, GitHub 공개(ai-qa-regression, mini-shop) 후 README의 mini-shop 링크 채우기, 포트폴리오 갱신
 
 ## 결정된 것 (2026-12-07)
 - docs/release/는 이 저장소(ai-qa-regression/docs/release/)로 한다. 빌더는 ../mini-shop 쪽에 릴리즈 노트와 변경 요약을 쓰고, 사용자가 버그 힌트가 없는지 확인한 뒤 이 폴더로 직접 복사한다. QA 세션은 ../mini-shop 쪽 문서를 직접 읽지 않는다.
