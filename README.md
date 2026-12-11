@@ -46,7 +46,7 @@ v2 제품 결함 6건(Critical 1, Major 2, Minor 3). 리포트는 [docs/bug-repo
 | B-04 | 쿠폰을 쓴 주문에서 주문 API가 쿠폰 적용 후 한도를 넘는 포인트를 받음 | Major | 선정·전체 (보완 실행에서 관련 확인) | BUG-4 |
 | B-05 | 포인트를 쓴 주문의 적립 예정 포인트가 1P 많음 | Minor | 선정·전체 | BUG-6 |
 | B-06 | 쿠폰과 포인트를 함께 쓴 주문을 취소하면 포인트가 복원되지 않음 | Critical | 선정·전체 (보완 실행에서 관련 확인) | BUG-5 |
-| B-07 | 정률 쿠폰 할인·할인 뒤 금액이 홀수일 때 포인트 한도가 1P 큼 | Minor | 보완 실행 | BUG-1 |
+| B-07 | 상품 합계가 짝수이고 쿠폰 할인액이 홀수일 때 포인트 한도가 1P 큼 | Minor | 보완 실행 | BUG-1 |
 
 ## 4. 핵심 교훈
 
@@ -84,14 +84,14 @@ v2 제품 결함 6건(Critical 1, Major 2, Minor 3). 리포트는 [docs/bug-repo
 
 ## 7. 재현 방법
 
-mini-shop 저장소: (GitHub 공개 후 추가)
+mini-shop 저장소: https://github.com/venop/mini-shop (태그 v1 `cd5bb80`, v1.1 `cbcb275`, v2 `26b81b8`)
 
 두 저장소를 같은 상위 폴더에 나란히 둔다. Playwright가 `../mini-shop`을 `TEST_MODE=1`, 포트 3000으로 직접 띄운다.
 
 ```bash
 # 1) 나란히 받기
-git clone <이 저장소> ai-qa-regression
-git clone <mini-shop 저장소> mini-shop          # (GitHub 공개 후 추가)
+git clone https://github.com/venop/ai-qa-regression.git ai-qa-regression
+git clone https://github.com/venop/mini-shop.git mini-shop
 cd mini-shop && git checkout v2 && cd ..         # v1.1 기준선은 v1.1
 
 # 2) QA 저장소 준비 (Node.js 22.9 이상)

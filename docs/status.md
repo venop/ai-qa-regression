@@ -3,7 +3,7 @@
 새 세션은 이 파일만 읽고 이어서 시작한다. 단계가 끝날 때마다 Claude Code가 갱신한다.
 
 - 마지막 갱신: 2026-12-11 11:05
-- 현재 단계: 10-1 마무리(지표·회고·README) 커밋 완료. 다음 10단계 나머지(사용자 지시 대기)
+- 현재 단계: 10-2 공개 전 점검 완료, 커밋·푸시 승인 대기
 - 마지막 커밋: 채점: 봉인 해제, 심은 버그 6/6 (c7199bc, 태그 qa-v2-scored). 이 파일을 담은 커밋은 "10-1: 지표·회고·README 정리"(git log로 확인)
 
 ## 끝난 것
@@ -109,8 +109,14 @@
   - scripts/sum-time-log.mjs(시간 합산, 전체(분)↔시작~종료 대조) + scripts/selfcheck-sum-time-log.mjs 자가 검증 16건 불일치 0 → docs/selfcheck/10-1-sum-time-log.md
   - docs/retrospective.md(5절), docs/kit-lessons.md(규칙 10개), README.md(사용자 지정 순서 + 결함·한계 절, mini-shop 링크 자리표시). README 구조 결정은 decision-log "10-1"
 
+- 10-2 공개 전 점검 (2026-12-11 13:02~13:05, 커밋 "10-2: 공개 전 점검")
+  - mini-shop 공개: https://github.com/venop/mini-shop (태그 v1 cd5bb80, v1.1 cbcb275, v2 26b81b8). README 링크·clone 명령 채움
+  - README B-07 요약을 실제 조건(상품 합계 짝수 + 쿠폰 할인 홀수)으로. B-07.md 제목(정률 할인 홀수 + 할인 뒤 금액 홀수)은 같은 조건(홀수 + 홀수 = 짝수 합계)이라 고치지 않음
+  - 점검(스크립트): 수치 불일치 0, 비밀 0(테스트 계정 비밀번호만), @minishop.test 외 이메일 0, README 상대 링크 12개 모두 있음. 로컬 경로가 든 파일 7개 + trace.zip 26개는 그대로 공개(해시·히스토리 보존)
+  - 공개 대상: https://github.com/venop/ai-qa-regression (origin). .codex/, AGENTS.md는 커밋하지 않는다
+
 ## 진행 중 (멈춘 지점)
-- 작업: 10-1 커밋 후 멈춤. 푸시 안 함. .codex/, AGENTS.md는 커밋하지 않는다
+- 작업: 10-2 커밋 승인 대기 → 승인 후 remote add·push(--tags) 승인 대기
 - 아직 화면으로 보지 않은 것: TC-SHP-010 (b)(c)·SHP-004·005·007 나머지 화면 문구, CNL-014 4)(9-supplement.md 3-4)
 - 3-3 독립 검토는 생략(2026-12-08 준영 결정). 사유: 3-3은 실행과 기록만 한 단계이고, 기준선 2회 실행 결과가 TC 164개 모두 같았으며, 실행한 테스트 코드는 3-2 독립 검토(docs/reviews/3-2.md)와 반영(4b5de34)에서 이미 확인했다. 3-3에서 바뀐 코드는 `regress.mjs --note`(실행 메타 기록용, 판정 로직 아님)뿐이다
 - TC를 고칠 때는 tc/README.md "TC를 고치는 방법"을 따른다 (testcases.csv가 원본. 행마다 고치고 `node scripts/check-traceability.mjs`)
